@@ -36,6 +36,20 @@ describe("core/domain — site.content (domaine transverse)", () => {
         expect(site.menu.items.some((i) => i.href === "https://timmyweatherhead.github.io/site-cours/")).toBe(true);
     });
 
+    it("propose les trois espaces GitHub dans le menu et le pied de page", () => {
+        const expected = [
+            "https://github.com/orgs/patrickNardiDev/repositories",
+            "https://github.com/TimmyWeatherhead?tab=repositories",
+            "https://github.com/Marklhor?tab=repositories",
+        ];
+        const footerLinks = site.footer.groups.flatMap((group) => group.links);
+        for (const links of [site.menu.items, footerLinks]) {
+            for (const href of expected) {
+                expect(links.filter((link) => link.href === href)).toHaveLength(1);
+            }
+        }
+    });
+
     it("footer, backToTop et themeToggle ont leurs libellés", () => {
         expect(site.footer.version).toBeTruthy();
         expect(site.footer.owner).toContain(site.identity.name.split(" ")[1]); // « Nardi »
