@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:footer": "node check-home-footer-transition.mjs",
     "test:motion": "node check-motion-isolation.mjs && node check-motion.mjs && node check-motion-qualification.mjs"
   },
   "dependencies": {
