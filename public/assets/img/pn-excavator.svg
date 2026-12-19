@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect x="2" y="44" width="43" height="15" rx="7.5" fill="#1d1f23"/>
+<rect x="4" y="46" width="39" height="11" rx="5.5" fill="#858f9e"/>
+<rect x="7" y="48" width="33" height="7" rx="3.5" fill="#1d1f23"/>
+<circle cx="11" cy="51.5" r="2.4" fill="#e6e6e6"/>
+<circle cx="19" cy="51.5" r="2.4" fill="#e6e6e6"/>
+<circle cx="27" cy="51.5" r="2.4" fill="#e6e6e6"/>
+<circle cx="35" cy="51.5" r="2.4" fill="#e6e6e6"/>
+<path fill="#f77118" d="M23 33 32 9 42 4 57 19 52 24 40 14 33 36Z"/>
+<path fill="#f0db4f" d="M31 29 38 11 42 9 54 21 51 24 41 16 36 32Z"/>
+<path fill="#f77118" d="M54 18 58 20 62 43 57 45 51 22Z"/>
+<circle cx="55" cy="21" r="2.4" fill="#1d1f23"/>
+<path fill="#858f9e" d="M58 39 63 42 62 52Q57 58 47 52L44 46 53 47Z"/>
+<path fill="#e6e6e6" d="M44 46 55 48 59 43 57 50 48 51Z"/>
+<rect x="12" y="40" width="22" height="6" rx="2" fill="#1d1f23"/>
+<path fill="#f0db4f" d="M1 42V32L5 29H15V18H28L35 33V42Z"/>
+<path fill="#1d1f23" d="M16 19H27L33 33H16Z"/>
+<path fill="#4dc3fa" d="M19 22H25L29 30H19Z"/>
+<path fill="#c7a826" d="M1 38H35V42H1Z"/>
+<rect x="5" y="32" width="7" height="3" rx="1" fill="#1d1f23"/>
+<circle cx="30" cy="37" r="2.5" fill="#f77118"/>
+</svg>

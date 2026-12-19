@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+<title>UML</title>
+<path fill="#ffab65" d="M32 1 61 17 32 33 3 17Z"/>
+<path fill="#b19be8" d="M3 19 31 35V63L3 47Z"/>
+<path fill="#8dbcf4" d="m33 35 28-16v28L33 63Z"/>
+<path fill="none" stroke="#161923" stroke-width="4" stroke-linejoin="round" d="m21 14 9 5q3 2 7 0l5-3-12-7M10 44V30l7 12 7-4v14m17-16v15l13-8"/>
+</svg>

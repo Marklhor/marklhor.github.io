@@ -1,0 +1,374 @@
+/* ==========================================================================
+   SHARED KERNEL — 03-layout.css
+   Structure de page, MOBILE FIRST : les règles de base ciblent le mobile,
+   le desktop est ajouté en @media (min-width: 900px).
+   - barre de progression (fixed, toujours visible en haut)
+   - header fixe en verre dépoli (site B), replié au scroll (kernel.js)
+   - menu : plein écran par défaut (mobile) ; barre horizontale en desktop
+   ========================================================================== */
+
+/* --- Barre de progression de lecture --- */
+/* TOUJOURS visible en haut de la page (fixed, au-dessus du header) :
+   elle ne se replie pas avec le header au scroll. Cachée par défaut.
+   Deux moteurs possibles, sans JS si le navigateur connaît
+   `animation-timeline: scroll()` (Chrome/Edge récents) ; sinon le kernel JS
+   pose `html.js-progressbar` et pilote `transform: scaleX()` au scroll. */
+.progressbar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(110deg, var(--color-accent), var(--color-accent-soft), var(--color-accent));
+    background-size: 600% 600%;
+    animation: progressbar-scroll 4s ease infinite;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll(root)) {
+    .progressbar {
+        display: block;
+        animation: progressbar-scroll 4s ease infinite,
+                   progressbar-fill linear both;
+        animation-timeline: auto, scroll(root);
+    }
+}
+
+html.js-progressbar .progressbar {
+    display: block;
+}
+
+@keyframes progressbar-scroll {
+    0%   { background-position: 0% 57%; }
+    50%  { background-position: 100% 44%; }
+    100% { background-position: 0% 57%; }
+}
+
+@keyframes progressbar-fill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* --- Header / nav (base = mobile) --- */
+/* Le header se replie au scroll vers le bas et réapparaît au scroll vers le
+   haut (html.header-tucked, posé par kernel.js — règles du headerTucking
+   du site B : seuil = hauteur du header, tremble = 6px). */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    /* Verre dépoli façon site B (fallback opaque si color-mix/backdrop-filter
+       absents). Sur la page d'accueil, home.css rend ce header transparent. */
+    background-color: var(--color-background);
+    background: color-mix(in srgb, var(--color-background) 72%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--color-border);
+    transition: transform var(--header-motion);
+    will-change: transform;
+}
+
+html.header-tucked .site-header {
+    transform: translateY(-100%);
+}
+
+.nav {
+    position: relative;
+    height: var(--header-height);
+    /* transparent : le fond/flou viennent du .site-header */
+    background-color: transparent;
+    font-family: var(--font-display);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* --- Bouton d'accès au menu (vrai <button>, SiteMenu.vue) ---------------
+   Fixe en haut à droite, z-50 : au-dessus du menu (40) pour pouvoir fermer. */
+.nav__burger {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: var(--header-height);
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.nav__burger span,
+.nav__burger span::before,
+.nav__burger span::after {
+    display: block;
+    width: 60%;
+    height: 2px;
+    margin: 0 auto;
+    background: var(--color-text);
+    transition: all 0.4s ease;
+}
+
+.nav__burger span {
+    position: relative;
+}
+
+.nav__burger span::before,
+.nav__burger span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.nav__burger span::before { top: -10px; }
+.nav__burger span::after  { top: 10px; }
+
+.nav__burger.is-open span {
+    background: transparent;
+}
+
+.nav__burger.is-open span::before {
+    top: 0;
+    transform: rotate(45deg);
+    background: var(--color-accent-2);
+}
+
+.nav__burger.is-open span::after {
+    top: 0;
+    transform: rotate(-45deg);
+    background: var(--color-accent-2);
+}
+
+/* Menu ouvert = toute la page : on bloque le scroll de la page. */
+html.menu-open {
+    overflow: hidden;
+}
+
+/* --- Menu plein page (toutes pages, toutes tailles) ------------------------
+   Le menu et le burger sont téléportés au body (SiteMenu.vue) :
+   empilement page < header(10) < progressbar(30) < menu(40) < burger(50),
+   donc le header passe SOUS le menu ouvert mais reste AU-DESSUS de la page.
+   Style : page complète, fixe, liste CENTRÉE, police display (Syncopate,
+   celle de « PATRICK NARDI »), entrées en cascade (keyframes pop). */
+.nav__menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;      /* liste centrée verticalement */
+    justify-content: center;  /* et horizontalement */
+    background: var(--color-footer);
+    font-family: var(--font-display); /* police de « PATRICK NARDI » */
+}
+
+/* Transition Vue (<Transition name="menu">) : fondu + visibility */
+.menu-enter-active,
+.menu-leave-active {
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.nav__menu__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.25rem, 4vh, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav__menu__list > li {
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    animation: pop 0.5s calc(0.15s + var(--menu-index, 0) * 0.15s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav__menu__list > li {
+        animation: none;
+    }
+}
+
+.nav__menu li a {
+    display: block;
+    line-height: 1.4;
+    font-family: inherit;
+    font-size: calc(22px + 1vw);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--color-accent-2);
+    transition: color 0.2s ease;
+}
+
+.nav__menu li:hover a,
+.nav__menu li.active a {
+    color: var(--color-accent);
+}
+
+/* --- Identité animée dans la nav (contexte about uniquement) ---
+   Sélecteur .identity.nav__identity (0,2,0) pour battre .identity (0,1,0)
+   de 04-components.css qui remettrait display:inline-block + padding. */
+.identity.nav__identity {
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    z-index: 13;
+    max-width: calc(100% - 76px); /* laisse la place au burger (60px) à droite */
+    pointer-events: none; /* seul le nom (lien) reste cliquable */
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    height: 100%;
+    padding-bottom: 0; /* annule le padding-bottom de .identity */
+    font-size: 0.7em;
+    text-shadow: none;
+    pointer-events: auto;
+}
+
+/* Les 2 lignes se répartissent équitablement sur TOUTE la hauteur du header :
+   chaque ligne occupe la moitié et son texte est centré dans sa moitié. */
+.identity.nav__identity .identity__name,
+.identity.nav__identity .identity__subtitle {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+}
+
+.nav__identity .identity__name,
+.nav__identity .identity__name a {
+    pointer-events: auto;
+    font-size: min(calc(16px + 0.8vw), 26px);
+    line-height: 1.15; /* ne déborde jamais sous le header (line-height hérité 1.6) */
+    white-space: nowrap; /* « PATRICK NARDI » jamais sur 2 lignes dans le header */
+}
+
+/* filet orange sous le nom : collé au « P » de Patrick (et non proche du sous-titre) */
+.nav__identity .identity__name a::after {
+    bottom: -1px;
+}
+
+/* L'identité du header ne change JAMAIS de position (ni au clic menu, ni au
+   changement de route) : elle suit uniquement le header (repli au scroll). */
+.identity.nav__identity > span {
+    animation: none;
+    transform: none;
+}
+
+.nav__identity .identity__subtitle {
+    font-size: min(calc(10px + 0.4vw), 15px);
+    line-height: 1.25; /* idem : le sous-titre reste DANS le header */
+}
+
+/* Header : sous-titre toujours compact « DEV INDUS RQTH » sur UNE ligne,
+   à toutes les tailles (pas d'intitulé complet dans la nav) */
+.nav__identity .nav__short {
+    white-space: nowrap; /* RQTH jamais renvoyé à la ligne */
+}
+
+/* --- Bouton de changement de thème (shared/partials/theme-toggle.html) --- */
+.theme-toggle {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 18;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--round-control-size);
+    height: var(--round-control-size);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    box-shadow: 0 0.625rem 1.875rem -0.75rem color-mix(in srgb, var(--color-accent) 35%, transparent);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+:root[data-theme="dark"] .theme-toggle__moon,
+:root:not([data-theme="light"]) .theme-toggle__moon {
+    display: none;
+}
+
+:root[data-theme="light"] .theme-toggle__sun {
+    display: none;
+}
+
+/* --- Footer --- */
+.site-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    min-height: var(--footer-height);
+    padding: 1rem 0;
+    background: var(--color-footer);
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-style: italic;
+    letter-spacing: 0.25vw;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    color: var(--color-white);
+}
+
+/* --- Zone principale --- */
+.page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height);
+}
+
+/* ==========================================================================
+   DESKTOP (min-width: 900px) : l'identité de la nav se cale à gauche ;
+   le menu reste l'overlay plein page (SiteMenu), le burger reste visible.
+   ========================================================================== */
+@media (min-width: 900px) {
+    .nav {
+        pointer-events: auto;
+    }
+
+    .nav__identity {
+        left: calc(7vw - 1em);
+        font-size: 0.72em;
+    }
+
+}

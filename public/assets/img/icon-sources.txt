@@ -1,0 +1,12 @@
+Devicon v2.17.0 — https://github.com/devicons/devicon/tree/v2.17.0
+linkedin, github, html5, css3, javascript, php, laravel, csharp, dot-net, vscode, visualstudio, figma.
+See devicon-LICENSE.txt. Dimensions normalized, GitHub foreground adjusted for dark backgrounds.
+
+Simple Icons v9.21.0 — https://github.com/simple-icons/simple-icons/blob/9.21.0/icons/microsoftoffice.svg
+Microsoft Office (CC0-1.0), foreground color adjusted.
+
+Lobe Icons 1.107.0 — see lobe-icons-LICENSE.txt.
+SQL and UML pictograms drawn for this site. Brand marks belong to their respective owners.
+
+PN pictograms — 14 designs in dark and light variants from the MarklhorTheme V2 board for this site.
+Construction equipment (excavator, wheel loader, dump truck, road roller, mobile crane and forklift) — six original SVGs for both themes.

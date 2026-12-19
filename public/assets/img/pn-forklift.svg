@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<path fill="#858f9e" d="M10 37 15 10H34L40 37H36L31 14H19L15 37Z"/>
+<rect x="12" y="8" width="24" height="5" rx="1" fill="#00c95a"/>
+<path fill="#4dc3fa" d="M22 16H29L32 29H21Z"/>
+<path fill="#1d1f23" d="M17 25H21V32H29V37H17Z"/>
+<path fill="#00c95a" d="M2 32H15L20 38H40V51H2Z"/>
+<rect x="2" y="44" width="37" height="6" rx="1" fill="#2f6f16"/>
+<path fill="#858f9e" d="M40 5H45V45H63V49H40Z"/>
+<rect x="47" y="27" width="15" height="16" rx="1" fill="#f77118"/>
+<rect x="53" y="27" width="3" height="7" rx="0" fill="#e6e6e6"/>
+<rect x="4" y="35" width="7" height="3" rx="1" fill="#e6e6e6"/>
+<circle cx="10" cy="51" r="7" fill="#1d1f23"/>
+<circle cx="10" cy="51" r="5.390000000000001" fill="#444c59"/>
+<circle cx="10" cy="51" r="3.71" fill="#e6e6e6"/>
+<circle cx="10" cy="51" r="1.61" fill="#1d1f23"/>
+<circle cx="32" cy="49" r="10" fill="#1d1f23"/>
+<circle cx="32" cy="49" r="7.7" fill="#444c59"/>
+<circle cx="32" cy="49" r="5.300000000000001" fill="#e6e6e6"/>
+<circle cx="32" cy="49" r="2.3000000000000003" fill="#1d1f23"/>
+</svg>

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   SHARED KERNEL — 00-tokens.css
+   Design tokens : deux thèmes switchables (inspirés du site B
+   timmyweatherhead.github.io/site-cours), avec l'identité NardiDev
+   (Syncopate, orange) conservée.
+   Le thème actif est posé sur <html data-theme="dark|light"> par
+   shared/js/theme-init.js (anti-flash) puis switché par kernel.js.
+   ========================================================================== */
+
+/* --- Thème sombre « Aurora Dark » (défaut) : fonds du site B, accents A --- */
+:root,
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #14161a;
+    --color-surface: #1e2127;
+    --color-text: #e6e6e6;
+    --color-muted: #a8adb7;
+    --color-border: #3a3f48;
+
+    /* accents : identité NardiDev */
+    --color-accent: #f77118;        /* orange principal */
+    --color-accent-soft: #fc8b41;   /* orange clair (bulles, dégradés) */
+    --color-accent-2: #4DC3FA;      /* bleu secondaire */
+    --color-green: #00C95A;         /* RQTH, succès */
+    --color-violet: #c792ea;        /* aurora (site B) */
+
+    /* glow d'aurore en haut de page + grille de fond (site B) */
+    --color-glow-accent: #2b394c;
+    --color-glow-violet: #342c3f;
+    --color-grid: #262a31;
+}
+
+/* --- Thème clair « Crème » : palette light du site B, accent orange foncé --- */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --color-background: #faf6ec;    /* crème, pas de blanc pur (site B) */
+    --color-surface: #f1ebdc;
+    --color-text: #1d1f23;
+    --color-muted: #555b66;
+    --color-border: #dad9d5;
+
+    --color-accent: #c2410c;        /* orange foncé, contraste >= 4.5:1 sur crème */
+    --color-accent-soft: #9a4d00;
+    --color-accent-2: #0b5cad;      /* bleu accent du thème light (site B) */
+    --color-green: #2f6f16;
+    --color-violet: #8b2bb0;
+
+    --color-glow-accent: #edf0f1;
+    --color-glow-violet: #f7f0f2;
+    --color-grid: #e8e0cd;
+}
+
+/* --- Tokens communs + mapping des anciens noms V01_03 --- */
+:root {
+    /* alias sémantiques utilisés par les composants */
+    --color-header: var(--color-background);
+    --color-footer: var(--color-surface);
+    --color-orange: var(--color-accent);
+    --color-blue: var(--color-accent-2);
+    --color-blue-soft: var(--color-accent-soft);
+    --color-white: var(--color-text);
+    --color-ink: var(--color-background);
+
+    /* --- Typographie --- */
+    --font-display: "syncopate", "Inter Variable", system-ui, sans-serif;   /* identité titres/nav */
+    --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* site B */
+    --font-code: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace; /* site B */
+
+    /* --- Espacements / structure --- */
+    /* Même hauteur que le header du site B : 2.5rem de contenu + 2×0.75rem
+       de padding = 4rem (64px à font-size 100%). */
+    --header-height: 4rem;
+    --footer-height: 80px;
+    --gutter: clamp(1rem, 7vw, 7rem);
+    --content-max: 75rem;
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --round-control-size: 48px;
+
+    /* --- Rythme --- */
+    --ease-out: cubic-bezier(0.65, 0, 0.076, 1);
+    --dur-fast: 0.3s;
+    --dur-med: 0.5s;
+    --dur-slow: 1s;
+
+    /* Header qui se replie au scroll (site B : --header-motion) */
+    --header-motion: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* --- Timeline --- */
+    --timeline-color: var(--color-accent);
+}
