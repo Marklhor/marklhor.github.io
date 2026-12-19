@@ -34,6 +34,8 @@ export const site = {
             { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
             { label: "Mes cours", href: "https://timmyweatherhead.github.io/site-cours/" },
             { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
+            { label: "GitHub · TimmyWeatherhead", href: "https://github.com/TimmyWeatherhead?tab=repositories" },
+            { label: "GitHub · Marklhor", href: "https://github.com/Marklhor?tab=repositories" },
         ],
     },
 
@@ -73,6 +75,8 @@ export const site = {
                 links: [
                     { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
                     { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
+                    { label: "GitHub · TimmyWeatherhead", href: "https://github.com/TimmyWeatherhead?tab=repositories" },
+                    { label: "GitHub · Marklhor", href: "https://github.com/Marklhor?tab=repositories" },
                     { label: "Mentions légales", to: "/mentions-legales" },
                 ],
             },
