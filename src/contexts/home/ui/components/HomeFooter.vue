@@ -14,10 +14,12 @@ const pinned = ref(false);
 const dismissed = ref(false);
 const focusInPanel = ref(false);
 const expanded = computed(() => pinned.value || (!dismissed.value && (hovered.value || focusInPanel.value)));
+const closing = ref(false);
+const drawerPresented = computed(() => expanded.value || closing.value);
 const minimumDrawerHeight = 180;
 const inFlow = computed(() => availableHeight.value !== null && availableHeight.value < minimumDrawerHeight);
-const useDocumentFlow = computed(() => expanded.value && (inFlow.value || !fitsViewport.value));
-const lockPage = computed(() => !expanded.value && fitsViewport.value);
+const useDocumentFlow = computed(() => drawerPresented.value && (inFlow.value || !fitsViewport.value));
+const lockPage = computed(() => !drawerPresented.value && fitsViewport.value);
 let sizeObserver;
 let measureFrame;
 let mounted = false;
@@ -124,14 +126,25 @@ function onKeydown(event) {
     if (restoreFocus) toggleButton.value?.$el?.focus();
 }
 
+// Keep the drawer in the same layout until Vue finishes its leave transition.
+watch(expanded, (open, wasOpen) => {
+    closing.value = !open && wasOpen;
+}, { flush: "sync" });
+
+function onDrawerAfterLeave() {
+    if (expanded.value) return;
+    closing.value = false;
+    if (fitsViewport.value && window.scrollY) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+}
+
 watch(expanded, async (open) => {
     await nextTick();
     if (!mounted || expanded.value !== open) return;
     if (open && useDocumentFlow.value) {
         const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         toggleButton.value?.$el?.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
-    } else if (!open && fitsViewport.value && window.scrollY) {
-        window.scrollTo({ top: 0, behavior: "instant" });
     }
 });
 
@@ -165,7 +178,7 @@ onBeforeUnmount(() => {
     <div
         ref="footerRoot"
         class="home-footer"
-        :class="{ 'home-footer--open': expanded, 'home-footer--flow': useDocumentFlow, 'home-footer--locked': lockPage, 'home-footer--side': placeAtSide, 'home-footer--compact': compactLayout }"
+        :class="{ 'home-footer--open': drawerPresented, 'home-footer--flow': useDocumentFlow, 'home-footer--locked': lockPage, 'home-footer--side': placeAtSide, 'home-footer--compact': compactLayout }"
         :style="availableHeight === null ? undefined : { '--home-footer-room': availableHeight + 'px' }"
         @pointerenter="onPointerEnter"
         @pointerleave="onPointerLeave"
@@ -181,7 +194,7 @@ onBeforeUnmount(() => {
             @click="toggle"
         >
         </ActionButton>
-        <Transition name="footer-drawer">
+        <Transition name="footer-drawer" @after-leave="onDrawerAfterLeave">
             <div v-show="expanded" class="home-footer__drawer" :inert="!expanded">
                 <div class="home-footer__clip">
                     <div class="home-footer__content">
@@ -226,7 +239,8 @@ onBeforeUnmount(() => {
     display: grid;
     grid-template-rows: 1fr;
     width: 100%;
-    opacity: 1;
+    /* Keep the page behind the drawer covered until the closing animation ends. */
+    background: var(--color-footer);
     pointer-events: auto;
 }
 
@@ -347,13 +361,12 @@ onBeforeUnmount(() => {
 
 .footer-drawer-enter-active,
 .footer-drawer-leave-active {
-    transition: grid-template-rows calc(var(--dur-med) + 150ms) var(--ease-out), opacity var(--dur-med) ease;
+    transition: grid-template-rows calc(var(--dur-med) + 150ms) var(--ease-out);
 }
 
 .footer-drawer-enter-from,
 .footer-drawer-leave-to {
     grid-template-rows: 0fr;
-    opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
