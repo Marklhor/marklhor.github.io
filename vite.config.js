@@ -1,3 +1,4 @@
+import { courseSource } from "./course-source.js";
 import { motionSource } from './motion-source.js';
 import { publicationAlias } from "./publication-alias.js";
 import { productionSecurityPolicy, securityHeaders } from "./security-policy.js";
@@ -20,7 +21,7 @@ function staticMetadata() {
 }
 
 export default defineConfig({
-    plugins: [vue(), staticMetadata(), motionSource(), productionSecurityPolicy(), publicationAlias()],
+    plugins: [vue(), staticMetadata(), motionSource(), courseSource(), productionSecurityPolicy(), publicationAlias()],
     preview: { headers: securityHeaders },
     server: {
         port: 5173,

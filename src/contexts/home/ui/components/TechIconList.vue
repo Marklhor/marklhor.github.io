@@ -115,7 +115,7 @@ onMounted(() => {
       if (!createPhiMotion) {
         const imgs = [...list.value.querySelectorAll("img")];
         const [module] = await Promise.all([
-          import("../../../../../vendor/phimotion/src/index.js"),
+          import("../../../../../vendor/phimotion-course/src/index.js"),
           ...imgs.map(async (el) => {
             try {
               await el.decode();

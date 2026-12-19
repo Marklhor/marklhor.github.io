@@ -1,10 +1,11 @@
 import { onBeforeUnmount, ref, useId } from "vue";
 
+import { clamp, smooth, golden } from "../../../../vendor/phimotion-course/src/math.js";
+import { createFrameLoop } from "../../../../vendor/phimotion-course/src/lifecycle.js";
+
 const flightMs = 1650;
 const assemblyMs = 1050;
 const durationMs = assemblyMs + flightMs;
-const clamp = (x) => Math.min(1, Math.max(0, x));
-const smooth = (x) => x * x * (3 - 2 * x);
 
 // Preserve the 8x8 flight layout and its original timing. At rest the same
 // 64 pieces tile the SVG volume along its three projected axes.
@@ -16,7 +17,7 @@ const pieces = Array.from({ length: 64 }, (_, i) => {
     const col = i % 8;
     const y = (row + 0.5) / 8 - 0.5;
     const x = ((col + 0.5) / 8 - 0.5) * Math.min(1, (0.5 - Math.abs(y)) * 42 / 11);
-    const angle = i * Math.PI * (3 - Math.sqrt(5));
+    const angle = i * golden;
     const { a, b } = layer[2 * col + (row % 2)];
     const c = Math.floor(row / 2);
     const depth = a + b + 3 - c;
@@ -39,7 +40,8 @@ export function useFooterCube() {
     const wordmark = ref(null);
     const mark = ref(null);
     const trail = ref(null);
-    let frame, lastTime, geometry;
+    let lastTime, geometry;
+    const frames = createFrameLoop(tick, () => Boolean(geometry));
     let positionMs = 0;
     let direction = 1;
     let hovered = false;
@@ -64,8 +66,8 @@ export function useFooterCube() {
     }
 
     function reset() {
-        if (frame !== undefined) cancelAnimationFrame(frame);
-        frame = lastTime = geometry = undefined;
+        frames.park();
+        lastTime = geometry = undefined;
         positionMs = 0;
         mark.value?.style.removeProperty("fill-opacity");
         hovered = false;
@@ -108,7 +110,6 @@ export function useFooterCube() {
     }
 
     function tick(now) {
-        frame = undefined;
         const elapsed = lastTime === undefined ? 0 : now - lastTime;
         lastTime = now;
         // The entire pose is a function of one clock, including partial turns.
@@ -126,7 +127,7 @@ export function useFooterCube() {
         }
         if (direction < 0 && positionMs <= 0) return reset();
         if (positionMs > 0) render();
-        frame = requestAnimationFrame(tick);
+        frames.wake();
     }
 
     function play(next) {
@@ -137,7 +138,7 @@ export function useFooterCube() {
             window.addEventListener("resize", reset);
         }
         direction = next;
-        if (frame === undefined) frame = requestAnimationFrame(tick);
+        frames.wake();
     }
 
     function enter(event) {
@@ -157,6 +158,9 @@ export function useFooterCube() {
         if (!hovered) play(1);
     }
 
-    onBeforeUnmount(reset);
+    onBeforeUnmount(() => {
+        reset();
+        frames.dispose();
+    });
     return { markId, mark, wordmark, trail, enter, leave, activate, reset };
 }

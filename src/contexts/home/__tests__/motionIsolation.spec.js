@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import TechIconList from "../ui/components/TechIconList.vue";
 import { motionControls, techIcons } from "../domain/home.content";
 
-vi.mock("../../../../vendor/phimotion/src/index.js", () => ({
+vi.mock("../../../../vendor/phimotion-course/src/index.js", () => ({
     createPhiMotion(root, options, emit) {
         let state = "playing";
         const set = value => { state = value; emit(value, false); };

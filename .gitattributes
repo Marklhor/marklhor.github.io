@@ -5,3 +5,4 @@
 # Preserve upstream license text byte-for-byte, including original spacing.
 vendor/phimotion/LICENSE -whitespace
 public/assets/fonts/ibm-plex-sans/LICENSE.txt -whitespace
+vendor/phimotion-course/LICENSE -whitespace

@@ -75,15 +75,17 @@ try {
   );
   // Test the production module on two independent native hosts.
   const modulePath = readFileSync(
-    "dist-phimotion/phimotion/manifest.json",
+    "dist-phimotion/phimotion/course/manifest.json",
     "utf8",
   );
   assert.ok(JSON.parse(modulePath).sha256["src/index.js"]);
-  for (const name of ["index", "domain", "cloud", "render"])
-    await page.route("**/fixture/" + name + ".js", (r) =>
+  const modules = Object.keys(JSON.parse(modulePath).sha256).filter(path => /^src\/[a-z]+\.js$/.test(path));
+  assert.equal(modules.length, 12);
+  for (const path of modules)
+    await page.route("**/fixture/" + path.slice(4), (r) =>
       r.fulfill({
         contentType: "text/javascript",
-        body: readFileSync("vendor/phimotion/src/" + name + ".js"),
+        body: readFileSync("dist-phimotion/phimotion/course/" + path + ".txt"),
       }),
     );
   const result = await page.evaluate(async () => {

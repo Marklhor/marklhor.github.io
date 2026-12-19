@@ -1,5 +1,5 @@
-import { options } from "../../../../../vendor/phimotion/src/domain.js";
-import { render } from "../../../../../vendor/phimotion/src/render.js";
+import { options } from "../../../../../vendor/phimotion-course/src/domain.js";
+import { render } from "../../../../../vendor/phimotion-course/src/render.js";
 import { fibonacciPhases } from "../../domain/fibonacciRhythm";
 
 // PhiMotion draws each texture with its own phase. The shared canvas keeps
