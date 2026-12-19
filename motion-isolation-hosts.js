@@ -4,7 +4,7 @@ import { techIcons } from "./src/contexts/home/domain/home.content.js";
 import {
   createPhiMotion,
   MarklhorTheme,
-} from "./vendor/phimotion/src/index.js";
+} from "./vendor/phimotion-course/src/index.js";
 window.hosts = {};
 window.mountHost = async (id) => {
   const host = document.getElementById(id);

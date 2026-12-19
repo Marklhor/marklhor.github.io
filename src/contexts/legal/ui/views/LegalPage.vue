@@ -24,6 +24,7 @@ import { legal } from "../../domain/legal.content.js";
         <section aria-labelledby="legal-rights">
             <h2 id="legal-rights">{{ legal.rightsTitle }}</h2>
             <p>{{ legal.rightsText }}</p>
+            <p><strong>{{ legal.motionVersionLabel }}</strong> · {{ legal.motionVersion }}</p>
             <p><a :href="legal.sourceUrl">{{ legal.sourceLabel }}</a></p>
         </section>
     </article>

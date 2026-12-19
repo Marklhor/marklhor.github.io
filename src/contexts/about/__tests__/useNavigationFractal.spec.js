@@ -3,7 +3,7 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { flushPromises, mount } from "@vue/test-utils";
 import { useNavigationFractal } from "../ui/composables/useNavigationFractal";
 
-vi.mock("../../../../vendor/phimotion/src/domain.js", () => ({
+vi.mock("../../../../vendor/phimotion-course/src/domain.js", () => ({
     explosion: (_index, amount) => [0, amount, 0, amount],
 }));
 

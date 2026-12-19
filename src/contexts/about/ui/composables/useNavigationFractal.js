@@ -61,7 +61,7 @@ export function useNavigationFractal(svg, preview) {
         if (media?.matches || failed || !window.requestAnimationFrame) { useStatic(); return; }
         if (!motion) {
             if (!preview.value || loading) return;
-            loading = import("../../../../../vendor/phimotion/src/domain.js")
+            loading = import("../../../../../vendor/phimotion-course/src/domain.js")
                 .then(module => {
                     if (disposed) return;
                     motion = module.explosion;

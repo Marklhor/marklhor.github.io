@@ -47,7 +47,7 @@ async function start() {
     const useFree = free.value;
     try {
         const [module] = await Promise.all([
-            useFree ? import("../../../../../vendor/phimotion/src/index.js")
+            useFree ? import("../../../../../vendor/phimotion-course/src/index.js")
                 : import("../composables/createFibonacciRhythm.js"),
             ...Array.from(root.querySelectorAll("img"), image => image.decode()),
         ]);

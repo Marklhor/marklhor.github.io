@@ -2,10 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
 import FibonacciMark from "../ui/components/FibonacciMark.vue";
 import { fibonacciIdentity } from "../domain/about.content";
-import { createPhiMotion } from "../../../../vendor/phimotion/src/index.js";
+import { createPhiMotion } from "../../../../vendor/phimotion-course/src/index.js";
 import { createFibonacciRhythm } from "../ui/composables/createFibonacciRhythm.js";
 
-vi.mock("../../../../vendor/phimotion/src/index.js", () => ({ createPhiMotion: vi.fn() }));
+vi.mock("../../../../vendor/phimotion-course/src/index.js", () => ({ createPhiMotion: vi.fn() }));
 vi.mock("../ui/composables/createFibonacciRhythm.js", () => ({ createFibonacciRhythm: vi.fn() }));
 
 describe("Fibonacci · instance indépendante", () => {

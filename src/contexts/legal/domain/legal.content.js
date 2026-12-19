@@ -1,3 +1,5 @@
+import phiMotion from "../../../../vendor/phimotion-course/manifest.json";
+
 /* Les informations d’identification restent à valider avant publication. */
 export const legal = {
     title: "Mentions légales",
@@ -17,6 +19,8 @@ export const legal = {
     privacyLabel: "Confidentialité de GitHub",
     rightsTitle: "Propriété intellectuelle",
     rightsText: "Les textes, images et marques restent soumis aux droits de leurs titulaires. Les sources de PhiMotion distribuées avec le site sont disponibles sous licence MPL-2.0.",
+    motionVersionLabel: "Version de PhiMotion embarquée dans ce site",
+    motionVersion: `v${phiMotion.version} · ${phiMotion.commit.slice(0, 7)}`,
     sourceLabel: "Sources et licence PhiMotion",
-    sourceUrl: "/phimotion/",
+    sourceUrl: "/phimotion/course/",
 };
