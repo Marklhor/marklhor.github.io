@@ -1,0 +1,90 @@
+/* ==========================================================================
+   CORE (shared kernel) — DOMAINE transverse du site.
+   Tout le contenu « site-wide » vit ici (jamais en dur dans les composants) :
+   identité, menu, footer, libellés d'accessibilité des contrôles du kernel.
+   Fichier 100% données, sans aucune dépendance UI -> testable isolément.
+   ========================================================================== */
+
+export const site = {
+    /* Identité publique commune au HTML statique et aux titres des routes. */
+    title: "Patrick Nardi · Marklhor",
+    url: "https://marklhor.github.io/",
+    description: "Patrick Nardi, chef de projets industriels et concepteur développeur d’applications. Découvrez mon parcours, mes compétences et mes projets.",
+
+    identity: {
+        name: "Patrick Nardi",
+        /* Ligne compacte affichée dans la nav du header (toutes tailles). */
+        header: { role: "Dev Indus IA", tag: "RQTH" },
+        /* Sous-titre complet (hero de la home, slot par défaut de SiteIdentity).
+           Une ligne = { role, href?, rest? } ou { tag }. */
+        full: [
+            { role: "Concepteur Développeur", href: "/mon-parcours", rest: "d'applications <>" },
+            { role: "Chef de projet", rest: "en acquisition de moyens industriels" },
+            { tag: "RQTH" },
+        ],
+    },
+
+    menu: {
+        ariaLabel: "Navigation principale",
+        burger: { open: "Ouvrir le menu", close: "Fermer le menu" },
+        items: [
+            { label: "Accueil", to: "/" },
+            { label: "Mon parcours", to: "/mon-parcours" },
+            { label: "À propos", to: "/a-propos" },
+            { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
+            { label: "Mes cours", href: "https://timmyweatherhead.github.io/site-cours/" },
+            { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
+        ],
+    },
+
+    footer: {
+        version: "V2.0 — Vue.js",
+        owner: "Patrick Nardi",
+        signature: "Marklhor",
+        animateCube: "Animer le cube de Marklhor",
+        description: "Ingénierie & développement",
+        label: "Pied de page",
+        show: "Afficher le pied de page",
+        hide: "Masquer le pied de page",
+        navigationLabel: "Navigation du pied de page",
+        newTabLabel: "nouvel onglet",
+        groups: [
+            {
+                number: "01",
+                title: "Navigation",
+                links: [
+                    { label: "Accueil", to: "/" },
+                    { label: "À propos", to: "/a-propos" },
+                    { label: "Mon parcours", to: "/mon-parcours" },
+                    { label: "Recommandations", to: { path: "/mon-parcours", query: { section: "recommandations" } } },
+                ],
+            },
+            {
+                number: "02",
+                title: "Projets",
+                links: [
+                    { label: "Site de cours Timmy", href: "https://timmyweatherhead.github.io/site-cours/" },
+                    { label: "PhiMotion", href: "https://github.com/Marklhor/PhiMotion" },
+                ],
+            },
+            {
+                number: "03",
+                title: "Contact & sources",
+                links: [
+                    { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
+                    { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
+                    { label: "Mentions légales", to: "/mentions-legales" },
+                ],
+            },
+        ],
+    },
+
+    backToTop: { label: "Remonter en haut de la page", text: "Retour en haut" },
+
+    themeToggle: {
+        toLight: "Passer au thème clair",
+        toDark: "Passer au thème sombre",
+        titleLight: "Thème clair",
+        titleDark: "Thème sombre",
+    },
+};

@@ -1,0 +1,16 @@
+{
+  "name": "PhiMotion",
+  "author": "Marklhor",
+  "version": "0.1.0-alpha.9",
+  "license": "MPL-2.0",
+  "repository": "https://github.com/TimmyWeatherhead/PhiMotion",
+  "tag": "v0.1.0-alpha.9",
+  "commit": "b4f57340a66a53026864a1cf9c239100a903b631",
+  "sha256": {
+    "LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "src/index.js": "66850124ed7d20ae23659dafba7a1e19c81b59ea8c53a005f7bc247fc3c20dc7",
+    "src/domain.js": "dcc25994437467f96b86cb00ec74d0cc2222cd72ad93b18a6ce4e2724581feac",
+    "src/cloud.js": "8ec1c1805ebedb4d02ac48e70b1955ac4d111d85442e940741c5de4323bb27ae",
+    "src/render.js": "f1b3fe4b195b8362561656b237d3dfbecb715462aca15bf3984bd7e6d17f4380"
+  }
+}

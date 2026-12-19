@@ -1,0 +1,397 @@
+/* ==========================================================================
+   SHARED KERNEL — 04-components.css
+   Composants réutilisables par tous les contextes (home, about, etc.) :
+   identité animée, bulles, icônes techno, liens, blockquotes, timeline,
+   galeries d'images, bouton CTA.
+   ========================================================================== */
+
+/* --- Identité (nom + sous-titre, animation byBottom de V01_03) --- */
+.identity {
+    display: inline-block;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.25vw;
+    overflow: hidden;
+    padding-bottom: 10px;
+}
+
+.identity > span {
+    display: block;
+    margin: 0;
+    color: var(--color-white);
+    transform: translateX(-100%);
+    animation: byBottom var(--dur-slow) ease both;
+}
+
+.identity > span:last-child {
+    animation-delay: 0.25s;
+}
+
+/* Titre « aurora » (site B) : dégradé texte → accent → violet.
+   Sélecteur renforcé (.identity .identity__name …) pour l'emporter sur
+   `.identity a { color: orange }` : le nom a le dégradé partout, y compris
+   dans la nav (header) où il est rendu par un lien. */
+.identity .identity__name :is(h1, h2, a) {
+    background: linear-gradient(100deg, var(--color-text) 30%, var(--color-accent) 70%, var(--color-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.identity a {
+    color: var(--color-orange);
+    font-weight: bold;
+}
+
+/* Nom de l'identité (h1/h2/a) : ancre du filet orange sous le « P »,
+   comme dans le header (1em de large, animé par linkAfter). */
+.identity__name :is(h1, h2, a) {
+    position: relative;
+}
+
+.identity__name :is(h1, h2, a)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px; /* remonté vers le « P », sans toucher la ligne du dessous */
+    height: 2px;
+    width: 0;
+    background-color: var(--color-orange);
+    animation: linkAfter 0.5s 1s ease both;
+}
+
+/* sous-titre sur plusieurs lignes */
+.identity__line {
+    display: block;
+}
+
+/* « Chef de projet » : même rendu que le lien « Concepteur Développeur » */
+.identity__role {
+    color: var(--color-orange);
+    font-weight: bold;
+}
+
+/* Toutes les lignes de l'identité (nom + sous-titre) partagent la même
+   verticale gauche : le tag ne doit pas être indenté quand il ouvre une ligne. */
+.identity .tag {
+    display: inline;
+    margin-left: 0;
+}
+
+.identity .tag--junior { color: var(--color-white); }
+.identity .tag--rqth   { color: var(--color-green); }
+
+/* --- Bulles de texte (home) --- */
+.bubble {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: opacityUp 3s 0.5s ease both;
+}
+
+.bubble--blue  { color: var(--color-blue); }
+.bubble--orange { color: var(--color-blue-soft); }
+
+.bubble p {
+    font-size: calc(18px + 0.4vw);
+    font-weight: 300;
+}
+
+/* --- Lien avec symbole 🔗 et changement de couleur au survol --- */
+.link--effect .link-symbol {
+    font-size: calc(10px + 0.4vw);
+}
+
+.link--effect:hover {
+    color: var(--color-green);
+}
+
+/* --- Blockquote citation (V01_03) --- */
+.citation {
+    margin: 1.5rem 0;
+}
+
+.citation p {
+    font-family: var(--font-display);
+    text-align: center;
+    color: var(--color-blue);
+    font-size: calc(0.45em + 0.5vw);
+}
+
+/* --- Rangée d'icônes techno --- */
+.tech-icons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    width: 85vw;
+    overflow: hidden;
+    transform: translateX(-100%);
+    animation: byBottom var(--dur-slow) ease both;
+}
+
+.tech-icons__box {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.tech-icons__icon {
+    height: calc(35px + 0.5vw);
+    min-height: 30px;
+    width: auto;
+    margin-right: 0.5em;
+    margin-top: 0.5em;
+    /* délai en cascade : --i est posé par le JS du contexte home */
+    animation: byBottom var(--dur-slow) calc(0.25s + var(--i, 0) * 0.06s) ease both;
+}
+
+/* --- Action commune à la Home et aux autres pages --- */
+.btn-more {
+    --action-stroke: min(0.0625rem, 1px);
+    --action-icon-size: min(1.65rem, 30px);
+    --action-motion-duration: 180ms;
+    --action-bridge-duration: 40ms;
+    --action-motion-easing: ease;
+    --action-rotation-duration: 420ms;
+    --action-rotation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: min(1.25rem, 22px);
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.3rem min(0.8rem, 14px);
+    border: var(--action-stroke) solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-width var(--action-motion-duration) var(--action-motion-easing),
+        border-color var(--action-motion-duration) var(--action-motion-easing),
+        background-color var(--action-motion-duration) var(--action-motion-easing);
+}
+
+.btn-more .btn-more__circle {
+    position: relative;
+    display: block;
+    flex: 0 0 var(--action-icon-size);
+    width: var(--action-icon-size);
+    height: var(--action-icon-size);
+    background: transparent;
+    rotate: var(--action-direction-angle, 0deg);
+    transition: rotate var(--action-rotation-duration) var(--action-rotation-easing);
+}
+
+.btn-more .btn-more__graphic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160%;
+    height: 160%;
+    background: none;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.btn-more .btn-more__graphic path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: var(--action-stroke);
+    transition: stroke-width var(--action-motion-duration) var(--action-motion-easing);
+}
+
+.btn-more .btn-more__graphic .btn-more__bridge {
+    opacity: 1;
+    transition: opacity var(--action-bridge-duration) linear,
+        stroke-width var(--action-motion-duration) var(--action-motion-easing);
+}
+
+.btn-more[data-symbol="chevron"] .btn-more__arrow {
+    transform: translateX(var(--action-chevron-rest-shift));
+    transition: transform var(--action-motion-duration) var(--action-motion-easing),
+        stroke-width var(--action-motion-duration) var(--action-motion-easing);
+}
+
+.btn-more .btn-more__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: start;
+}
+
+.btn-more .btn-more__text em {
+    color: inherit;
+    font-style: normal;
+}
+
+.btn-more--icon {
+    justify-content: center;
+    width: var(--round-control-size);
+    height: var(--round-control-size);
+    min-height: var(--round-control-size);
+    padding: 0;
+    border-radius: 50%;
+}
+
+.btn-more:is([data-direction="up"], [data-direction="down"]):not(.btn-more--icon) {
+    padding-block: max(0.3rem, 12px);
+}
+
+.btn-more:focus-visible {
+    outline: 2px solid var(--color-accent-2);
+    outline-offset: 3px;
+}
+
+.btn-more:focus-visible,
+.btn-more:not(:disabled):hover {
+    border-color: var(--color-accent);
+}
+
+.btn-more:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.btn-more:is(:focus-visible, :active):not(:disabled) { --action-stroke: min(0.125rem, 2px); }
+/* Les extrémités du chevron rejoignent les deux points du cercle. */
+.btn-more[data-symbol="chevron"]:not([data-animated="false"]):is(:focus-visible, :active):not(:disabled) .btn-more__arrow {
+    transform: translateX(0);
+}
+.btn-more[data-symbol="chevron"]:not([data-animated="false"]):is(:focus-visible, :active):not(:disabled) .btn-more__bridge {
+    opacity: 0;
+    transition-delay: calc(var(--action-motion-duration) - var(--action-bridge-duration)), 0ms;
+}
+
+@media (hover: hover) {
+    .btn-more:not(:disabled):hover { --action-stroke: min(0.125rem, 2px); }
+    .btn-more[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled):hover .btn-more__arrow {
+        transform: translateX(0);
+    }
+    .btn-more[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled):hover .btn-more__bridge {
+        opacity: 0;
+        transition-delay: calc(var(--action-motion-duration) - var(--action-bridge-duration)), 0ms;
+    }
+}
+
+@media (hover: none) {
+    .btn-more--icon[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled) .btn-more__arrow {
+        transform: translateX(0);
+    }
+    .btn-more--icon[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled) .btn-more__bridge {
+        opacity: 0;
+        transition-delay: calc(var(--action-motion-duration) - var(--action-bridge-duration)), 0ms;
+    }
+}
+
+.btn-more[data-animated="false"],
+.btn-more[data-animated="false"] .btn-more__circle,
+.btn-more[data-animated="false"] .btn-more__graphic path { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-more,
+    .btn-more .btn-more__circle,
+    .btn-more .btn-more__graphic :is(.btn-more__outline, .btn-more__bridge, .btn-more__arrow) { transition: none; }
+}
+
+/* --- Conteneurs d'images dans le texte --- */
+.img-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.img-row--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* jamais plus large que le conteneur */
+    justify-items: center;
+    align-items: center;
+}
+
+.img-row img {
+    height: calc(90px + 6vw);
+    max-width: 100%; /* l'image ne déborde jamais de son conteneur (min-content) */
+    min-width: 0;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.img-row--grid img {
+    height: calc(55px + 5vw);
+    max-width: 100%;
+    min-width: 0;
+    object-fit: cover;
+}
+
+/* image grisée comme les autres photos des encadrés (flag `gray` du domaine) */
+.img-row img.img--gray {
+    filter: grayscale(1);
+}
+
+/* --- Révélation au scroll (progressive enhancement) ----------------------
+   Sans JS, les blocs restent visibles. Avec JS (html.js), le contexte
+   ajoute/retire .is-visible à l'intersection : apparition "matérialisée"
+   (fondu + glide vers le haut + léger zoom + flou qui se dissipe), fluide
+   DANS LES DEUX SENS du scroll. Délai en cascade via --reveal-delay. */
+html.js .reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    filter: blur(12px);
+    transition:
+        opacity 0.85s ease var(--reveal-delay, 0ms),
+        transform 0.85s var(--ease-out) var(--reveal-delay, 0ms),
+        filter 0.85s ease var(--reveal-delay, 0ms);
+}
+
+html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+}
+
+/* --- Bouton « remonter en haut » (repris du site B) ------------------------
+   Position fixed en bas à droite, AU-DESSUS du bouton de thème. */
+.btn-more.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: calc(1.25rem + var(--round-control-size) + 0.75rem);
+    z-index: 20; /* page < header(10) < theme-toggle(18) < back-to-top(20) < progressbar(30) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 1rem color-mix(in srgb, var(--color-accent) 20%, transparent);
+    animation: back-to-top-in 0.3s var(--ease-out);
+}
+
+@keyframes back-to-top-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.back-to-top:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 1.25rem color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-more.back-to-top { animation: none; }
+}

@@ -1,0 +1,412 @@
+/* Mise en page de l’accueil. Les dimensions et les interactions des icônes
+   restent gérées par le composant de la rangée. */
+
+.shell--home .site-header {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: none;
+    transform: none !important;
+}
+
+.shell--home .page {
+    padding-top: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* La hauteur suit la zone visible du navigateur mobile. Si le texte agrandi
+   ne tient plus, le document peut défiler naturellement. */
+:root:has(.shell--home),
+body:has(.shell--home) {
+    min-height: 100dvh;
+}
+
+.home {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.home__hero {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.home__article {
+    display: grid;
+    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+    align-items: center;
+    gap: clamp(0.75rem, 2.4vh, 2rem);
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(4.5rem, env(safe-area-inset-top)) var(--gutter)
+        max(3.5rem, env(safe-area-inset-bottom));
+}
+
+.home__identity {
+    --home-name-size: clamp(1.85rem, 9vw, 4.75rem);
+    padding-bottom: 0.125rem;
+    max-width: 100%;
+    align-self: start;
+}
+
+.home__identity .identity__name h1 {
+    margin: 0;
+    font-size: var(--home-name-size);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.home__identity .identity__subtitle {
+    font-size: clamp(0.9rem, 2.8vw, 1.5rem);
+    line-height: 1.4;
+}
+
+.home__identity .identity__subtitle a {
+    font-size: clamp(1rem, 3.5vw, 1.75rem);
+}
+
+.home__identity .tag--rqth {
+    font-size: clamp(0.75rem, 2.4vw, 1.2rem);
+}
+
+/* Règles existantes de largeur de la rangée. */
+.home .tech-icons {
+    width: 100%;
+}
+
+.home__pitch {
+    align-items: flex-start;
+}
+
+.home__pitch .home__pitch-text {
+    max-width: 46ch;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: clamp(1rem, 2.8vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+.home__cta {
+    width: min(100%, 22rem);
+    padding: 0;
+}
+
+.home__cta .btn-more {
+    width: min(100%, 16rem);
+    min-width: 0;
+    min-height: 3.25rem;
+    height: auto;
+    padding-block: 0;
+}
+
+.home__cta .btn-more .btn-more__text {
+    color: var(--color-text);
+}
+
+@media (max-width: 899px) and (max-height: 700px) {
+    .home__article {
+        gap: 0.55rem;
+        padding-top: max(3.25rem, env(safe-area-inset-top));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    .home__identity {
+        --home-name-size: clamp(1.65rem, 8.5vw, 3.5rem);
+    }
+
+    .home__identity .identity__subtitle {
+        font-size: clamp(0.75rem, 2.4vw, 1.1rem);
+    }
+
+    .home__pitch .home__pitch-text {
+        font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+        line-height: 1.45;
+    }
+}
+
+@media (min-width: 900px) {
+    .home__identity {
+        --home-name-size: clamp(3rem, 6.5vw, 8.5rem);
+    }
+
+    .home__article {
+        gap: clamp(0.75rem, 1.8vh, 1.5rem);
+        padding: clamp(2rem, 7vh, 5rem) var(--gutter)
+            max(3rem, env(safe-area-inset-bottom));
+    }
+
+    .home__identity .identity__name h1 {
+        font-size: var(--home-name-size);
+        line-height: 1.05;
+    }
+
+    .home__identity .identity__subtitle {
+        font-size: clamp(1rem, 1.8vw, 2rem);
+    }
+
+    .home__identity .identity__subtitle a {
+        font-size: clamp(1.25rem, 2.2vw, 2.5rem);
+    }
+
+    .home__identity .tag--rqth {
+        font-size: clamp(0.9rem, 1.4vw, 1.5rem);
+    }
+
+    .home .tech-icons {
+        width: 85vw;
+        padding-left: 15px;
+    }
+
+    .home__pitch {
+        align-items: flex-end;
+    }
+
+    .home__pitch .home__pitch-text {
+        font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+        text-align: right;
+    }
+}
+@media (max-width: 400px) and (max-height: 600px) {
+    .home__article {
+        gap: 0.3rem;
+        padding-top: max(2.5rem, env(safe-area-inset-top));
+        padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+    }
+
+    .home__cta .btn-more {
+        min-height: 2.75rem;
+    }
+}
+/* Présentation de l’accueil. Ces styles ne modifient pas la grille de la scène. */
+.home__article {
+    position: relative;
+}
+
+
+/* Le libellé prolonge le filet orange du nom. */
+.home__eyebrow {
+    position: absolute;
+    inset-inline-start: calc(var(--home-name-size) + 0.6rem);
+    top: 1px;
+    transform: translateY(-50%);
+    color: var(--color-accent);
+    font-family: var(--font-code);
+    font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.home__pitch .home__pitch-text {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-text);
+}
+
+.home__pitch .home__pitch-text::before {
+    content: "";
+    position: absolute;
+    inset: 0 -0.5rem 0 -0.7rem;
+    z-index: -1;
+    border-inline-start: 2px solid transparent;
+    border-image: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 50%, transparent), color-mix(in srgb, var(--color-accent-2) 45%, transparent)) 1;
+    background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-accent) 9%, transparent) 0%,
+        color-mix(in srgb, var(--color-accent) 4%, transparent) 28%,
+        color-mix(in srgb, var(--color-accent-2) 7%, transparent) 72%,
+        color-mix(in srgb, var(--color-accent-2) 3%, transparent) 100%
+    );
+    pointer-events: none;
+}
+
+/* Le premier rôle conserve la taille du premier intitulé de l’identité. */
+.home__identity .home__primary-role {
+    font-size: clamp(1rem, 3.5vw, 1.75rem);
+}
+
+@media (max-width: 600px) {
+    .home__identity .home__primary-role {
+        margin-inline-end: 0.4em;
+        font-size: clamp(14px, 4vw, 20px);
+    }
+}
+
+@media (min-width: 900px) {
+    .home__identity .home__primary-role {
+        font-size: clamp(1.25rem, 2.2vw, 2.5rem);
+    }
+}
+
+
+/* Les deux contenus partagent une cellule pour stabiliser la hauteur du sous-titre. */
+.home__identity .identity__subtitle {
+    position: relative;
+    display: grid;
+    padding-block-start: 0.5rem;
+}
+
+.home__identity-measure,
+.home__identity-copy {
+    grid-area: 1 / 1;
+    align-self: start;
+    min-width: 0;
+}
+
+.home__identity-measure {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Le lien entre les deux métiers reste lisible par les technologies d’assistance. */
+.home__connector-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Le lien de navigation reste accessible au-dessus du volet replié. */
+.home__cta {
+    position: relative;
+    z-index: 17;
+}
+
+/* Sur les grands écrans, aligne le lien près du texte de présentation. */
+@media (min-width: 1200px) and (min-height: 720px) {
+    .home__cta {
+        top: clamp(-5rem, -7vh, -2.5rem);
+    }
+}
+
+/* Le X suit la première ligne du métier, même si son intitulé revient à la ligne. */
+.home .home__identity .home__industry-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4em;
+}
+
+.home__industry-label {
+    min-width: 0;
+}
+
+.home .home__identity .home__industry-mark {
+    flex: none;
+    width: 1.35em;
+    height: 1.05em;
+    margin-block-start: 0.175em;
+    font-size: clamp(1rem, 3.5vw, 1.75rem);
+}
+
+@media (max-width: 600px) {
+    .home__industry-line .home__primary-role {
+        margin-inline-end: 0;
+    }
+
+    .home .home__identity .home__industry-mark {
+        font-size: clamp(14px, 4vw, 20px);
+    }
+}
+
+@media (min-width: 900px) {
+    .home .home__identity .home__industry-mark {
+        font-size: clamp(1.25rem, 2.2vw, 2.5rem);
+    }
+}
+
+/* Sur les petits écrans, laisse la commande de thème libre à droite du lien. */
+@media (max-width: 360px) {
+    .home__cta {
+        width: min(100%, max(12rem, calc(100vw - 6rem)));
+    }
+}
+
+
+
+
+/* Conserve l’espace de présentation sur les petits écrans. */
+@media (max-width: 430px) {
+    .home__pitch .home__pitch-text {
+        min-block-size: 6lh;
+        align-content: center;
+    }
+}
+
+.home__pitch-reserve { display: none; }
+
+/* Preserve the scene's layout on wide, short screens while fitting the text below it. */
+.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__pitch-reserve {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__pitch-text:not(.home__pitch-reserve) {
+    position: fixed;
+    right: var(--gutter);
+    bottom: 0.5rem;
+    width: min(48vw, 80ch);
+    max-width: none;
+    font-size: clamp(1rem, 1vw, 1.125rem);
+    line-height: 1.3;
+    text-align: right;
+}
+
+.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__cta {
+    min-height: 3.25rem;
+}
+
+.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__cta .btn-more {
+    position: fixed;
+    left: var(--gutter);
+    bottom: 1rem;
+    width: 16rem;
+}
+
+@media (max-width: 430px) and (max-height: 520px) {
+    .shell--home .theme-toggle { bottom: 0.75rem; }
+}
+
+/* Les commandes restent accessibles sur les écrans de faible hauteur. */
+@media (max-height: 640px) {
+    .home__pitch { position: relative; top: -0.25rem; }
+    .home__cta { top: -0.5rem; }
+}
+
+@media (max-width: 430px) and (max-height: 640px) {
+    .home__cta .btn-more {
+        min-height: 2.75rem;
+    }
+}
+
+@media (max-width: 430px) {
+    .shell--home:has(.home-footer--side) .home__cta .btn-more {
+        width: min(16rem, calc(100vw - var(--gutter) - 8.25rem));
+        padding: 0.2rem 0.4rem;
+        gap: 0.4rem;
+    }
+
+    .shell--home:has(.home-footer--side) .home__cta .btn-more__text {
+        font-size: 0.85rem;
+        line-height: 1.15;
+    }
+}

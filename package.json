@@ -1,0 +1,26 @@
+{
+  "name": "site-page-presentation-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "vitest run src/contexts/home/__tests__/iconDimensions.spec.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:motion": "node check-motion-isolation.mjs && node check-motion.mjs && node check-motion-qualification.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.46",
+    "vue-router": "5.6.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vue/test-utils": "2.6.0",
+    "jsdom": "31.0.1",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,3 @@
+/* Fond critique appliqué avant le script de thème. */
+html { color-scheme: dark; background-color: #14161a; }
+html[data-theme="light"] { color-scheme: light; background-color: #faf6ec; }

@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   BOUNDED CONTEXT : PARCOURS — contexts/about/ui/about.css  (MOBILE FIRST)
+   Page « Mon parcours » (a-propos.html, .shell--about) : header complet avec
+   identité animée dans la nav (variante .nav--about en desktop).
+   Comportement JS associé : contexts/about/ui (composables) + V1 vanilla (révélation au scroll).
+   ========================================================================== */
+
+/* --- Variante de nav pour ce contexte (nameheadrer--careerpath de V01_03) ---
+   Base = mobile : l'identité occupe la gauche de la nav, le menu est le
+   plein écran du kernel. */
+
+/* --- Introduction (base = mobile) --- */
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0; /* item flex : autorise à rétrécir sous le min-content des images */
+}
+
+/* aucun descendant ne doit forcer la largeur de la page (overflow horizontal) */
+.about__intro,
+.about__grid,
+.about__story,
+.about__aside,
+.about__lead,
+.about__reco,
+.about__reco-viewport,
+.about__chapter,
+.timeline {
+    min-width: 0;
+}
+
+.about__intro {
+    width: 100%;
+    max-width: var(--content-max);
+    padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(2rem, 4vw, 3.5rem);
+}
+
+.about__intro-header {
+    max-width: 68ch;
+    margin-inline: auto;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+}
+
+.about__intro-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    color: var(--color-text);
+}
+
+.about__intro-title::after {
+    content: "";
+    display: block;
+    width: clamp(3rem, 10vw, 6rem);
+    height: 2px;
+    margin-top: 0.7rem;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+    pointer-events: none;
+}
+
+.about__identity {
+    font-size: 1.2em;
+}
+
+.about__identity .identity__name h1 {
+    margin: 0;
+    font-size: calc(20px + 1.5vw);
+    font-weight: 400;
+}
+
+.about__identity .identity__subtitle a {
+    font-size: calc(14px + 0.6vw);
+}
+
+.about__lead {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.4vw, 1.8rem);
+    max-width: 68ch;
+    margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+    color: var(--color-text);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+    line-height: 1.6;
+    word-spacing: normal;
+    text-align: left;
+}
+
+.about__lead p {
+    margin: 0;
+    padding: 0;
+    font-size: 1em;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+.about__lead .about__lead-intro {
+    font-size: clamp(1.12rem, 1.5vw, 1.45rem);
+    line-height: 1.55;
+}
+
+.about__lead > .img-row--grid {
+    gap: clamp(0.65rem, 2vw, 1.5rem);
+    padding: 0;
+}
+
+.about__lead > .img-row--grid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-color: color-mix(in srgb, var(--color-accent-2) 20%, var(--color-border));
+}
+
+/* --- Grille principale : base = colonne (mobile) --- */
+.about__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 100%;
+    max-width: var(--content-max);
+    padding: 2rem var(--gutter) 4rem;
+    box-sizing: border-box;
+}
+
+
+/* --- Parcours : pile de CARTES (encadrés) révélées au scroll --- */
+.about__story {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: none;
+}
+
+.about__story-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.15vw;
+    font-size: calc(20px + 1.5vw);
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2), var(--color-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* carte = encadré : liseré accent à gauche, surface translucide, ombre */
+.about__chapter {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    padding-left: clamp(1.75rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--color-surface) 72%, color-mix(in srgb, var(--color-accent) 18%, transparent)),
+        color-mix(in srgb, var(--color-background) 88%, color-mix(in srgb, var(--color-accent-2) 16%, transparent))
+    );
+    box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.8);
+    color: var(--color-text);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    line-height: 1.6;
+    text-align: left;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* liseré vertical dégradé orange -> bleu */
+.about__chapter::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(var(--color-accent), var(--color-accent-2));
+}
+
+.about__chapter:hover {
+    border-color: color-mix(in srgb, var(--color-accent-soft) 55%, var(--color-border));
+    box-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.85);
+}
+
+/* Les cartes apparaissent rapidement au passage dans la zone de lecture. */
+.about__story .about__chapter:nth-child(2) { --reveal-delay: 0ms; }
+.about__story .about__chapter:nth-child(3) { --reveal-delay: 35ms; }
+.about__story .about__chapter:nth-child(4) { --reveal-delay: 70ms; }
+.about__story .about__chapter:nth-child(n + 5) { --reveal-delay: 100ms; }
+
+html.js .about__chapter.reveal {
+    transition:
+        opacity 0.45s ease var(--reveal-delay, 0ms),
+        transform 0.45s var(--ease-out) var(--reveal-delay, 0ms),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* --- en-tête de carte : logo + titre sur une ligne, filet dessous --- */
+.about__chapter-head {
+    display: flex;
+    flex-wrap: wrap; /* très étroit : le titre passe sous le logo au lieu de déborder */
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.about__chapter-logo {
+    flex: none;
+    width: calc(50px + 5vw);
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+}
+
+.about__chapter-title {
+    min-width: 0; /* item flex : autorise le retour à la ligne (pas de débordement) */
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.15vw;
+    color: var(--color-orange);
+    font-size: calc(16px + 1vw);
+}
+
+.about__chapter-title span {
+    display: block;
+    color: var(--color-blue);
+    font-size: 0.7em;
+}
+
+/* --- corps de carte --- */
+.about__chapter-body p {
+    margin: 0;
+    padding-bottom: 1.2rem;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.6;
+    word-spacing: normal;
+}
+
+.about__chapter-body > :last-child {
+    padding-bottom: 0.5rem;
+}
+
+/* Les dimensions intrinsèques réservent la place avant le chargement. */
+.about__chapter-body .img-row img {
+    width: auto;
+}
+
+/* --- Contact : pilule CTA centrée, À LA FIN des chapitres (hors carte) --- */
+.about__contact {
+    align-self: center;
+    margin: 0;
+    padding: 1rem 2.2rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: calc(14px + 0.6vw);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.about__contact:hover {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.about__contact--flow {
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--gutter));
+    margin: 0 auto var(--about-space-section);
+}
+
+html.js .about__contact.reveal {
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s var(--ease-out),
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.about__contact a {
+    color: var(--color-blue);
+}
+
+.about__contact a:hover {
+    color: var(--color-orange);
+}
+
+/* --- Aside : timeline (base = mobile, dessous le texte) --- */
+.about__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 100%;
+    padding-top: 1rem;
+}
+
+.about__aside-identity {
+    font-size: 1.1em;
+    text-align: left;
+}
+
+.about__aside-identity .identity__name h2 {
+    margin: 0;
+    font-size: calc(16px + 0.8vw);
+    font-weight: 400;
+}
+
+.about__aside .timeline {
+    max-width: none;
+}
+
+/* ==========================================================================
+   RECOMMANDATIONS — carrousel de cartes retournables (flip 3D)
+   - scroll-snap horizontal (swipe au doigt), flèches + points ;
+   - carte active : bordure orange + légère élévation ;
+   - clic -> retournement animé (identité -> extrait + lien LinkedIn).
+   ========================================================================== */
+.about__reco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: var(--content-max);
+    padding: 2rem var(--gutter) 4rem;
+    box-sizing: border-box;
+}
+
+.about__reco-head {
+    text-align: center;
+}
+
+.about__reco-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--color-blue);
+    font-size: calc(16px + 1vw);
+    text-transform: uppercase;
+    letter-spacing: 0.15vw;
+}
+
+.about__reco-subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.95em;
+}
+
+/* Défilement horizontal et cartes retournables. */
+.about__reco-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 1rem 0.25rem 1.5rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+.about__reco-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.about__reco-track {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0 0.5rem;
+    list-style: none;
+}
+
+.about__reco-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: min(78vw, 300px);
+    scroll-snap-align: start;
+    perspective: 1200px;
+}
+
+.about__reco-card__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1;
+    width: 100%;
+    min-height: 26rem;
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.about__reco-card.is-flipped .about__reco-card__inner {
+    transform: rotateY(180deg);
+}
+
+.about__reco-face {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.5rem 1.25rem 4.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, var(--color-surface), var(--color-background));
+    box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.5);
+    backface-visibility: hidden;
+    text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about__reco-face--back {
+    transform: rotateY(180deg);
+}
+
+.about__reco-card.is-active .about__reco-face,
+.about__reco-card:focus-within .about__reco-face {
+    border-color: var(--color-orange);
+}
+
+.about__reco-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.about__reco-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--color-text);
+}
+
+.about__reco-role {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.about__reco-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: auto;
+    font-size: 0.8rem;
+}
+
+.about__reco-date { color: var(--color-muted); }
+.about__reco-relation { color: var(--color-green); }
+
+.about__reco-excerpt {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    font-style: italic;
+}
+
+.about__reco-link {
+    color: var(--color-accent-2);
+    font-size: 0.9rem;
+}
+
+.about__reco-toggle {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    min-height: 2.75rem;
+    width: calc(100% - 2rem);
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.about__reco-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.about__reco-arrow {
+    flex: none;
+}
+
+.about__reco-dots {
+    display: flex;
+    align-items: center;
+}
+
+.about__reco-dot {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.about__reco-dot::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-muted);
+}
+
+.about__reco-dot.is-active::before {
+    background: var(--color-orange);
+    transform: scale(1.35);
+}
+
+.about__reco-viewport:focus-visible,
+.about__reco-excerpt:focus-visible,
+.about__reco-dot:focus-visible,
+.about__reco-arrow:focus-visible,
+.about__reco-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__reco-viewport { scroll-behavior: auto; }
+    .about__reco-card__inner,
+    .about__reco-face { transition: none; }
+}
+
+/* ==========================================================================
+   DESKTOP (min-width: 900px) : grille 2 colonnes + nav--about à droite
+   ========================================================================== */
+@media (min-width: 900px) {
+    .about__identity {
+        font-size: 1.5em;
+    }
+
+    .about__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 62vw) minmax(0, auto);
+        justify-items: center;
+        align-content: start;
+    }
+
+
+    .about__story {
+        max-width: 62ch;
+    }
+
+    .about__aside {
+        align-items: center;
+    }
+
+    .about__aside .timeline {
+        max-width: 34rem;
+    }
+
+}
+
+/* ==========================================================================
+   ENTRÉE EN SCÈNE DU PARCOURS — fondu et déplacement court.
+   - .about__lead > * : texte/images de début de page, observés par useReveal
+     (sélecteur ".about .reveal, .about__lead > *"), délai via nth-child ;
+   - .about__chapter-head et .about__chapter-body > * : cascade interne à
+     chaque carte, déclenchée quand la carte reçoit .is-visible ;
+   Tout est fluide dans les deux sens (transition sur l'état de base).
+   ========================================================================== */
+
+/* Les grands blocs évitent le flou animé, coûteux à repeindre au scroll. */
+html.js :where(.about) .reveal {
+    transform: translateY(14px);
+    transition:
+        opacity 0.42s ease var(--reveal-delay, 0ms),
+        transform 0.42s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+html.js .about .reveal,
+html.js .about .reveal.is-visible {
+    filter: none;
+}
+
+/* --- texte de début de page (lead) --- */
+html.js .about__lead > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.42s ease var(--reveal-delay, 0ms),
+        transform 0.42s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+html.js .about__lead > *.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.about__lead > :nth-child(1)  { --reveal-delay: 0ms; }
+.about__lead > :nth-child(2)  { --reveal-delay: 30ms; }
+.about__lead > :nth-child(3)  { --reveal-delay: 60ms; }
+.about__lead > :nth-child(4)  { --reveal-delay: 90ms; }
+.about__lead > :nth-child(n + 5) { --reveal-delay: 120ms; }
+
+/* --- cascade interne à chaque carte (déclenchée par .is-visible sur la carte) --- */
+html.js .about__chapter .about__chapter-head,
+html.js .about__chapter .about__chapter-body > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+        opacity 0.38s ease calc(40ms + var(--reveal-delay, 0ms)),
+        transform 0.38s var(--ease-out) calc(40ms + var(--reveal-delay, 0ms));
+}
+
+html.js .about__chapter.is-visible .about__chapter-head,
+html.js .about__chapter.is-visible .about__chapter-body > * {
+    opacity: 1;
+    transform: none;
+}
+
+.about__chapter-head { --reveal-delay: 0ms; }
+.about__chapter-body > :nth-child(1)  { --reveal-delay: 20ms; }
+.about__chapter-body > :nth-child(2)  { --reveal-delay: 40ms; }
+.about__chapter-body > :nth-child(3)  { --reveal-delay: 60ms; }
+.about__chapter-body > :nth-child(n + 4) { --reveal-delay: 80ms; }
+
+/* --- reduced motion : tout visible immédiatement, sans animation --- */
+@media (prefers-reduced-motion: reduce) {
+    html.js .about .reveal,
+    html.js .about .reveal.is-visible,
+    html.js .about__lead > *,
+    html.js .about__chapter .about__chapter-head,
+    html.js .about__chapter .about__chapter-body > * {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+        clip-path: none;
+    }
+}
+
+/* ==========================================================================
+   TIMELINE — 3 colonnes par unité : rail (dessin) / texte / image.
+   UNE SEULE ligne verticale sur le conteneur .timeline :
+   - ::before = piste grise ; ::after = progression ORANGE unique, pilotée par
+     le scroll en JS (useTimelineProgress pose --tl-progress, 0..1) :
+     transform: scaleY(var(--tl-progress)) -> fluide, du centre du 1er donut
+     (top: 1.2em) au centre du dernier (bottom: 7.8em) ;
+   - z-index 0, SOUS les donuts (z-index 1, fond opaque) : la ligne n'est
+     jamais visible au travers des cercles ;
+   - chaque unité reçoit .is-reached quand la ligne dépasse son donut :
+     le donut pop (scale) et le texte/image apparaissent à ce moment-là.
+   ========================================================================== */
+
+.timeline {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-body);
+    font-size: 20px; /* même font-size que les unités -> em identiques */
+}
+
+@media (min-width: 900px) {
+    .timeline {
+        font-size: 25px;
+    }
+}
+
+/* --- piste grise + progression orange UNIQUE --- */
+.timeline::before,
+.timeline::after {
+    content: "";
+    position: absolute;
+    left: calc(1.5em - 0.1rem); /* centre du rail de 3em = centre des donuts */
+    top: 1.2em;                 /* centre du 1er donut */
+    bottom: var(--timeline-end, 7.8em); /* centre du dernier repère, mesuré au rendu */
+    width: 0.2rem;
+    border-radius: 0.1rem;
+    z-index: 0;
+}
+
+.timeline::before {
+    background: var(--color-border);
+}
+
+.timeline::after {
+    background: var(--timeline-color);
+    transform: scaleY(var(--tl-progress, 0)); /* piloté par le scroll (JS) */
+    transform-origin: top;
+}
+
+/* --- unité : grille 3 colonnes --- */
+.timeline__unit {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) auto; /* rail / texte / image */
+    column-gap: 1em;
+    align-items: start;
+    min-height: 9em;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* --- col 1 : le rail ne contient que le donut --- */
+.timeline__rail {
+    position: relative;
+    width: 3em;
+    align-self: stretch;
+}
+
+/* --- donut : anneau FIN orange, centre opaque couleur du fond, AU-DESSUS de
+   la ligne (z-index 1) ; scale 0.5 tant que la ligne ne l'a pas atteint --- */
+.timeline__dot {
+    position: absolute;
+    left: 50%;
+    top: 0.45em; /* centre à 1.2em = centre de la 1re ligne de texte */
+    transform: translateX(-50%) scale(0.5);
+    z-index: 1;
+    width: 1.5em;
+    height: 1.5em;
+    box-sizing: border-box;
+    border: 0.15em solid var(--timeline-color);
+    border-radius: 50%;
+    background: var(--color-background); /* opaque : masque la ligne */
+    /* transition (et non animation) : le pop est fluide DANS LES DEUX SENS,
+       y compris quand on remonte le scroll et que .is-reached disparaît */
+    transition: transform 0.5s var(--ease-out);
+}
+
+.timeline__unit.is-reached .timeline__dot {
+    transform: translateX(-50%) scale(1);
+}
+
+/* --- col 2 : le texte (apparaît quand la ligne atteint le donut) --- */
+.timeline__data {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease, transform 0.5s var(--ease-out);
+}
+
+.timeline__unit.is-reached .timeline__data {
+    opacity: 1;
+    transform: none;
+}
+
+.timeline__data p {
+    margin: 0.35em 0;
+    color: var(--color-text);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.timeline__data p:first-child {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.timeline__data .school     { color: var(--color-blue); }
+.timeline__data .entreprise { color: var(--color-orange); }
+.timeline__data .rqth       { color: var(--color-green); }
+
+/* --- col 3 : l'image --- */
+.timeline__img {
+    width: calc(50px + 5vw);
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--color-border);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease 0.1s, transform 0.5s var(--ease-out) 0.1s;
+}
+
+.timeline__unit.is-reached .timeline__img {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- reduced motion : ligne pleine, tout visible --- */
+@media (prefers-reduced-motion: reduce) {
+    .timeline::after {
+        transform: scaleY(1);
+    }
+
+    .timeline__dot {
+        transform: translateX(-50%) scale(1);
+        transition: none;
+    }
+
+    .timeline__data,
+    .timeline__img {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   FLUX SERPENTIN (desktop >= 1200px) : parcours + timeline fusionnés par date.
+   - masqué en dessous de 1200px (la grille .about__grid prend le relais,
+     avec la timeline EN DESSOUS des textes du parcours) ;
+   - une ligne SVG dégradée serpente entre les points alternés gauche/droite,
+     elle se dessine au scroll (--tl-progress -> stroke-dashoffset) et chaque
+     point s'allume (.is-reached) quand la ligne l'atteint.
+   ========================================================================== */
+.about__flow {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .about__grid {
+        display: none; /* remplacé par le flux serpentin */
+    }
+
+    .about__flow {
+        display: block;
+        position: relative;
+        width: 100%;
+        max-width: var(--content-max);
+        margin: 0 auto;
+        padding: 2rem var(--gutter) 4rem;
+        box-sizing: border-box;
+    }
+
+    .flow__svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .flow__path {
+        stroke: url(#flow-grad);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: var(--path-len, 1000px);
+        stroke-dashoffset: calc(var(--path-len, 1000px) * (1 - var(--tl-progress, 0)));
+    }
+
+    .flow__list {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .flow__row {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    /* alternance gauche/droite : la ligne serpente horizontalement */
+    .flow__row.is-left  { flex-direction: row; }
+    .flow__row.is-right { flex-direction: row-reverse; }
+
+    /* Les cartes gardent une marge latérale pour les repères et le tracé. */
+    .flow__row.is-left  .flow__card,
+    .flow__row.is-left  .flow__milestone { margin-right: auto; margin-left: calc(7% - 0.75rem); text-align: left; }
+    .flow__row.is-right .flow__card,
+    .flow__row.is-right .flow__milestone { margin-left: auto; margin-right: calc(7% - 0.75rem); text-align: left; }
+
+    .flow__row .flow__card,
+    .flow__row .flow__milestone {
+        width: min(72%, 34rem);
+        /* Le tracé passe derrière la carte sans traverser visuellement le texte. */
+        background-color: var(--color-background);
+    }
+
+    /* Les titres et leurs repères partagent une hauteur stable pendant le fondu. */
+    html.js .about__flow .flow__card.reveal,
+    html.js .about__flow .flow__milestone.reveal,
+    html.js .about__flow .about__chapter .about__chapter-head {
+        transform: none;
+    }
+
+    /* point sur la ligne (alterné) */
+    .flow__dot {
+        flex: none;
+        position: absolute;
+        top: 1.2rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        z-index: 2;
+    }
+
+    /* Repli avant le calcul du tracé, avec un rem entre le cercle et la carte. */
+    .flow__row.is-left  .flow__dot { left: calc(7% - 0.75rem - 1rem - 1.5rem); }
+    .flow__row.is-right .flow__dot { right: calc(7% - 0.75rem - 1rem - 1.5rem); }
+
+    .flow__dot-inner {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0.15em solid var(--color-accent);
+        border-radius: 50%;
+        background: var(--color-background);
+        transform: scale(0.5);
+        opacity: 0.6;
+        transition: transform 0.5s var(--ease-out), opacity 0.5s ease, background 0.5s ease;
+    }
+
+    .flow__row.is-reached .flow__dot-inner {
+        transform: scale(1);
+        opacity: 1;
+        background: var(--color-accent);
+        box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 70%, transparent);
+    }
+
+    /* jalon compact */
+    .flow__milestone {
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--color-border);
+        border-radius: 1rem;
+        background: linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--color-surface) 72%, color-mix(in srgb, var(--color-accent) 18%, transparent)),
+            color-mix(in srgb, var(--color-background) 88%, color-mix(in srgb, var(--color-accent-2) 16%, transparent))
+        );
+        box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.8);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    .flow__milestone-title {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-accent);
+    }
+
+    /* type du jalon : rqth en vert du site (comme la timeline mobile) */
+    .flow__milestone-title.rqth { color: var(--color-green); }
+
+    .flow__milestone-title a {
+        color: inherit;
+    }
+
+    .flow__milestone-year {
+        margin-left: 0.6em;
+        color: var(--color-blue);
+        font-size: 0.75em;
+    }
+
+    .flow__milestone-line {
+        margin: 0.2rem 0;
+        color: var(--color-white);
+        font-size: 0.9rem;
+    }
+
+    .flow__milestone-img {
+        margin-top: 0.6rem;
+        width: calc(50px + 5vw);
+        border-radius: 5px;
+        border: 1px solid var(--color-border);
+    }
+
+    .flow__row.is-right .flow__milestone-img {
+        margin-left: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .flow__path {
+            stroke-dashoffset: 0;
+        }
+
+        .flow__dot-inner {
+            transform: scale(1);
+            opacity: 1;
+            background: var(--color-accent);
+            transition: none;
+        }
+    }
+}
+
+
+/* Espacements de la composition inspirés de la suite de Fibonacci. */
+.about {
+    --about-space-small: 0.5rem;
+    --about-space-medium: 0.8125rem;
+    --about-space-large: 1.3125rem;
+    --about-space-section: 2.125rem;
+}
+
+.about__fibonacci {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: var(--about-space-medium);
+    margin-top: var(--about-space-large);
+}
+
+.about__fibonacci-label {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-muted);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
+.about__fibonacci-scene {
+    max-width: 100%;
+    padding-top: 2.5rem;
+    overflow: hidden;
+}
+
+.about__fibonacci-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.about__fibonacci-stage img {
+    display: block;
+    width: clamp(1.75rem, 4vw, 2.5rem);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.about__navigation {
+    width: min(100% - 2 * var(--gutter), 68ch);
+    margin: 0 auto var(--about-space-section);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.about__navigation-toggle {
+    --period-duration: 500ms;
+    width: 100%;
+    text-align: left;
+}
+
+.about__navigation-toggle .btn-more__text {
+    overflow-wrap: normal;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 0.35em;
+}
+
+.about__navigation-copy { min-width: 0; }
+
+.about__navigation-fractal {
+    flex: 1 0 2.4em;
+    margin-inline-end: 0.4em;
+    max-width: 3.25rem;
+    height: 2rem;
+    margin-inline-start: auto;
+    pointer-events: none;
+    color: #fa8a3c;
+    opacity: var(--fractal-opacity, 0);
+    transform: translateX(calc((var(--fractal-opacity, 0) - 1) * 0.4em));
+}
+
+.about__navigation-fractal g:nth-child(2),
+.about__navigation-fractal g:nth-child(3) { color: #60bdf0; }
+
+.about__navigation-period {
+    display: inline-block;
+    margin-inline-start: 0.35em;
+    color: inherit;
+    white-space: nowrap;
+    opacity: var(--period-visible, 0);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 60%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%;
+    mask-size: 250% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: calc(100% - var(--period-visible, 0) * 100%) 0;
+    mask-position: calc(100% - var(--period-visible, 0) * 100%) 0;
+    transition: opacity var(--period-duration) ease-out, mask-position var(--period-duration) ease-out;
+}
+
+.about__navigation-toggle.is-previewing {
+    --period-visible: 1;
+}
+
+@media (max-width: 500px) {
+    .about__navigation { width: calc(100% - 1rem); }
+    .about__navigation-toggle { gap: 0.25rem; padding-inline: 0.25rem; }
+    .about__navigation-toggle .btn-more__text { font-size: clamp(0.75rem, 3.65vw, 0.95rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__navigation-period { transition: none; }
+    .about__navigation-fractal g > g { transform: none !important; }
+}
+
+@media (forced-colors: active) {
+    .about__navigation-period { -webkit-mask: none; mask: none; }
+}
+
+.about__navigation-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--about-space-small) var(--about-space-medium);
+    margin: var(--about-space-small) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about__navigation-list[hidden] { display: none; }
+
+@media (max-width: 600px) {
+    .about__navigation-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+    .about__navigation-list:not([hidden]) { animation: about-navigation-reveal 220ms ease-out; }
+    @keyframes about-navigation-reveal {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+.about__navigation-list a {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.about__navigation-list a[aria-current="location"] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.about__navigation-toggle:focus-visible,
+.about__navigation-list a:focus-visible,
+.about__chapter-title:focus-visible,
+.about__reco-title:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.about__chapter-title,
+.about__reco-title {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+
+/* Le début du récit reste lisible dès le premier affichage. */
+html.js .about__lead > .about__lead-intro,
+html.js .about__lead > .img-row--grid {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+    transition: none;
+}
+
+.about__reco-face--front { cursor: pointer; }
+.about__reco-excerpt blockquote { margin: 0; }
+
+/* Projet de cours, présenté après le parcours professionnel. */
+.about__course {
+    width: min(calc(100% - 2 * var(--gutter)), 68ch);
+    margin: var(--about-space-section) auto;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-inline-start: 2px solid color-mix(in srgb, var(--color-accent) 70%, var(--color-accent-2));
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--color-surface) 75%, transparent);
+    color: var(--color-text);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.about__course-title {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 500;
+    line-height: 1.25;
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.about__course-title:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.about__course-body {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1rem;
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    line-height: 1.6;
+}
+
+.about__course-body p {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+.about__course-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}

@@ -1,0 +1,178 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { mount } from "@vue/test-utils";
+import { nextTick } from "vue";
+import { createMemoryHistory, createRouter } from "vue-router";
+import HomeFooter from "../ui/components/HomeFooter.vue";
+
+let wrapper;
+
+function mountFooter() {
+    const router = createRouter({
+        history: createMemoryHistory(),
+        routes: [
+            { path: "/", component: { template: "<div />" } },
+            { path: "/a-propos", component: { template: "<div />" } },
+        ],
+    });
+    return mount(HomeFooter, { attachTo: document.body, global: { plugins: [router] } });
+}
+
+function sendPointer(target, type, pointerType = "mouse") {
+    const event = new MouseEvent(type, { bubbles: type === "pointerdown" });
+    Object.defineProperty(event, "pointerType", { value: pointerType });
+    target.dispatchEvent(event);
+}
+
+afterEach(() => {
+    wrapper?.unmount();
+    wrapper = undefined;
+    vi.restoreAllMocks();
+});
+
+describe("pied de page de l’accueil", () => {
+    it("s’ouvre au survol de sa commande et se ferme au départ du pointeur", async () => {
+        wrapper = mountFooter();
+        const toggle = wrapper.get("button");
+        const footer = wrapper.get(".home-footer").element;
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+        sendPointer(footer, "pointerenter");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("true");
+        sendPointer(footer, "pointerleave");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+    });
+
+    it("maintient ouvert le volet sur lequel on clique après le survol", async () => {
+        wrapper = mountFooter();
+        const toggle = wrapper.get("button");
+        const footer = wrapper.get(".home-footer").element;
+        sendPointer(footer, "pointerenter");
+        await nextTick();
+        await toggle.trigger("click");
+        sendPointer(footer, "pointerleave");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("true");
+        await toggle.trigger("click");
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+    });
+
+    it("utilise la commande commune et adapte son orientation", async () => {
+        wrapper = mountFooter();
+        const toggle = wrapper.get("button");
+        expect(toggle.classes()).toContain("btn-more--icon");
+        expect(toggle.text()).toBe("");
+        expect(toggle.attributes("aria-label")).toBeTruthy();
+        expect(wrapper.get(".home-footer").classes()).toContain("home-footer--locked");
+        expect(toggle.attributes("data-direction")).toBe("up");
+        await toggle.trigger("click");
+        expect(wrapper.get(".home-footer").classes()).not.toContain("home-footer--locked");
+        expect(toggle.attributes("data-direction")).toBe("down");
+        expect(toggle.attributes("aria-controls")).toBe("home-footer-content");
+    });
+
+    it("place le volet ouvert dans le flux quand la zone de vol manque de place", async () => {
+        const stage = document.createElement("div");
+        stage.className = "skills-stage";
+        const icons = document.createElement("div");
+        icons.className = "tech-icons";
+        icons.style.setProperty("--pm-rise", "60px");
+        stage.append(icons);
+        document.body.append(stage);
+        try {
+            stage.getBoundingClientRect = () => ({ bottom: window.innerHeight - 100 });
+            wrapper = mountFooter();
+            await nextTick();
+            expect(wrapper.get(".home-footer").classes()).not.toContain("home-footer--flow");
+            await wrapper.get("button").trigger("click");
+            expect(wrapper.get(".home-footer").classes()).toContain("home-footer--flow");
+            wrapper.unmount();
+            wrapper = undefined;
+
+            stage.getBoundingClientRect = () => ({ bottom: window.innerHeight - 500 });
+            wrapper = mountFooter();
+            await nextTick();
+            expect(wrapper.get(".home-footer").classes()).not.toContain("home-footer--flow");
+        } finally {
+            stage.remove();
+        }
+    });
+
+    it("laisse défiler le contenu agrandi qui dépasse la fenêtre", async () => {
+        const stage = document.createElement("div");
+        stage.className = "skills-stage";
+        stage.innerHTML = '<div class="tech-icons"></div>';
+        stage.getBoundingClientRect = () => ({ top: 0, bottom: 100 });
+        const action = document.createElement("div");
+        action.className = "home__cta";
+        action.innerHTML = '<button class="btn-more"></button>';
+        action.firstElementChild.getBoundingClientRect = () => ({
+            top: window.innerHeight, bottom: window.innerHeight + 44, left: 0, right: 100,
+        });
+        document.body.append(stage, action);
+        try {
+            wrapper = mountFooter();
+            await nextTick();
+            expect(wrapper.get(".home-footer").classes()).not.toContain("home-footer--locked");
+            expect(wrapper.get("button").classes()).toContain("btn-more--icon");
+        } finally {
+            stage.remove();
+            action.remove();
+        }
+    });
+    it("ne s’ouvre pas quand le pointeur passe près du bas de l’écran", async () => {
+        wrapper = mountFooter();
+        window.dispatchEvent(new MouseEvent("pointermove", { clientY: window.innerHeight - 20 }));
+        await nextTick();
+        expect(wrapper.get("button").attributes("aria-expanded")).toBe("false");
+    });
+
+    it("permet l’ouverture au toucher ou au clavier et la fermeture par Échap", async () => {
+        wrapper = mountFooter();
+        const toggle = wrapper.get("button");
+        sendPointer(wrapper.get(".home-footer").element, "pointerenter", "touch");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+        await toggle.trigger("click");
+        expect(toggle.attributes("aria-expanded")).toBe("true");
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+        expect(wrapper.get("footer").attributes("aria-hidden")).toBe("true");
+    });
+
+    it("ferme un volet ouvert lors d’un contact extérieur", async () => {
+        wrapper = mountFooter();
+        const toggle = wrapper.get("button");
+        await toggle.trigger("click");
+        sendPointer(window, "pointerdown", "touch");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+    });
+
+    it("garde le volet ouvert pendant la navigation au clavier et rend le focus à la commande avec Échap", async () => {
+        wrapper = mountFooter();
+        const toggle = wrapper.get("button");
+        const root = wrapper.get(".home-footer").element;
+        sendPointer(root, "pointerenter");
+        await nextTick();
+        wrapper.get("footer a").element.focus();
+        sendPointer(root, "pointerleave");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("true");
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+        expect(document.activeElement).toBe(toggle.element);
+    });
+
+    it("retire les écouteurs au démontage", () => {
+        const remove = vi.spyOn(window, "removeEventListener");
+        wrapper = mountFooter();
+        wrapper.unmount();
+        wrapper = undefined;
+        for (const event of ["pointerdown", "keydown"]) {
+            expect(remove).toHaveBeenCalledWith(event, expect.any(Function));
+        }
+    });
+});
