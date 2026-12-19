@@ -37,6 +37,8 @@ jobs:
         run: npm run test:motion
       - name: Compiler le site à publier
         run: npm run build
+      - name: Vérifier l’adresse Patrick Nardi
+        run: cmp dist/index.html dist/patricknardi/index.html
       - name: Installer Firefox pour la recette du premier affichage
         run: npx playwright-core install --with-deps firefox
       - name: Vérifier le premier affichage en développement

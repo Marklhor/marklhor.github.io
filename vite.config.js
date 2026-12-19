@@ -1,4 +1,5 @@
 import { motionSource } from './motion-source.js';
+import { publicationAlias } from "./publication-alias.js";
 import { productionSecurityPolicy, securityHeaders } from "./security-policy.js";
 import { defineConfig } from "vite";
 import { metadataTags, pageMetadata } from "./src/core/domain/pageMetadata.js";
@@ -19,7 +20,7 @@ function staticMetadata() {
 }
 
 export default defineConfig({
-    plugins: [vue(), staticMetadata(), motionSource(), productionSecurityPolicy()],
+    plugins: [vue(), staticMetadata(), motionSource(), productionSecurityPolicy(), publicationAlias()],
     preview: { headers: securityHeaders },
     server: {
         port: 5173,
