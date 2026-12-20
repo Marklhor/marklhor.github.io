@@ -9,6 +9,7 @@ Voir [les règles d’architecture](ARCHITECTURE.md).
 | Accueil | `src/contexts/home/domain` et `ui` | Le domaine fournit le contenu, les libellés et la disposition. HomePage détient la préférence de lecture pour la navigation. TechIconList adapte les images et le cycle de vie Vue. |
 | Parcours | `src/contexts/about` | Garde ses données et sa présentation indépendantes de home. |
 | Présentation | `src/contexts/site-about` | Présentation du site et de ses projets. |
+| Dépôts GitHub | `src/contexts/github` | Catalogue public par domaine et espace, archives et rapports associés. |
 | Mentions légales | `src/contexts/legal` | Informations légales et confidentialité. |
 | Moteur réutilisable | `vendor/phimotion/src` | Import dynamique depuis TechIconList. Aucun import de Vue dans le moteur. Voir [la procédure de mise à jour](vendor/phimotion/README.md). |
 
