@@ -44,6 +44,10 @@ src/
       index.js            route de présentation du site
       domain/             textes et liens de présentation
       ui/views/           SiteAboutPage.vue
+    cv/
+      index.js            route du CV public
+      domain/             contenu du CV et liens de téléchargement
+      ui/                 page et animation décorative du CV
     legal/
       index.js            route des mentions légales
       domain/             informations légales à valider avant publication
@@ -70,6 +74,24 @@ src/
 - **Styles** : le kernel impose tokens/thème/base ; chaque contexte ne style
   que ses propres classes (`.home__*`, `.about__*`), mobile first.
 
+### API du bouton partagé
+
+`MarklhorActionButton` est exporté par `core/ui`. Le texte du bouton est fourni
+par le slot par défaut.
+
+```vue
+<MarklhorActionButton to="/mon-parcours" direction="right">
+    Découvrir mon parcours
+</MarklhorActionButton>
+```
+
+Les propriétés `to` et `href` sélectionnent respectivement un lien du routeur
+et un lien HTML. Sans destination, le composant rend un bouton natif.
+`direction` accepte `right`, `left`, `up` et `down`. `symbol` accepte
+`chevron` et `pause`. `animated` commande les transitions et `iconOnly`
+masque le texte visible. Pour une commande à icône seule, fournir un
+`aria-label` explicite.
+
 ## Carte des contextes
 
 | Contexte | Route | Responsabilité |
@@ -78,6 +100,7 @@ src/
 | home | / | Accueil et scène des icônes |
 | about (parcours) | /mon-parcours | Chapitres, timeline, Fibonacci et recommandations |
 | site-about | /a-propos | Présentation du site, signature et projets |
+| cv | /cv | CV public et téléchargement PDF |
 | legal | /mentions-legales | Informations légales et confidentialité |
 
 Le routeur conserve les anciens liens de chapitre /a-propos?section=….

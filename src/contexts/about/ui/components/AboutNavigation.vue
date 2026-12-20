@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { ActionButton } from "../../../../core/ui";
+import { MarklhorActionButton } from "../../../../core/ui";
 import { useNavigationFractal } from "../composables/useNavigationFractal";
 
 const props = defineProps({
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
 
 <template>
     <nav class="about__navigation" :class="{ 'is-open': expanded }" :aria-label="data.label">
-        <ActionButton
+        <MarklhorActionButton
             class="about__navigation-toggle"
             :class="{ 'is-previewing': preview }"
             :direction="expanded ? 'up' : 'down'"
@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
             @click="expanded = !expanded"
         >
             <span class="about__navigation-copy">
-                <span>{{ data.label }}</span>
+                <span class="about__navigation-label">{{ data.label }}</span>
                 <span id="about-navigation-period" class="about__navigation-period">
                     {{ data.periodLabel }}
                 </span>
@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
                     </g>
                 </g>
             </svg>
-        </ActionButton>
+        </MarklhorActionButton>
         <ol id="about-navigation-list" class="about__navigation-list" :hidden="!expanded">
             <li v-for="entry in data.entries" :key="entry.id">
                 <router-link

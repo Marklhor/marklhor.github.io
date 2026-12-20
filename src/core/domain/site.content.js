@@ -30,6 +30,7 @@ export const site = {
         items: [
             { label: "Accueil", to: "/" },
             { label: "Mon parcours", to: "/mon-parcours" },
+            { label: "Mon CV", to: "/cv" },
             { label: "À propos", to: "/a-propos" },
             { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
             { label: "Mes cours", href: "https://timmyweatherhead.github.io/site-cours/" },
@@ -49,7 +50,10 @@ export const site = {
         show: "Afficher le pied de page",
         hide: "Masquer le pied de page",
         navigationLabel: "Navigation du pied de page",
+        indexLabel: "Index du site",
+        indexSignature: "PN · Marklhor",
         newTabLabel: "nouvel onglet",
+        legalLink: { label: "Mentions légales", to: "/mentions-legales" },
         groups: [
             {
                 number: "01",
@@ -58,6 +62,7 @@ export const site = {
                     { label: "Accueil", to: "/" },
                     { label: "À propos", to: "/a-propos" },
                     { label: "Mon parcours", to: "/mon-parcours" },
+                    { label: "Mon CV", to: "/cv" },
                     { label: "Recommandations", to: { path: "/mon-parcours", query: { section: "recommandations" } } },
                 ],
             },
@@ -77,7 +82,6 @@ export const site = {
                     { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
                     { label: "GitHub · TimmyWeatherhead", href: "https://github.com/TimmyWeatherhead?tab=repositories" },
                     { label: "GitHub · Marklhor", href: "https://github.com/Marklhor?tab=repositories" },
-                    { label: "Mentions légales", to: "/mentions-legales" },
                 ],
             },
         ],

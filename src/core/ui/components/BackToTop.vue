@@ -4,7 +4,7 @@
 import { useBackToTop } from "../composables/useBackToTop";
 
 import { site } from "../../domain";
-import ActionButton from "./ActionButton.vue";
+import MarklhorActionButton from "./MarklhorActionButton.vue";
 
 const props = defineProps({
     inline: { type: Boolean, default: false },
@@ -14,10 +14,10 @@ const { showBackToTop, backToTop } = useBackToTop({ trackScroll: !props.inline }
 </script>
 
 <template>
-    <ActionButton v-if="inline" class="back-to-top-inline" direction="up" @click="backToTop">
+    <MarklhorActionButton v-if="inline" class="back-to-top-inline" direction="up" @click="backToTop">
         {{ site.backToTop.text }}
-    </ActionButton>
-    <ActionButton
+    </MarklhorActionButton>
+    <MarklhorActionButton
         v-else-if="showBackToTop"
         class="back-to-top"
         direction="up"

@@ -1,5 +1,5 @@
 <script setup>
-import { ActionButton } from "../../../../core/ui";
+import { MarklhorActionButton } from "../../../../core/ui";
 import { siteAbout } from "../../domain/about.content.js";
 import { site } from "../../../../core/domain";
 </script>
@@ -10,7 +10,10 @@ import { site } from "../../../../core/domain";
             <p class="site-about__signature">{{ site.title }}</p>
             <h1 id="site-about-title">{{ siteAbout.title }}</h1>
             <p class="site-about__lead">{{ siteAbout.introduction }}</p>
-            <ActionButton to="/mon-parcours">{{ siteAbout.journeyLabel }}</ActionButton>
+            <div class="site-about__actions">
+                <MarklhorActionButton to="/mon-parcours">{{ siteAbout.journeyLabel }}</MarklhorActionButton>
+                <MarklhorActionButton to="/cv">{{ siteAbout.cvLabel }}</MarklhorActionButton>
+            </div>
         </header>
         <section class="site-about__section" aria-labelledby="site-about-purpose">
             <h2 id="site-about-purpose">{{ siteAbout.purpose.title }}</h2>
@@ -26,13 +29,13 @@ import { site } from "../../../../core/domain";
                 <article v-for="project in siteAbout.projects" :key="project.title" class="site-about__project">
                     <h3>{{ project.title }}</h3>
                     <p>{{ project.text }}</p>
-                    <ActionButton :href="project.href">{{ project.action }}</ActionButton>
+                    <MarklhorActionButton :href="project.href">{{ project.action }}</MarklhorActionButton>
                 </article>
             </div>
         </section>
         <section class="site-about__section" aria-labelledby="site-about-contact">
             <h2 id="site-about-contact">{{ siteAbout.contactTitle }}</h2>
-            <ActionButton :href="siteAbout.contactHref">{{ siteAbout.contactLabel }}</ActionButton>
+            <MarklhorActionButton :href="siteAbout.contactHref">{{ siteAbout.contactLabel }}</MarklhorActionButton>
         </section>
     </article>
 </template>
@@ -46,6 +49,7 @@ import { site } from "../../../../core/domain";
     line-height: 1.65;
 }
 .site-about__header { max-width: 48rem; }
+.site-about__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .site-about__signature {
     color: var(--color-muted);
     font: 400 0.9rem/1.5 var(--font-body);

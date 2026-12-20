@@ -1066,6 +1066,7 @@ html.js .about__chapter.is-visible .about__chapter-body > * {
 }
 
 .about__navigation {
+    container: about-navigation / inline-size;
     width: min(100% - 2 * var(--gutter), 68ch);
     margin: 0 auto var(--about-space-section);
     font-family: "IBM Plex Sans", system-ui, sans-serif;
@@ -1081,18 +1082,34 @@ html.js .about__chapter.is-visible .about__chapter-body > * {
     overflow-wrap: normal;
     display: flex;
     align-items: center;
-    flex: 1;
-    gap: 0.35em;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.75em;
+    white-space: nowrap;
 }
 
-.about__navigation-copy { min-width: 0; }
+.about__navigation-copy {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.35em;
+    overflow: hidden;
+}
+
+.about__navigation-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
 .about__navigation-fractal {
-    flex: 1 0 2.4em;
+    flex: 0 0 2.4em;
+    width: 2.4em;
     margin-inline-end: 0.4em;
     max-width: 3.25rem;
     height: 2rem;
-    margin-inline-start: auto;
     pointer-events: none;
     color: #fa8a3c;
     opacity: var(--fractal-opacity, 0);
@@ -1104,7 +1121,7 @@ html.js .about__chapter.is-visible .about__chapter-body > * {
 
 .about__navigation-period {
     display: inline-block;
-    margin-inline-start: 0.35em;
+    flex: 0 0 auto;
     color: inherit;
     white-space: nowrap;
     opacity: var(--period-visible, 0);
@@ -1117,6 +1134,45 @@ html.js .about__chapter.is-visible .about__chapter-body > * {
     -webkit-mask-position: calc(100% - var(--period-visible, 0) * 100%) 0;
     mask-position: calc(100% - var(--period-visible, 0) * 100%) 0;
     transition: opacity var(--period-duration) ease-out, mask-position var(--period-duration) ease-out;
+}
+
+/* Keep the period available to assistive technology when space is limited. */
+.about__navigation-period {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@container about-navigation (min-width: 29rem) {
+    .about__navigation-period {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip-path: none;
+    }
+}
+
+@container about-navigation (min-width: 34rem) {
+    .about__navigation-fractal {
+        flex-basis: 3.25rem;
+        width: 3.25rem;
+    }
+}
+
+@container about-navigation (max-width: 16rem) {
+    .about__navigation-toggle .btn-more__text { gap: 0.5em; }
+    .about__navigation-fractal {
+        flex-basis: 1.8em;
+        width: 1.8em;
+        height: 1.5rem;
+        margin-inline-end: 0.2em;
+    }
 }
 
 .about__navigation-toggle.is-previewing {

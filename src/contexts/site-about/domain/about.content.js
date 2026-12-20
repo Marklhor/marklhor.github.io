@@ -28,4 +28,5 @@ export const siteAbout = {
     contactLabel: "Me retrouver sur LinkedIn",
     contactHref: "https://www.linkedin.com/in/patricknardidev/",
     journeyLabel: "Découvrir mon parcours",
+    cvLabel: "Consulter mon CV",
 };

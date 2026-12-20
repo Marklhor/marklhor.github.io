@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { ActionButton } from "../../../../core/ui";
+import { MarklhorActionButton } from "../../../../core/ui";
 import { useTheme } from "../../../../core/ui/composables/useTheme";
 
 import { courseMotion as controls } from "../../domain/courseMotion";
@@ -104,8 +104,8 @@ onBeforeUnmount(() => {
                 <div class="about__course-body">
                     <p v-for="paragraph in data.paragraphs" :key="paragraph">{{ paragraph }}</p>
                 </div>
-                <ActionButton class="about__course-link" data-pm-obstacle="course-link"
-                    :href="data.link.href">{{ data.link.label }}</ActionButton>
+                <MarklhorActionButton class="about__course-link" data-pm-obstacle="course-link"
+                    :href="data.link.href">{{ data.link.label }}</MarklhorActionButton>
             </section>
             <canvas aria-hidden="true"></canvas>
         </div>
@@ -118,9 +118,9 @@ onBeforeUnmount(() => {
                 </svg>
             </button>
             <div v-show="open" :id="controlsId" role="group" :aria-label="controls.group" class="course-panel">
-                <ActionButton data-command="play" @click="play">{{ controls.play }}</ActionButton>
-                <ActionButton direction="left" :disabled="!active" @click="restore">{{ controls.restore }}</ActionButton>
-                <ActionButton :disabled="!active" :symbol="paused ? 'chevron' : 'pause'" @click="togglePause">{{ paused ? controls.resume : controls.pause }}</ActionButton>
+                <MarklhorActionButton data-command="play" @click="play">{{ controls.play }}</MarklhorActionButton>
+                <MarklhorActionButton direction="left" :disabled="!active" @click="restore">{{ controls.restore }}</MarklhorActionButton>
+                <MarklhorActionButton :disabled="!active" :symbol="paused ? 'chevron' : 'pause'" @click="togglePause">{{ paused ? controls.resume : controls.pause }}</MarklhorActionButton>
                 <label>{{ controls.speed }}
                     <input type="range" :min="controls.min" :max="controls.max" :step="controls.step" v-model.number="speed"
                         @input="changeSpeed" />

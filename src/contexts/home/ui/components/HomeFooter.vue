@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { ActionButton, SiteFooter } from "../../../../core/ui";
+import { MarklhorActionButton, SiteFooter } from "../../../../core/ui";
 import { site } from "../../../../core/domain";
 
 const footerRoot = ref(null);
@@ -9,6 +9,8 @@ const availableHeight = ref(null);
 const fitsViewport = ref(true);
 const placeAtSide = ref(false);
 const compactLayout = ref(false);
+const drawerFits = ref(true);
+const drawerInFlow = ref(false);
 const hovered = ref(false);
 const pinned = ref(false);
 const dismissed = ref(false);
@@ -18,11 +20,21 @@ const closing = ref(false);
 const drawerPresented = computed(() => expanded.value || closing.value);
 const minimumDrawerHeight = 180;
 const inFlow = computed(() => availableHeight.value !== null && availableHeight.value < minimumDrawerHeight);
-const useDocumentFlow = computed(() => drawerPresented.value && (inFlow.value || !fitsViewport.value));
+const useDocumentFlow = computed(() => drawerPresented.value && (inFlow.value || !fitsViewport.value || drawerInFlow.value));
 const lockPage = computed(() => !drawerPresented.value && fitsViewport.value);
 let sizeObserver;
 let measureFrame;
 let mounted = false;
+let lastDrawerHeight = null;
+
+function measureDrawerFit() {
+    const inner = footerRoot.value?.querySelector(".site-footer__inner");
+    if (expanded.value && inner?.scrollHeight) lastDrawerHeight = inner.scrollHeight;
+    if (lastDrawerHeight === null || availableHeight.value === null) return;
+    const maximum = Math.min(window.innerHeight * 0.65, availableHeight.value);
+    drawerFits.value = lastDrawerHeight <= maximum + 1;
+    if (pinned.value && !drawerFits.value) drawerInFlow.value = true;
+}
 
 function measureAvailableHeight() {
     measureFrame = undefined;
@@ -36,6 +48,7 @@ function measureAvailableHeight() {
     const safeBottom = parseFloat(getComputedStyle(footerRoot.value).paddingBottom) || 0;
     const room = window.innerHeight - stageBottom - flight - toggle.getBoundingClientRect().height - safeBottom - 32;
     availableHeight.value = Math.max(0, Math.floor(room));
+    measureDrawerFit();
     // Keep native scrolling available if enlarged text or a very short viewport
     // makes essential content taller than the screen.
     const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
@@ -109,9 +122,20 @@ function onPanelFocusOut(event) {
 function toggle() {
     if (pinned.value) close();
     else {
+        const alreadyOpen = expanded.value;
         dismissed.value = false;
         pinned.value = true;
+        if (!drawerFits.value) {
+            drawerInFlow.value = true;
+            if (alreadyOpen) nextTick(scrollToDrawer);
+        }
     }
+}
+
+function scrollToDrawer() {
+    if (!mounted || !expanded.value || !useDocumentFlow.value) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    toggleButton.value?.$el?.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
 }
 
 function onOutsidePointerDown(event) {
@@ -134,17 +158,26 @@ watch(expanded, (open, wasOpen) => {
 function onDrawerAfterLeave() {
     if (expanded.value) return;
     closing.value = false;
+    drawerInFlow.value = false;
     if (fitsViewport.value && window.scrollY) {
         window.scrollTo({ top: 0, behavior: "instant" });
     }
 }
 
+function onDrawerAfterEnter() {
+    if (pinned.value) scrollToDrawer();
+}
+
 watch(expanded, async (open) => {
     await nextTick();
     if (!mounted || expanded.value !== open) return;
-    if (open && useDocumentFlow.value) {
-        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        toggleButton.value?.$el?.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
+    if (open) {
+        measureDrawerFit();
+        // Hover can preview the drawer without moving the page. Explicit
+        // activation places oversized content in the document flow.
+        if (pinned.value && !drawerFits.value) drawerInFlow.value = true;
+        await nextTick();
+        if (!mounted || !expanded.value) return;
     }
 });
 
@@ -157,7 +190,7 @@ onMounted(() => {
     measureAvailableHeight();
     if (typeof ResizeObserver !== "undefined") {
         sizeObserver = new ResizeObserver(scheduleMeasurement);
-        for (const element of document.querySelectorAll(".home__article, .home__identity, .skills-stage, .home__pitch, .home__cta")) {
+        for (const element of document.querySelectorAll(".home__article, .home__identity, .skills-stage, .home__pitch, .home__cta, .home-footer .site-footer__inner")) {
             sizeObserver.observe(element);
         }
     }
@@ -183,7 +216,7 @@ onBeforeUnmount(() => {
         @pointerenter="onPointerEnter"
         @pointerleave="onPointerLeave"
     >
-        <ActionButton
+        <MarklhorActionButton
             ref="toggleButton"
             class="home-footer__toggle"
             icon-only
@@ -193,8 +226,8 @@ onBeforeUnmount(() => {
             :aria-label="expanded ? site.footer.hide : site.footer.show"
             @click="toggle"
         >
-        </ActionButton>
-        <Transition name="footer-drawer" @after-leave="onDrawerAfterLeave">
+        </MarklhorActionButton>
+        <Transition name="footer-drawer" @after-enter="onDrawerAfterEnter" @after-leave="onDrawerAfterLeave">
             <div v-show="expanded" class="home-footer__drawer" :inert="!expanded">
                 <div class="home-footer__clip">
                     <div class="home-footer__content">
@@ -272,6 +305,11 @@ onBeforeUnmount(() => {
 .home-footer__content :deep(.site-footer__description) {
     margin-top: 0.1rem;
     font-size: 0.75rem;
+}
+
+.home-footer__content :deep(.site-footer__index-title) {
+    padding-bottom: 0.3rem;
+    font-size: 0.65rem;
 }
 
 .home-footer__content :deep(.site-footer__mark) {
