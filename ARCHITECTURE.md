@@ -101,6 +101,13 @@ masque le texte visible. Pour une commande à icône seule, fournir un
 | about (parcours) | /mon-parcours | Chapitres, timeline, Fibonacci et recommandations |
 | site-about | /a-propos | Présentation du site, signature et projets |
 | cv | /cv | CV public et téléchargement PDF |
+| github | /github | Catalogue local des dépôts publics, filtres et téléchargements |
+
+Le catalogue GitHub utilise un instantané public dans `src/contexts/github/domain/github.repositories.json`.
+Les descriptions, domaines et rapports associés sont gérés dans `github.content.js`.
+La commande explicite `npm run sync:github` actualise les seules métadonnées publiques.
+La navigation et la compilation ne dépendent d’aucun appel à GitHub. Les forks sont
+masqués par défaut et disponibles avec le filtre dédié.
 | legal | /mentions-legales | Informations légales et confidentialité |
 
 Le routeur conserve les anciens liens de chapitre /a-propos?section=….

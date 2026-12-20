@@ -20,8 +20,8 @@ export const siteAbout = {
         {
             title: "PhiMotion",
             text: "Un moteur graphique expérimental consacré au mouvement des cubes et aux compositions inspirées de la suite de Fibonacci.",
-            action: "Découvrir PhiMotion",
-            href: "https://github.com/Marklhor/PhiMotion",
+            action: "Voir le dépôt PhiMotion",
+            to: { path: "/github", query: { projet: "Marklhor/PhiMotion" } },
         },
     ],
     contactTitle: "Contact",

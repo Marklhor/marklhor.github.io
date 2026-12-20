@@ -5,6 +5,7 @@ import { routes as aboutRoutes } from "../contexts/site-about";
 import { routes as parcoursRoutes } from "../contexts/about";
 import { routes as legalRoutes } from "../contexts/legal";
 import { routes as cvRoutes } from "../contexts/cv";
+import { routes as githubRoutes } from "../contexts/github";
 
 import { pageMetadata } from "../core/domain/pageMetadata.js";
 
@@ -12,7 +13,7 @@ import { pageMetadata } from "../core/domain/pageMetadata.js";
    (voir ARCHITECTURE.md — context map). */
 const router = createRouter({
     history: createWebHashHistory(),
-    routes: [...homeRoutes, ...parcoursRoutes, ...aboutRoutes.map(route => ({ ...route, component: () => import("./AboutEntry.vue") })), ...legalRoutes, ...cvRoutes],
+    routes: [...homeRoutes, ...parcoursRoutes, ...aboutRoutes.map(route => ({ ...route, component: () => import("./AboutEntry.vue") })), ...legalRoutes, ...cvRoutes, ...githubRoutes],
     scrollBehavior: (to, from, savedPosition) => {
         if (savedPosition) return savedPosition;
         if (to.path === from.path || (to.path === "/mon-parcours" && to.query.section)) return false;

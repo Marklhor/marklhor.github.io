@@ -1,0 +1,153 @@
+import snapshots from "./github.repositories.json";
+
+export const githubAccounts = [
+    { id: "Marklhor", label: "Marklhor", url: "https://github.com/Marklhor?tab=repositories" },
+    { id: "TimmyWeatherhead", label: "TimmyWeatherhead", url: "https://github.com/TimmyWeatherhead?tab=repositories" },
+    { id: "patrickNardiDev", label: "patrickNardiDev", url: "https://github.com/orgs/patrickNardiDev/repositories" },
+];
+
+export const githubDomains = [
+    { id: "web", label: "Web" },
+    { id: "applications", label: "Applications" },
+    { id: "animation", label: "Animation" },
+    { id: "pedagogie", label: "Pédagogie" },
+    { id: "data", label: "Données" },
+    { id: "securite", label: "Sécurité" },
+    { id: "documentation", label: "Documentation" },
+    { id: "outils", label: "Outils" },
+    { id: "autres", label: "Autres" },
+];
+
+export const githubPage = {
+    title: "Mes dépôts GitHub",
+    introduction: "Retrouvez mes projets, outils et ressources dans leurs différents espaces GitHub.",
+    domainLabel: "Domaine",
+    accountLabel: "Espace GitHub",
+    allDomains: "Tous les domaines",
+    allAccounts: "Tous les espaces",
+    searchLabel: "Rechercher un dépôt",
+    searchPlaceholder: "Nom, technologie ou projet",
+    forksLabel: "Inclure les forks",
+    forkBadge: "Fork",
+    archivedBadge: "Archivé",
+    repositoryAction: "Voir le dépôt",
+    zipAction: "ZIP complet",
+    reportAction: "Télécharger le rapport",
+    siteAction: "Voir le site",
+    profileAction: "Voir cet espace",
+    clearAction: "Effacer les filtres",
+    selectedLabel: "Dépôt sélectionné",
+    clearSelection: "Voir tous les dépôts",
+    moreAction: "Afficher davantage",
+    empty: "Aucun dépôt ne correspond à ces filtres.",
+    resultLabel: "Dépôts trouvés",
+    branchLabel: "Branche",
+    zipNote: "Le ZIP contient les fichiers de la branche indiquée.",
+    snapshotNote: "Catalogue des dépôts publics. Les informations sont actualisées lors de sa mise à jour.",
+    externalLabel: "nouvel onglet",
+};
+
+// Les catégories et les textes restent éditoriaux. La synchronisation ne les remplace jamais.
+const editorial = {
+    "marklhor.github.io": ["web", "Site PN", "Portfolio personnel et présentation du parcours."],
+    "pn_portfolio": ["web", "Portfolio historique", "Première version du portfolio en technologies web."],
+    "phimotion": ["animation", "PhiMotion", "Moteur graphique et animations interactives de cubes."],
+    "site-cours": ["pedagogie", "Site de cours", "Ressources de révision organisées par matière."],
+    "cours": ["pedagogie", "Cours", "Collection de cours et ressources pédagogiques."],
+    "timmyweatherhead.github.io": ["web", "Site Timmy Weatherhead", "Site associé à l’identité Timmy Weatherhead."],
+    "jeu-biomecanique": ["applications", "Jeu biomécanique", "Projet de jeu web."],
+    "rapportstage2024_ntico_clientvuejs_serveurjavaspringboot": ["documentation", "Rapport de stage 2024", "Rapport de stage consacré à une application Vue.js et Spring Boot."],
+    "2isa2022_projet_fil_rouge_jalon1_appli_laravel": ["web", "Projet fil rouge · Laravel", "Application web réalisée pendant la formation."],
+    "2isa2022_projet_fil_rouge_jalon2_winforms_apirest": ["applications", "Projet fil rouge · WinForms et API REST", "Application de bureau et API REST."],
+    "cig_death_first_search_ep2_solution": ["applications", "Death First Search", "Solution C# d’un exercice de programmation."],
+    "simplon-powerbi-projet01": ["data", "Projet Power BI", "Projet de visualisation de données."],
+    "2isa_correctionexosphpcda7": ["pedagogie", "Corrections PHP", "Corrections d’exercices PHP."],
+    "2isa_css_sylvain": ["pedagogie", "Exercices CSS", "Exercices de mise en forme web."],
+    "2isa_tpobjet_cours_cda7": ["pedagogie", "Travaux pratiques objet", "Cours et corrections de programmation orientée objet."],
+    "5-stars-rate": ["web", "Notation cinq étoiles", "Composant de notation en HTML, CSS et JavaScript."],
+    "8264046-construisez-un-site-web-a-l-aide-du-framework-symfony7": ["web", "Site web Symfony 7", "Exercices de développement avec Symfony."],
+    "dotnet-maui-application": ["applications", ".NET MAUI · Application", "Exemple d’application multiplateforme."],
+    "dotnet-maui-sqlite": ["applications", ".NET MAUI · SQLite", "Application multiplateforme avec stockage SQLite."],
+    "dotnet-maui-workshop": ["pedagogie", "Atelier .NET MAUI", "Support d’atelier sur le développement multiplateforme."],
+    "figma": ["pedagogie", "Figma", "Cours et exercices de maquettage."],
+    "larafortify": ["securite", "Laravel Fortify", "Exemple d’authentification avec Fortify."],
+    "laravel": ["web", "Laravel", "Dépôt du framework web Laravel."],
+    "m7bookapi": ["applications", "M7Book API", "Exemple d’injection de dépendances dans une API C#."],
+    "mini-projet-conflit": ["outils", "Mini-projet conflits", "Exercice de gestion des conflits de version."],
+    "net8_vuejs_vite": ["web", ".NET 8 · Vue.js · Vite", "Application web associant .NET et Vue.js."],
+    "openclassrooms_api_hr-association": ["applications", "API HR Association", "Projet pédagogique de développement d’API."],
+    "openclassroom_fastjson": ["applications", "Fastjson", "Dépôt consacré à la bibliothèque Java Fastjson."],
+    "openclassroom_oc-install-ide-cours": ["pedagogie", "Environnement Java", "Support de cours sur l’installation d’un environnement Java."],
+    "openclassroom_simplifiez-le-developpement-dapplications-java-avec-spring": ["pedagogie", "Java et Spring", "Code associé à un cours sur Spring."],
+    "opensourceapp_switchtoopen": ["outils", "SwitchToOpen", "Projet lié aux logiciels libres."],
+    "postcss": ["pedagogie", "Cours PostCSS", "Ressources sur la transformation des feuilles de style."],
+    "python-streamlit-navigation-bar": ["web", "Navigation Streamlit", "Composant de navigation pour Streamlit."],
+    "raccourcisvscode": ["outils", "Raccourcis VS Code", "Aide-mémoire des raccourcis de l’éditeur."],
+    "simplon---secureconnect-streamlit": ["securite", "SecureConnect", "Projet de formation réalisé avec Streamlit."],
+    "simplon--projet-sqlalchemy": ["data", "Projet SQLAlchemy", "Projet de formation autour de SQLAlchemy."],
+    "simplon_devia2023": ["data", "Simplon DEVIA 2023", "Travaux de formation en développement et intelligence artificielle."],
+    "simplon_ex_pendu": ["applications", "Jeu du pendu", "Exercice de programmation du jeu du pendu."],
+    "simplon_morpion_alexis": ["applications", "Jeu du morpion", "Exercice de programmation du morpion."],
+    "simplon_streamlit": ["data", "Travaux Streamlit", "Travaux pratiques autour de Streamlit."],
+    "simplon_tp_caesar": ["securite", "Exercice César", "Travaux pratiques sur le chiffrement de César."],
+    "simplon_voitures_occasion": ["data", "Prédiction des prix automobiles", "Projet de prédiction du prix de voitures d’occasion."],
+    "translated-content": ["documentation", "Contenu traduit MDN", "Dépôt de traductions de la documentation MDN."],
+    "websecbiblio": ["securite", "Bibliographie WebSec", "Bibliographie sur la sécurité web."],
+};
+
+const reportPaths = {
+    "patrickNardiDev/RapportStage2024_Ntico_ClientVueJS_ServeurJavaSpringBoot":
+        "PATRICK_NARDI_StageNtico_ApplicationWebAPIREST_VueJsJavaSpringBoot.pdf",
+};
+
+const siteUrls = {
+    "Marklhor/marklhor.github.io": "https://marklhor.github.io/",
+    "TimmyWeatherhead/site-cours": "https://timmyweatherhead.github.io/site-cours/",
+};
+
+const featured = [
+    "Marklhor/marklhor.github.io",
+    "Marklhor/PhiMotion",
+    "TimmyWeatherhead/site-cours",
+    "patrickNardiDev/RapportStage2024_Ntico_ClientVueJS_ServeurJavaSpringBoot",
+];
+
+const encodePath = (path) => path.split("/").map(encodeURIComponent).join("/");
+
+export function makeRepository(snapshot) {
+    const { owner, name, branch, fork, archived, language } = snapshot;
+    const id = owner + "/" + name;
+    const [domain, title, description] = editorial[name.toLowerCase()]
+        || ["autres", name, ""];
+    const url = "https://github.com/" + encodeURIComponent(owner) + "/" + encodeURIComponent(name);
+    const reportPath = reportPaths[id];
+    const branchPath = encodePath(branch);
+    return {
+        id, owner, name, branch, fork, archived, language, domain, title, description, url,
+        zipUrl: url + "/archive/refs/heads/" + branchPath + ".zip",
+        reportUrl: reportPath ? url + "/raw/refs/heads/" + branchPath + "/" + encodePath(reportPath) : null,
+        siteUrl: siteUrls[id] || null,
+    };
+}
+
+export const repositories = snapshots.map(makeRepository).sort((a, b) => {
+    const rank = (id) => featured.includes(id) ? featured.indexOf(id) : featured.length;
+    return rank(a.id) - rank(b.id) || a.title.localeCompare(b.title, "fr") || a.owner.localeCompare(b.owner);
+});
+
+export function normalizeSearch(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+export function filterRepositories(items, { domain = "all", account = "all", search = "", includeForks = false, project = "" } = {}) {
+    const terms = normalizeSearch(search).split(/\s+/).filter(Boolean);
+    return items.filter((item) => {
+        if (project) return item.id === project;
+        if (!includeForks && item.fork) return false;
+        if (domain !== "all" && item.domain !== domain) return false;
+        if (account !== "all" && item.owner !== account) return false;
+        const label = githubDomains.find((entry) => entry.id === item.domain)?.label;
+        const text = normalizeSearch([item.id, item.title, item.description, item.language, label].join(" "));
+        return terms.every((term) => text.includes(term));
+    });
+}

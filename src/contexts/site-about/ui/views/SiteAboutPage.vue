@@ -29,7 +29,7 @@ import { site } from "../../../../core/domain";
                 <article v-for="project in siteAbout.projects" :key="project.title" class="site-about__project">
                     <h3>{{ project.title }}</h3>
                     <p>{{ project.text }}</p>
-                    <MarklhorActionButton :href="project.href">{{ project.action }}</MarklhorActionButton>
+                    <MarklhorActionButton :to="project.to" :href="project.href">{{ project.action }}</MarklhorActionButton>
                 </article>
             </div>
         </section>

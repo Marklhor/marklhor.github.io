@@ -34,9 +34,7 @@ export const site = {
             { label: "À propos", to: "/a-propos" },
             { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
             { label: "Mes cours", href: "https://timmyweatherhead.github.io/site-cours/" },
-            { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
-            { label: "GitHub · TimmyWeatherhead", href: "https://github.com/TimmyWeatherhead?tab=repositories" },
-            { label: "GitHub · Marklhor", href: "https://github.com/Marklhor?tab=repositories" },
+            { label: "GitHub", to: "/github" },
         ],
     },
 
@@ -71,7 +69,7 @@ export const site = {
                 title: "Projets",
                 links: [
                     { label: "Site de cours Timmy", href: "https://timmyweatherhead.github.io/site-cours/" },
-                    { label: "PhiMotion", href: "https://github.com/Marklhor/PhiMotion" },
+                    { label: "PhiMotion", to: { path: "/github", query: { projet: "Marklhor/PhiMotion" } } },
                 ],
             },
             {
@@ -79,9 +77,7 @@ export const site = {
                 title: "Contact & sources",
                 links: [
                     { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
-                    { label: "GitHub", href: "https://github.com/orgs/patrickNardiDev/repositories" },
-                    { label: "GitHub · TimmyWeatherhead", href: "https://github.com/TimmyWeatherhead?tab=repositories" },
-                    { label: "GitHub · Marklhor", href: "https://github.com/Marklhor?tab=repositories" },
+                    { label: "GitHub", to: "/github" },
                 ],
             },
         ],
