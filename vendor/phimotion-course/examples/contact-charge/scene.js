@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
-// PN adaptation of Marklhor/PhiMotion 851d305, examples/contact-charge/scene.js.
-// The host supplies semantic HTML, theme and controls instead of the lab.
+import { createContactResponse } from "./contact-response.js";
+import { advancePlay, advanceReturn } from "./stepping.js";
+import { compression } from "./compression.js";
+import { advanceCharge, projectBlast } from "./overload.js";
+import { integrateMotion } from "./integration.js";
 import { faces, interact, releaseGrip } from "./interaction.js";
 import { bindPointer } from "./pointer.js";
 import { createBoundaries, obstacle } from "./boundaries.js";
@@ -9,7 +12,7 @@ import { createSceneClock, createFrameLoop } from "../../src/lifecycle.js";
 import { corners as vertices } from "../../src/projection.js";
 import { clamp, smooth, golden, random } from "../../src/math.js";
 import { flightDistance, explosion } from "../../src/motion.js";
-import { createPlaySettings, createSceneOptions, presets } from "./settings.js";
+import { chargeRanges, ranges, createProfiles, createPlaySettings, createSceneOptions, presets } from "./settings.js";
 import { electricalResponse } from './conductivity.mjs';
 import { createMaterialModel, cubeRole } from './materials.mjs';
 import {createResidualCharge} from './residual-charge.mjs';
@@ -22,10 +25,11 @@ export function mountScene(root, {autoplay=true, dark, speedPercent, electric=tr
  const document=root.ownerDocument, window=document.defaultView;
  const events=new AbortController();
  const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal});
- const timer=createSceneClock(),settings=createPlaySettings(playSettings);
+ const timer=createSceneClock(),settings=createPlaySettings(playSettings),profiles=createProfiles();
  let count=0;
  const enabled=()=>!timer.disposed&&visible&&!document.hidden&&!timer.paused&&!reduce.matches;
 function supportCharge(){
+ function strike(event,gain,power){return cascade.strike(event,gain,power,Math.min(tw,th),hold?.body)}
  let cfg,state,cascade,energy;
  function clear(){state=null;cascade?.clear();energy?.clear()}
  function configure(options){
@@ -35,72 +39,18 @@ function supportCharge(){
   cascade=cfg?createCascade(cfg,energy,materials.metal):null
  }
  const X=a=>a.cx+a.x,Y=a=>a.cy+a.y;
- function touch(a,b,gap){
-  const x=X(a)-X(b),y=Y(a)-Y(b);
-  if(Math.abs(x)>a.hx+b.hx+gap||Math.abs(y)>a.hy+b.hy+gap)return false;
-  for(const z of [a.edges,b.edges])for(let i=2;i<12;i+=4){
-   const u=z[i],v=z[i+1];
-   if(Math.abs(x*u+y*v)>radius(a.edges,u,v)+radius(b.edges,u,v)+gap)return false
-  }
-  return true
- }
  function step(list,dt){
   if(!cfg||!hold){state=null;return}
-  const a=hold.body,u=Math.min(tw,th),gap=u*.09;
-  const {value,metal}=materials;
-  if(!list.includes(a)||!metal(a)){state=null;return}
+  const u=Math.min(tw,th);
+  const loadResult=compression(list,hold,u,w,h,game,materials,cfg);
+  if(!loadResult){state=null;return}
   if(state?.hold!==hold)state={hold,q:0,links:[]};
-  const dx=X(a)+gripOffset(a,0)-hold.X,dy=Y(a)+gripOffset(a,1)-hold.Y;
-  const lose=()=>{
-   if(state.links.length&&cfg.residualMs&&cfg.releasePercent){
-    energy.release(a,state.q);state.q=0
-   }
-   state.q=Math.max(0,state.q-dt*1000/cfg.decayMs);state.links=[]};
-  if(Math.hypot(dx,dy)<u*.015)return lose();
-  const members=[a],links=[],supports=new Set();
-  let gain=metal(a),sx=0,sy=0;
-  for(const o of members){
-   const x=X(o),y=Y(o);
-   function support(key,nx,ny,px,py){
-    const pressure=dx*nx+dy*ny;
-    if(!value(key)||pressure<u*.015)return;
-    links.push({o,px,py});
-    if(!supports.has(key)){
-     supports.add(key);sx+=nx*pressure;sy+=ny*pressure;gain=Math.min(gain,value(key))
-    }
-   }
-   if(x-o.hx<=gap)support('left',1,0,0,y);
-   if(w-x-o.hx<=gap)support('right',-1,0,w,y);
-   if(y-o.hy<=gap)support('top',0,1,x,0);
-   if(h-y-o.hy<=gap)support('bottom',0,-1,x,h);
-   const r=game.button,px=r.cx+Math.max(-r.rx,Math.min(r.rx,x-r.cx)),py=r.cy+Math.max(-r.ry,Math.min(r.ry,y-r.cy));
-   const m=Math.hypot(x-px,y-py),nx=(x-px)/(m||1),ny=(y-py)/(m||1);
-   if(m&&m<=r.clearance+radius(o.edges,nx,ny)+gap)support('button',nx,ny,px+nx*(r.corner+1),py+ny*(r.corner+1));
-   for(const b of list){
-    if(members.length>=12)break;
-    if(members.includes(b)||!metal(b)||Math.hypot(X(b)-X(a),Y(b)-Y(a))>4*u||!touch(o,b,gap))continue;
-    if((x-X(b))*dx+(y-Y(b))*dy<=0)continue;
-    if(o!==a&&Math.abs(o.layer-b.layer)>contact.depth&&game.dwell[Math.min(o.id,b.id)*game.bodies.length+Math.max(o.id,b.id)]<contact.grace)continue;
-    members.push(b);gain=Math.min(gain,metal(b));links.push({o,b})
-   }
-  }
-  const force=clamp(Math.hypot(sx,sy)/(u*cfg.pressurePercent/100));
-  if(!force)return lose();
-  const key=[...supports].sort().join('/');
-  if(state.key&&!state.key.split('/').some(k=>supports.has(k)))state.q=0;
-  if(!state.links.length)state.q=Math.max(state.q,energy.take(a));
-  state.key=key;state.links=links;
-  state.q+=dt*1000*force*(gain/100)/cfg.chargeMs;
-  if(state.q<1)return;
-  const angle0=Math.atan2(sy,sx);
-  cascade.start(a,members,angle0);
+  if(!advanceCharge(state,loadResult,dt,cfg,energy))return;
+  const {members,sx,sy}=loadResult;
+  cascade.start(hold.body,members,Math.atan2(sy,sx));
   for(const o of members)energy.take(o);
   releaseHold();
-  members.sort((p,q)=>sy*(X(p)-X(q))-sx*(Y(p)-Y(q)));
-  members.forEach((o,i)=>{
-   const angle=angle0+1.23*((i+.5)/members.length-.5),speed=u*10*cfg.blastPercent/100;
-   o.vx=Math.cos(angle)*speed;o.vy=Math.sin(angle)*speed;o.turn=(i%2?1:-1)*5
-  });
+  projectBlast(loadResult,u,cfg);
   state=null
  }
  function draw(){
@@ -228,7 +178,7 @@ function supportCharge(){
    state=null
   },
   residual(body){return energy?.read(body)??0},
-  contact(event,gain,power){if(!game.release)return energy?.contact(event,gain,power,()=>cascade.strike(event,gain,power,Math.min(tw,th),hold?.body))},
+  contact(event,gain,power){if(!game.release)return energy?.contact(event,gain,power,strike)},
   decay(ms,apart){energy?.advance(ms,apart)},
   advance(ms){if(!game)clear();else if(game.release)cascade?.clear();else cascade?.advance(ms*timer.rate,game.bodies,Math.min(tw,th),hold?.body)},get level(){return state?.q??0}}
 }
@@ -356,15 +306,14 @@ function shower(c,x,y,u,t,mode,power){
 // Only the three strongest new contacts in each frame are candidates.
 let now=0,queue=[],active=[],locks=new Map(),session;
 function clear(){now=0;queue=[];active=[];locks.clear()}
+const respond=createContactResponse(e=>overload.contact(e,e.gain,e.power),enqueue);
 function impact(a,b,x,y,nx,ny,speed,kind='pair'){
  if(!cfg.enabled||!timer.rate)return;
  if(session!==game){clear();session=game}
- const power=clamp(speed/(9*Math.min(tw,th)));
-
- const response=materials.response(a,b,kind,nx,ny);
- if(!response.gain)return;
- if(overload.contact({a,b,nx,ny,kind},response.gain,power))return;
- if(power<.095)return;
+ respond(a,b,x,y,nx,ny,speed,kind,Math.min(tw,th),materials)
+}
+function enqueue(response){
+ const {a,b,x,y,nx,ny,power,kind}=response;
  const key=a.id*128+(b?b.id:kind==='button'?120:nx<0?121:nx>0?122:ny<0?123:124);
  const old=locks.get(key);
  if(old)return;
@@ -439,8 +388,7 @@ return {clear,advance,begin,impact,sparks,configure(options){configure(options);
 let materials=createMaterialModel(presets[0].electricity);
 const overload=supportCharge();
 const effects=impactRenderer(presets[0]);
-const $=s=>root.querySelector(s),stage=$('[data-pm-surface]'),card=$('[data-pm-card]'),canvas=$('canvas'),g=canvas.getContext('2d'),texture=document.createElement('canvas'),b=texture.getContext('2d');
-if(!g||!b)throw new Error('Canvas unavailable');
+const $=s=>root.querySelector(s),stage=$('main'),card=$('article'),canvas=$('canvas'),g=canvas.getContext('2d'),texture=document.createElement('canvas'),b=texture.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const options={gravityStrength:1,gravitySoftening:.15,gravityFalloff:1.6};
 let paper,w,h,x,y,cw,ch,tw,th,d,pieces=[],order=[],ready=false,seen=false,visible=false;
@@ -474,9 +422,9 @@ function build(){
 function paintTexture(){
  b.clearRect(0,0,cw,ch);
  const colors=getComputedStyle(root),c=k=>colors.getPropertyValue('--'+k).trim();
- paper=c('paper');box(0,0,cw,ch,17,c('paper'),c('rim'));
+ paper=c('paper');box(0,0,cw,ch,17,getComputedStyle(card).backgroundColor,c('rim'));
  b.save();b.clip();b.strokeStyle=c('edge');b.lineWidth=5;b.strokeRect(0,-10,3/5,ch+20);b.restore();
- letters($('h2'));card.querySelectorAll('p').forEach(letters);
+ letters($('h1'));letters($('p'));
 }
 function initialisePieces(){
  const [cols,rows]=cw/ch<1.38?[7,7]:cw/ch>1.85?[10,6]:[9,6];
@@ -771,7 +719,7 @@ function reset(){
  frames.park();timer.reset();releaseHold();gesture.sample=null;game=null;brake=null;stage.classList.remove('active');
  if(g){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height)}
 }
-
+const speed=$('#speed');
 const {idleDelay}=settings;
 let game=null,brake=null,hold=null;
 let lastAmount=0;
@@ -868,40 +816,13 @@ function solve(step){
  let active=0;
  for(const a of list){
   const dt=step*a.clock;
-  a.oldX=a.x;a.oldY=a.y;simulate(a,dt);
-  a.turn=Math.min(6,Math.max(-6,a.turn))*Math.exp(-2.2*dt);
-  a.roll+=a.turn*dt;game.contacts.prepareBody(a);edge=game.bounds.walls(a)||edge;
+  a.oldX=a.x;a.oldY=a.y;
+  integrateMotion(a,dt,game.age,Math.min(tw,th),settings,hold,w,h);
+  game.contacts.prepareBody(a);edge=game.bounds.walls(a)||edge;
   if(a.lift>.03)list[active++]=a
  }
  list.length=active;
  game.contacts.contactsStep(list,step,edge,4);overload.step(list,step)
-}
-function gripOffset(a,i){
- const [u,v,z]=hold.grip,e=a.edges;
- return u*e[i]+v*e[i+4]+z*e[i+8]
-}
-function simulate(a,dt){
- if(!a.alive)return;
- const size=Math.min(tw,th),angle=a.seed+game.age*(.95+.32*Math.sin(a.seed));
- const grabbed=hold?.body===a;
- const damping=grabbed?25:settings.drag;
- const targetX=grabbed?Math.max(a.hx,Math.min(w-a.hx,hold.X-gripOffset(a,0))):0;
- const targetY=grabbed?Math.max(a.hy,Math.min(h-a.hy,hold.Y-gripOffset(a,1))):0;
- const ax=grabbed?240*(targetX-a.cx-a.x):size*.87*Math.cos(angle)-settings.recall*a.x;
- const ay=grabbed?240*(targetY-a.cy-a.y):size*.74*Math.sin(angle*1.3)-settings.recall*a.y;
- if(grabbed){
-  const torque=gripOffset(a,0)*ay-gripOffset(a,1)*ax;
-  a.turn+=dt*Math.max(-20,Math.min(20,.23*torque/(size*size)))
- }
- a.vx+=(ax-damping*a.vx)*dt;a.vy+=(ay-damping*a.vy)*dt;
- const cap=Math.max(1,Math.hypot(a.vx,a.vy)/(size*(grabbed?22:12)));
- a.vx/=cap;a.vy/=cap;a.x+=dt*a.vx;a.y+=dt*a.vy;
- a.omega+=dt*((grabbed?1.9:.54)*Math.sin(angle)-1.9*a.omega-.85*a.angle-.72*a.angle**3);
- a.omega=Math.min(5,Math.max(-5,a.omega));
- const rotationRoom=clamp((3.2-Math.abs(a.angle))/1.2);
- if(a.omega*a.angle>0)a.omega*=Math.pow(rotationRoom,dt*7);
- a.angle+=a.omega*dt;
- a.lift+=(1-a.lift)*(1-Math.exp(-dt*18));if(1-a.lift<.001)a.lift=1
 }
 // Plan once per release, in coordinates relative to the stored pose.
 function itinerary(a){
@@ -961,21 +882,11 @@ function updateGame(now,dt){
  }
  if(!game.release){
   game.fade=clamp(game.fade+dt/140);
-  let remaining=Math.min(dt,100)/1000;
-  while(remaining>0){
-   const step=Math.min(remaining,1/contact.hz);game.age+=step*timer.rate;
-   solve(step);
-   remaining-=step
-  }
+  advancePlay(game,dt,timer.rate,contact.hz,solve);
   return
  }
  const back=game.release,scale=Math.max(timer.rate,settings.restoreFloor);
- let remaining=Math.min(dt*scale,back.duration-back.time);
- while(remaining>1e-8){
-  const step=Math.min(remaining,1000/contact.hz);
-  restoreStep(step,scale);remaining-=step
- }
- if(back.duration-back.time<1e-6){
+ if(advanceReturn(back,dt,scale,contact.hz,restoreStep)){
   overload.clear();game=null;timer.resumeAfterGame(!brake&&timer.elapsed>orbit.start&&timer.elapsed<returnAt);gesture.sample=null
  }
 }
@@ -986,12 +897,13 @@ function advance(now){
  effects?.advance(dt*Math.max(.55,timer.rate));
  if(game)updateGame(now,dt)
 }
-function setRate(percent){
- if(timer.disposed||!Number.isFinite(percent))return;
+speed.oninput=()=>{
  if(timer.running&&enabled())advance(performance.now());
- timer.setRate(clamp(percent/100));sync();
+ timer.setRate(speed.valueAsNumber/100);sync();
+ const label=timer.rate?speed.value+' %':'Arrêt';
+ $('output').textContent=label;speed.setAttribute('aria-valuetext',label);
  if(timer.running&&enabled()){frames.park();tick(timer.previous)}
-}
+};
 const frames=createFrameLoop(tick,()=>timer.running&&enabled());
 function tick(now){
  advance(now);
@@ -1037,31 +949,122 @@ const resize=new ResizeObserver(()=>{
 });
 const visibility=new IntersectionObserver(([entry])=>{
  if(timer.disposed)return;
- visible=entry.isIntersecting&&entry.intersectionRatio>=.35;
+ visible=entry.isIntersecting&&entry.intersectionRatio>=.12;
  if(visible&&!seen){seen=true;if(autoplay&&!timer.running)play()}
  sync()
-},{threshold:[0,.35]});
+},{threshold:[0,.12]});
 async function init(){
  root.classList.toggle('dark',dark??matchMedia('(prefers-color-scheme: dark)').matches);
- await document.fonts.ready;
+ await Promise.all([document.fonts.load('16px Plex'),document.fonts.load('600 16px Inter'),document.fonts.ready]);
  if(timer.disposed)return;
  build();resize.observe(stage);visibility.observe(stage)
 }
-function configure(input){
- const options=createSceneOptions(input);
+const profile=$('#profile'),tuningPanel=$('#tuning');
+const labels=['Intensité des effets','Intensité de l’arc','Longueur de l’arc','Intensité · obstacles','Longueur · obstacles','Branches','Durée','Reflets','Particules','Rayons des chocs'];
+const roles={button:'Bouton',orange:'Cubes orange',blue:'Cubes bleus',left:'Paroi gauche',right:'Paroi droite',top:'Plafond',bottom:'Sol'};
+const materialNames={insulator:'Isolant',stone:'Pierre',steel:'Acier',neutral:'Référence',alloy:'Alliage',copper:'Cuivre'};
+const roleInput=$('#role'),materialInput=$('#material');
+for(const [key,name] of Object.entries(roles))roleInput.add(new Option(name,key));
+function showMaterials(open){
+ $('#visual').hidden=open;$('#materials').hidden=!open;
+ $('#visualTab').setAttribute('aria-pressed',String(!open));
+ $('#materialTab').setAttribute('aria-pressed',String(open))
+}
+$('#visualTab').onclick=()=>showMaterials(false);
+$('#materialTab').onclick=()=>showMaterials(true);
+const chargeLabels=['Charge à pleine pression','Poussée requise','Décharge','Force de projection','Lumière','Durée résiduelle','Charge au lâcher','Transfert entre cubes','Conservation · paroi','Conservation · bouton','Seuil électrique','Lueur résiduelle',
+ 'Seuil de frappe','Énergie du choc','Force de projection','Nombre de relais','Portée en tailles de cube','Délai entre relais','Énergie transmise','Seuil de relais','Temps de repos','Durée lumineuse','Éclat des faces','Arcs entre cubes','Éclats par éventail','Ouverture','Portée','Longueur des éclats','Décalage des départs','Luminosité','Durée de l’éventail'];
+function setCharge(k,v){
+ const o=current();configure({...o,charge:{...o.charge,[k]:v}})
+}
+$('#chargeEnabled').onchange=e=>setCharge('enabled',e.target.checked);
+Object.entries(chargeRanges).forEach(([k,[min,max]],i)=>{
+ const l=document.createElement('label'),input=document.createElement('input');
+ input.type='range';input.min=min;input.max=max;input.id=k;
+ l.append(chargeLabels[i],document.createElement('span'),input);$(i<5?'#chargePanel':i<12?'#residualPanel':i<24?'#cascadePanel':'#fanPanel').append(l);
+ input.oninput=()=>setCharge(k,input.valueAsNumber)
+});
+function refreshMaterials(){
+ const c=profiles.current.charge;
+ $('#chargeEnabled').checked=c.enabled;
+ for(const k of Object.keys(chargeRanges)){
+  const input=$('#'+k);input.value=c[k];
+  input.parentElement.querySelector('span').textContent=c[k]+(k.endsWith('Ms')?' ms':k==='fanAngle'?'°':['chainLimit','blastRays'].includes(k)?'':' %')
+ }
+ const {electricity:e,impacts}=profiles.current,role=roleInput.value,key=e.bindings[role];
+ $('#conduct').checked=e.enabled;
+ materialInput.replaceChildren(...Object.keys(e.materials).map(k=>new Option(materialNames[k]??k,k)));
+ materialInput.value=key;
+ for(const id of ['coefficient','lengthResponse','durationResponse']){
+  const input=$('#'+id);
+  input.value=id==='coefficient'?e.materials[key]:e[id];
+  input.parentElement.querySelector('span').textContent=input.value+' %'
+ }
+ $('#linked').textContent='Réglage partagé · '+Object.keys(roles).filter(r=>e.bindings[r]===key).map(r=>roles[r]).join(', ');
+ const test=c=>Math.round(electricalResponse(e,c,role).gain*100)+' %';
+ $('#sample').textContent=!impacts.enabled?'Effets désactivés':!e.enabled?'Réponse uniforme à 100 %':'Intensité relative au contact · orange '+test('orange')+' · bleu '+test('blue')
+}
+roleInput.onchange=refreshMaterials;
+function applyMaterial(change){
+ const o=current();configure({...o,electricity:{...o.electricity,...change}})
+}
+$('#conduct').onchange=e=>applyMaterial({enabled:e.target.checked});
+materialInput.onchange=()=>applyMaterial({bindings:{...current().electricity.bindings,[roleInput.value]:materialInput.value}});
+$('#coefficient').oninput=e=>applyMaterial({materials:{...current().electricity.materials,[materialInput.value]:e.target.valueAsNumber}});
+for(const id of ['lengthResponse','durationResponse'])$('#'+id).oninput=e=>applyMaterial({[id]:e.target.valueAsNumber});
+function configure(input){applyOptions(profiles.save(input))}
+function applyOptions(options){
  materials=createMaterialModel(options.electricity);
  effects.configure(options);overload.configure(options);
- setRate(options.speedPercent);
+ speed.value=options.speedPercent;
+ speed.oninput();
+ refresh()
 }
+function current(){return createSceneOptions({...profiles.current,speedPercent:speed.valueAsNumber})}
+function refresh(){refreshMaterials();
+ const {impacts:v}=profiles.current;
+ $('#enabled').checked=v.enabled;
+ $('#look').value=v.style;
+ for(const name of Object.keys(ranges)){
+  const input=$('#'+name);
+  input.value=v[name];input.disabled=!v.enabled||name==='particles'&&['arc','arcEdges'].includes(v.style);
+  input.parentElement.querySelector('span').textContent=v[name]+(name.endsWith('Percent')?' %':name==='durationMs'?' ms':'')
+ }
+}
+function edit(name,value){
+ const opts=current();configure({...opts,impacts:{...opts.impacts,[name]:value}})
+}
+Object.entries(ranges).forEach(([name,[min,max]],i)=>{
+ const l=document.createElement('label'),v=document.createElement('input');
+ v.type='range';v.id=name;v.min=min;v.max=max;
+ l.append(labels[i],document.createElement('span'),v);$('#params').append(l);
+ v.oninput=()=>edit(name,v.valueAsNumber)
+});
+$('#enabled').onchange=e=>edit('enabled',e.target.checked);
+$('#look').onchange=e=>edit('style',e.target.value);
+profile.onchange=()=>applyOptions(profiles.select(profile.selectedIndex,speed.valueAsNumber));
+$('#settings').onclick=()=>{tuningPanel.hidden=!tuningPanel.hidden;$('#settings').setAttribute('aria-expanded',String(!tuningPanel.hidden))};
+$('#close').onclick=()=>{$('#settings').click();$('#settings').focus()};
+listen(root,'keydown',e=>{if(e.key==='Escape'&&!tuningPanel.hidden)$('#close').click()});
+$('#defaults').onclick=()=>configure(profiles.defaults);
+$('#export').onclick=()=>{
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(current(),null,2)],{type:'application/json'}));
+ link.href=url;link.download='PhiMotion-impacts.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
 const initial=presets[0];
 configure({...initial,speedPercent:speedPercent??initial.speedPercent,
  electricity:{...initial.electricity,enabled:electric},
  impacts:{...initial.impacts,enabled:electric}});
+$('#six').onclick=()=>{
+ if(!ready||reduce.matches)return;
+ reset();play();frames.park();timer.seek(10600);tick(timer.previous)
+};
+$('#replay').onclick=()=>{reset();play()};
 const initialized=init().catch(()=>{reset();ready=false});
 return {
  initialized,
  snapshot:()=>({frames:count,phase:phase(),elapsed:timer.elapsed,rate:timer.rate,ready,held:!!hold,
-  electric,dark:root.classList.contains('dark'),
+  electric:current().electricity.enabled,dark:root.classList.contains('dark'),
   state:timer.disposed?'disposed':reduce.matches?'reduced':!ready?'loading':!timer.running?'idle':timer.paused||!timer.rate?'paused':!enabled()?'suspended':'running'}),
  play(){if(timer.disposed||!ready)return;reset();play();sync()},
  pause(value){if(timer.disposed||!timer.running)return;timer.pause(value);sync()},
@@ -1071,18 +1074,24 @@ return {
   const fraction=lastAmount;
   brake=null;timer.seek(returnAt+(1-clamp(fraction))*5500);sync()
  },
- setRate,
- stop(){if(!timer.disposed)reset()},
+ setRate(percent){if(!timer.disposed&&Number.isFinite(percent)){speed.value=percent;speed.oninput();sync()}},
  setDark(value){
   if(timer.disposed)return;
   root.classList.toggle('dark',value);
   if(!ready)return;
   paintTexture();if(timer.running)render()
  },
+ setElectric(value){
+  if(timer.disposed)return;
+  electric=Boolean(value);const cfg=current();
+  configure({...cfg,impacts:{...cfg.impacts,enabled:value},electricity:{...cfg.electricity,enabled:value}})
+ },
  destroy(){
   if(timer.disposed)return;
   timer.dispose();events.abort();resize.disconnect();visibility.disconnect();reset();frames.dispose();
+  for(const node of root.querySelectorAll('button,input,select'))node.onclick=node.oninput=node.onchange=null;
   ready=false;pieces=[];order=[];canvas.width=texture.width=0
  }
 }
 }
+if(typeof document!=='undefined'&&document.body?.hasAttribute('data-contact-demo'))mountScene(document.body);

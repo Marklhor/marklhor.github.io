@@ -2,6 +2,8 @@
 import { smooth } from "../../src/math.js";
 import { contact, radius } from "./contacts.js";
 
+import { createSurfaceImpulses } from "./impulses.js";
+
 function bounded(value,min,max){
  if(!Number.isFinite(value)||value<min||value>max)throw new RangeError("Invalid obstacle geometry or response");
  return value
@@ -20,6 +22,7 @@ export function createBoundaries({width:w,height:h,tileWidth:tw,tileHeight:th,
  obstacles=[],padding={},bounce=contact.wall,heldBody=()=>null,isReleasing=()=>false,impact}){
  if(![w,h,tw,th].every(n=>Number.isFinite(n)&&n>0))throw new RangeError("Invalid scene bounds");
  bounded(bounce,0,1);
+ const impulses=createSurfaceImpulses({radius,bounce,impact});
  const shapes=obstacles.slice();
  const insets={left:0,right:0,top:0,bottom:0,...padding};
  for(const side of ['left','right','top','bottom'])bounded(insets[side],0,Math.max(w,h));
@@ -40,16 +43,14 @@ function walls(a){
   a.turn+=rolling*((X<l?1:-1)*a.vy/a.hx-a.turn);
   edge=true;a.x=Math.max(l,Math.min(r,X))-a.cx;
   if((X<l?a.vx:-a.vx)<0){
-   impact?.(a,null,X<l?insets.left:w-insets.right,Y,X<l?-1:1,0,Math.abs(a.vx),'wall');
-   a.vx*=held?0:-bounce
+   impulses.wall(a,held,X<l?insets.left:w-insets.right,Y,X<l?-1:1,0)
   }
  }
  if(Y<t||Y>b){
   a.turn+=rolling*((Y<t?-1:1)*a.vx/a.hy-a.turn);
   edge=true;a.y=Math.max(t,Math.min(b,Y))-a.cy;
   if((Y<t?a.vy:-a.vy)<0){
-   impact?.(a,null,X,Y<t?insets.top:h-insets.bottom,0,Y<t?-1:1,Math.abs(a.vy),'wall');
-   a.vy*=held?0:-bounce
+   impulses.wall(a,held,X,Y<t?insets.top:h-insets.bottom,0,Y<t?-1:1)
   }
  }
  for(const shape of shapes){
@@ -69,10 +70,7 @@ function resolveShape(a,button,held,rolling,l,r,t,b,releasing){
  const push=releasing?penetration*a.shield:Math.min(Math.min(tw,th)*.085,penetration)*smooth(a.lift);
  a.x=Math.max(l,Math.min(r,a.cx+a.x+nx*push))-a.cx;
  a.y=Math.max(t,Math.min(b,a.cy+a.y+ny*push))-a.cy;
- const impulse=Math.min(0,a.vx*nx+a.vy*ny)*(held?1:(1+button.bounce))*(releasing?a.shield:1);
- if(impulse<0)impact?.(a,null,button.cx+Math.max(-button.rx,Math.min(button.rx,dx))+nx*button.corner,button.cy+Math.max(-button.ry,Math.min(button.ry,dy))+ny*button.corner,-nx,-ny,-impulse,button.kind);
- a.vx-=nx*impulse;a.vy-=ny*impulse;
- a.turn+=rolling*((nx*a.vy-ny*a.vx)/radius(a.edges,nx,ny)-a.turn);
+ impulses.obstacle(a,button,nx,ny,dx,dy,held,releasing,rolling);
  if(nx<0&&l>button.cx-button.rx-button.clearance-a.hx&&a.cx+a.x<=l+.1)
   a.y=Math.max(t,Math.min(b,a.cy+a.y+Math.sign(dy||1)*push*.65))-a.cy;
  return true

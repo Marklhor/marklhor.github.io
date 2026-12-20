@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 export const RenderQualityProfiles = Object.freeze(
   [
-    { name: "ultra", ratio: 2, batch: 4 },
-    { name: "high", ratio: 1.75, batch: 3 },
-    { name: "balanced", ratio: 1.25, batch: 2 },
-    { name: "economy", ratio: 1, batch: 2 },
-    { name: "minimal", ratio: 0.75, batch: 2 },
+    { name: "ultra", ratio: 2 },
+    { name: "high", ratio: 1.75 },
+    { name: "balanced", ratio: 1.25 },
+    { name: "economy", ratio: 1 },
+    { name: "minimal", ratio: 0.75 },
   ].map((profile) => Object.freeze(profile)),
 );
 
@@ -37,12 +37,36 @@ export class AdaptiveQualityController {
     this.settings = config.performance;
     this.monitor = new FrameRateMonitor();
     this.level = 0;
+    this.resolutionLevel = 0;
     this.autoplaySuspended = false;
     this.clear();
   }
   clear() {
     this.monitor.clear();
     this.slow = this.fast = this.critical = 0;
+    this.pressure = this.recovery = 0;
+  }
+  get resolution() {
+    return RenderQualityProfiles[this.resolutionLevel];
+  }
+  // The host commits at a safe transition only. Consume the evidence once.
+  commitResolution(ceiling = 2) {
+    const p = this.settings;
+    const profiles = RenderQualityProfiles;
+    let next = this.resolutionLevel;
+    if (this.pressure + 0.01 >= p.resolutionDownMs) {
+      // Skip caps that cannot change the actual pixel ratio on a smaller screen.
+      do {
+        if (++next === profiles.length) return false;
+      } while (profiles[next].ratio >= ceiling);
+    } else if (this.recovery + 0.01 >= p.resolutionUpMs && next > 0) {
+      next--;
+      if (profiles[next].ratio >= ceiling) next = 0;
+    }
+    if (next === this.resolutionLevel) return false;
+    this.pressure = this.recovery = 0;
+    this.resolutionLevel = next;
+    return true;
   }
   get profile() {
     return RenderQualityProfiles[this.level];
@@ -67,6 +91,15 @@ export class AdaptiveQualityController {
     const load = irregular ? fps - p.hysteresisFps : fps;
     const desired = limits.filter((limit) => load < limit).length;
     const emergency = fps < p.criticalFps;
+    if (p.adaptiveResolution) {
+      // A single stalled frame cannot stand in for several slow windows.
+      const evidence = elapsed > 1000 ? 0 : Math.min(500, elapsed);
+      this.pressure = evidence && emergency ? this.pressure + evidence : 0;
+      this.recovery =
+        evidence && !irregular && fps >= p.warningFps + p.hysteresisFps
+          ? this.recovery + evidence
+          : 0;
+    }
     this.critical = fps < p.minimumFps ? this.critical + elapsed : 0;
     this.slow = desired > this.level ? this.slow + elapsed : 0;
     const recovery = this.autoplaySuspended
@@ -96,6 +129,7 @@ export class AdaptiveQualityController {
   snapshot() {
     return {
       quality: this.profile.name,
+      resolution: this.resolution.name,
       fps: this.monitor.fps,
       peakFps: this.monitor.peakFps,
       autoplaySuspended: this.autoplaySuspended,

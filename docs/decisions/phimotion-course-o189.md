@@ -1,5 +1,9 @@
 # PhiMotion O18.9 dans le site PN
 
+Cette décision décrit l’intégration historique 851d305. La provenance active
+et les adaptations actuelles sont documentées dans
+[PhiMotion 0.1.0-rc.1 dans PN](phimotion-rc1-migration.md).
+
 La scène embarquée provient de [PhiMotion O18.9](https://github.com/Marklhor/PhiMotion/tree/851d30538855ffbd615b3ef6677497657978807c). Elle vit dans `vendor/phimotion-course`. La Home, le Sommaire, Fibonacci, le pied de page et l’encadré utilisent cette révision. La distribution historique de vendor/phimotion reste disponible pour la comparaison et la vérification d’intégrité. Le navigateur ne contacte pas GitHub pour charger le moteur.
 
 Seul le fichier de scène du moteur est adapté au site. Il utilise le titre h2, les paragraphes, la surface et le vrai lien HTML. Les commandes Vue remplacent les réglages de laboratoire. Le module de compilation publie les sources MPL et leurs empreintes sous `/phimotion/course/manifest.json`. Les empreintes portent sur le texte UTF-8 normalisé en LF. À chaque montée de version, comparer les fichiers à la révision Git, reporter les adaptations et revoir les empreintes.

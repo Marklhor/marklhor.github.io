@@ -19,12 +19,41 @@ import {
   smooth,
 } from "./domain.js";
 import { Cloud } from "./cloud.js";
-import { render } from "./render.js";
+import { render, releaseSurfaces } from "./render.js";
 export { MarklhorTheme, MarklhorPreset } from "./domain.js";
 // A shared pointerdown event can cross several hosts. Never retain hosts
 // or pointer IDs globally. The first row entered owns that gesture.
 const claimedStarts = new WeakSet();
 const recoveryWindowMs = 30_000;
+// Keep detached methods safe even when the host retains the public handle.
+// This scope must not capture the factory's DOM, callbacks or drawing state.
+function publicHandle(live) {
+  let state, interactive, performance;
+  const command = (key) => (...args) => live?.[key](...args);
+  return {
+    play: command("play"),
+    pause: command("pause"),
+    stop: command("stop"),
+    reverse: command("reverse"),
+    release: command("release"),
+    getState: () => live ? live.getState() : state,
+    getDisplayOrder: command("getDisplayOrder"),
+    setInteractive: command("setInteractive"),
+    setFreePlay: command("setFreePlay"),
+    isInteractive: () => live ? live.isInteractive() : interactive,
+    getPerformance: () => live ? live.getPerformance() : { ...performance },
+    destroy() {
+      if (!live) return;
+      const current = live;
+      state = current.getState();
+      interactive = current.isInteractive();
+      performance = current.getPerformance();
+      live = null;
+      current.destroy();
+    },
+  };
+}
+
 export function createPhiMotion(root, settings = {}, onState = () => {}) {
   if (typeof onState !== "function") throw new TypeError("onState");
   const config = options(settings),
@@ -130,7 +159,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
       const j = Math.floor(random(config.seed + cycle * count + i) * (i + 1));
       [selected[i], selected[j]] = [selected[j], selected[i]];
     }
-    const batch = selected.slice(0, stable < 2000 ? 2 : quality.profile.batch);
+    const batch = selected.slice(0, stable < 2000 ? 2 : 4);
     batch.forEach(
       (id, i) => (next[id] = scene.order[batch[(i + 1) % batch.length]]),
     );
@@ -294,6 +323,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     shuffle();
   }
   reset();
+  let pixelCeiling = 2;
   function measure(redraw = true) {
     if (lost || abort.signal.aborted) return;
     const area = root.getBoundingClientRect(),
@@ -303,13 +333,13 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
         Math.min(92, Math.max(38, width * 0.115)),
       height = area.height + rise + 10;
     if (!width || !area.height) return;
-    const ratio = Math.min(
-      quality.profile.ratio,
+    pixelCeiling = Math.min(
       devicePixelRatio,
       4096 / width,
       4096 / height,
       Math.sqrt(2400000 / (width * height)),
     );
+    const ratio = Math.min(quality.resolution.ratio, pixelCeiling);
     const pixelsX = Math.ceil(width * ratio),
       pixelsY = Math.ceil(height * ratio);
     if (canvas.width !== pixelsX) canvas.width = pixelsX;
@@ -419,6 +449,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     cancel();
     settle = 0;
     reset();
+    quality.clear();
     set("stopped");
     draw();
   }
@@ -432,6 +463,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
   }
   function pause() {
     if (state === "paused") return;
+    quality.clear();
     clearTap();
     manualPlay = false;
     settle = 0;
@@ -476,10 +508,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     )
       quality.sample(ms);
     const changed = scene.detail !== quality.level;
-    if (changed) {
-      scene.detail = quality.level;
-      measure(false);
-    }
+    scene.detail = quality.level;
     const blocked = quality.autoplaySuspended;
     if (blocked !== wasSuspended) emit();
     // A user gesture always takes precedence. Only the unattended loop may
@@ -494,6 +523,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     ) {
       if (!wasSuspended || scene.phase || changed) {
         parkVisible();
+        if (!wasSuspended && quality.commitResolution(pixelCeiling)) measure(false);
         draw();
       }
       wake();
@@ -545,6 +575,8 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
           acceptIncoming();
           scene.order = scene.next;
           cycle++;
+          if (!gesture && !cloud.grip && !cloud.owned.size &&
+              quality.commitResolution(pixelCeiling)) measure(false);
           shuffle();
         }
       } else {
@@ -934,9 +966,6 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
   let size,
     observer,
     mounted = false;
-  function clearSurfaces() {
-    scene.profiles = scene.sheets = null;
-  }
   // One recovery in a rolling 30s window. Never recreate the host or its SVGs.
   function fallback(permanent = false) {
     if (lost || abort.signal.aborted) return;
@@ -951,7 +980,7 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
       root.releasePointerCapture(id);
     scene.brush = null;
     parkVisible();
-    clearSurfaces();
+    releaseSurfaces(scene);
     restoreLabels();
     root.classList.remove("pm-cloud");
     root.classList.add("pm-lost");
@@ -967,7 +996,8 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     clearTimeout(hold);
     size?.disconnect();
     observer?.disconnect();
-    clearSurfaces();
+    releaseSurfaces(scene);
+    canvas.width = 0;
     canvas.remove();
     restoreLabels();
     root.classList.remove("pm-active", "pm-cloud", "pm-lost");
@@ -1340,22 +1370,16 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     dispose();
     throw error;
   }
-  const whenLive =
-    (command) =>
-    (...args) => {
-      if (!abort.signal.aborted) return command(...args);
-    };
-  return {
-    play: whenLive(play),
-    pause: whenLive(pause),
-    stop: whenLive(stop),
-    reverse: whenLive(reverse),
-    release: whenLive(release),
+  return publicHandle({
+    play,
+    pause,
+    stop,
+    reverse,
+    release,
     getState: () => state,
-    getDisplayOrder: whenLive(() => displaySources.slice()),
+    getDisplayOrder: () => displaySources.slice(),
     setInteractive,
     setFreePlay(value) {
-      if (abort.signal.aborted) return;
       if (typeof value !== "boolean") throw new TypeError("freePlay");
       free = value;
       sequence.length = 0;
@@ -1364,10 +1388,12 @@ export function createPhiMotion(root, settings = {}, onState = () => {}) {
     isInteractive: () => interactive,
     getPerformance: () => quality.snapshot(),
     destroy() {
-      if (abort.signal.aborted) return;
-      if (gesture && root.hasPointerCapture?.(gesture.id))
-        root.releasePointerCapture(gesture.id);
-      dispose();
+      try {
+        if (gesture && root.hasPointerCapture?.(gesture.id))
+          root.releasePointerCapture(gesture.id);
+      } finally {
+        dispose();
+      }
     },
-  };
+  });
 }

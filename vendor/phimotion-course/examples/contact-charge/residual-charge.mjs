@@ -23,14 +23,14 @@ export function createResidualCharge(options){
   if(contacts.has(key))return;
   const qa=read(a),qb=read(b);
   if(!qa&&!qb)return;
-  contacts.set(key,event);
+  contacts.set(key,{a,b,kind,nx,ny});
   if(!b){
    const ratio=(kind==='button'?options.buttonPercent:options.wallPercent)/100;
    store(a,qa*ratio,levels.get(a).life);
    return
   }
   if(!gain)return;
-  if(onStrike?.())return true;
+  if(onStrike?.(event,gain,power))return true;
   if(!options.transferPercent)return;
   const [from,to]=qa>qb?[a,b]:[b,a];
   const delta=Math.abs(qa-qb)*Math.min(.5,options.transferPercent*gain/100);

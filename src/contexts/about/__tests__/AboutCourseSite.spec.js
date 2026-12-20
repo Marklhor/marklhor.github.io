@@ -4,7 +4,7 @@ import AboutCourseSite from "../ui/components/AboutCourseSite.vue";
 import { courseSite } from "../domain/about.content";
 
 const factory = vi.hoisted(() => vi.fn());
-vi.mock("../../../../vendor/phimotion-course/examples/contact-charge/scene.js", () => ({ mountScene: factory }));
+vi.mock("../infrastructure/phimotionCourseScene.js", () => ({ mountScene: factory }));
 let wrapper;
 afterEach(() => {
     wrapper?.unmount();

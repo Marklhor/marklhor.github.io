@@ -28,13 +28,12 @@ export function coefficient(config, role) {
   return key === undefined ? 100 : config.materials[key];
 }
 
-export function electricalResponse(config, a, b) {
+export function electricalResponse(config, a, b, out = {}) {
   const gain = config.enabled
     ? Math.sqrt(coefficient(config, a) * coefficient(config, b)) / 100
     : 1;
-  return {
-    gain,
-    length: 1 + (gain - 1) * config.lengthResponse / 100,
-    duration: 1 + (gain - 1) * config.durationResponse / 100,
-  };
+  out.gain = gain;
+  out.length = 1 + (gain - 1) * config.lengthResponse / 100;
+  out.duration = 1 + (gain - 1) * config.durationResponse / 100;
+  return out;
 }

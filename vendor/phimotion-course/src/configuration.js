@@ -10,6 +10,9 @@ export const MarklhorTheme = Object.freeze([
 ]);
 export const PerformanceDefaults = Object.freeze({
   adaptiveQuality: true,
+  adaptiveResolution: true,
+  resolutionDownMs: 2000,
+  resolutionUpMs: 8000,
   targetFps: 60,
   warningFps: 50,
   criticalFps: 25,
@@ -125,7 +128,34 @@ function returnOptions(input = {}) {
     throw new RangeError("fragmentReturn");
   return Object.freeze(c);
 }
+const textureDefaults = Object.freeze({
+  strategy: "auto",
+  maxEntries: 24,
+  stagingSize: 192,
+  padding: 4,
+});
+function renderingOptions(input = {}) {
+  requireRecord(input);
+  for (const key of Object.keys(input))
+    if (key !== "textures") throw new TypeError(key);
+  const { textures = {} } = input;
+  requireRecord(textures);
+  const policy = { ...textureDefaults };
+  for (const [key, value] of Object.entries(textures)) {
+    if (!Object.hasOwn(policy, key)) throw new TypeError(key);
+    if (key === "strategy") {
+      if (!["auto", "adaptive", "direct"].includes(value)) throw new TypeError(key);
+    } else {
+      const [min, max] = { maxEntries: [1, 64], stagingSize: [64, 256], padding: [0, 8] }[key];
+      if (!Number.isInteger(value) || value < min || value > max)
+        throw new RangeError(key);
+    }
+    policy[key] = value;
+  }
+  return Object.freeze({ textures: Object.freeze(policy) });
+}
 export const MarklhorPreset = Object.freeze({
+  rendering: renderingOptions(),
   fragmentReturn: returnDefaults,
   cloudInteraction: cloudDefaults,
   performance: PerformanceDefaults,
@@ -216,6 +246,7 @@ export function options(input = {}) {
   requireRecord(input);
   const result = {
     ...MarklhorPreset,
+    rendering: renderingOptions(input.rendering),
     cloudInteraction: cloudOptions(input.cloudInteraction),
     fragmentReturn: returnOptions(input.fragmentReturn),
     performance: performanceOptions(
@@ -226,6 +257,7 @@ export function options(input = {}) {
   for (const [k, v] of Object.entries(input)) {
     if (!Object.hasOwn(result, k)) throw new TypeError(k);
     if (
+      k === "rendering" ||
       k === "fragmentReturn" ||
       k === "performance" ||
       k === "cloudInteraction"

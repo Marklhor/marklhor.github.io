@@ -16,11 +16,99 @@ import {
   smooth,
   scatter,
 } from "./domain.js";
+// The SVG remains the source of truth. Only whole icons use this cache.
+function discardIcon(surface) {
+  surface.oncontextlost = null;
+  surface.width = 0;
+}
+
+function clearIcons(scene) {
+  scene.iconCache?.forEach(({ surface }) => discardIcon(surface));
+  if (scene.staging) discardIcon(scene.staging);
+  scene.staging = scene.iconCache = null;
+}
+
+function drawIcon(ctx, scene, img, x, y, w, h) {
+  const { strategy, maxEntries, stagingSize, padding } = scene.config.rendering.textures;
+  const ratio = scene.ratio ?? 1;
+  const left = Math.floor(x * ratio), top = Math.floor(y * ratio);
+  const dx = x * ratio - left, dy = y * ratio - top;
+  const width = Math.ceil(w * ratio + dx), height = Math.ceil(h * ratio + dy);
+  if (strategy === "direct" || scene.directIcons || !img.ownerDocument ||
+      Math.max(width, height) + 2 * padding > stagingSize ||
+      Math.min(width, height) <= 0 ||
+      (strategy === "auto" && (!scene.ratio || scene.images.length > maxEntries)))
+    return ctx.drawImage(img, x, y, w, h);
+
+  const cache = (scene.iconCache ??= new Map());
+  const src = img.currentSrc || img.src;
+  let entry = cache.get(img);
+  if (!entry || entry.src !== src || entry.ratio !== ratio ||
+      entry.dx !== dx || entry.dy !== dy || entry.w !== w || entry.h !== h) {
+    // Drop the stale or oldest allocation before creating another surface.
+    if (entry || cache.size >= maxEntries) {
+      const key = entry ? img : cache.keys().next().value;
+      discardIcon(cache.get(key).surface);
+      cache.delete(key);
+    }
+    let surface;
+    try {
+      const create = () => {
+        const canvas = img.ownerDocument.createElement("canvas");
+        canvas.oncontextlost = () => {
+          scene.directIcons = true;
+          clearIcons(scene);
+        };
+        return canvas;
+      };
+      surface = create();
+      surface.width = width;
+      surface.height = height;
+      const tile = surface.getContext("2d", { willReadFrequently: true });
+      if (!scene.staging) {
+        scene.staging = create();
+        scene.staging.width = scene.staging.height = stagingSize;
+      }
+      const stage = scene.staging.getContext("2d");
+      stage.setTransform(1, 0, 0, 1, 0, 0);
+      stage.clearRect(0, 0, stagingSize, stagingSize);
+      stage.setTransform(ratio, 0, 0, ratio, 0, 0);
+      stage.drawImage(img, (dx + padding) / ratio, (dy + padding) / ratio, w, h);
+      tile.drawImage(scene.staging, padding, padding, width, height, 0, 0, width, height);
+      entry = { surface, src, ratio, dx, dy, w, h };
+      cache.set(img, entry);
+    } catch {
+      if (surface) discardIcon(surface);
+      clearIcons(scene);
+      scene.directIcons = true;
+      return ctx.drawImage(img, x, y, w, h);
+    }
+  }
+  ctx.save();
+  ctx.resetTransform();
+  ctx.drawImage(entry.surface, left, top);
+  ctx.restore();
+}
+
+function releaseSheet(sheet) {
+  if (sheet.close) sheet.close();
+  else sheet.width = 0;
+}
+
+// Profile and sheet maps are scene-local and bounded by the fixed image pool.
+// Only internally allocated surfaces are released, never the source images.
+export function releaseSurfaces(scene) {
+  clearIcons(scene);
+  scene.sheets?.forEach(releaseSheet);
+  scene.profiles?.forEach(({ raster }) => { raster.width = 0; });
+  scene.profiles = scene.sheets = null;
+}
+
 // One surface per image and scene. Keep the 80px analysis unchanged, then
 // reuse its storage for all 25 crops only when the image actually breaks up.
 function profileFor(scene, img, draw = false) {
   if (!img?.ownerDocument) return null;
-  const profiles = (scene.profiles ??= new WeakMap());
+  const profiles = (scene.profiles ??= new Map());
   const src = img.currentSrc || img.src;
   let profile = profiles.get(img);
   if (!profile || profile.src !== src) {
@@ -37,7 +125,8 @@ function profileFor(scene, img, draw = false) {
     }
     profile = { ...colors, src, raster, ctx };
     profiles.set(img, profile);
-    scene.sheets?.get(img)?.close?.();
+    const previous = scene.sheets?.get(img);
+    if (previous) releaseSheet(previous);
     scene.sheets?.delete(img);
   }
   if (draw && profile.raster.width === 80) {
@@ -49,7 +138,7 @@ function profileFor(scene, img, draw = false) {
 // Cache one shaded pose per fragment for whole-row sweeps. The normal
 // single-icon renderer still projects every face independently.
 function sweepSheet(scene, img, profile) {
-  const sheets = (scene.sheets ??= new WeakMap());
+  const sheets = (scene.sheets ??= new Map());
   if (sheets.has(img)) return sheets.get(img);
   const surface =
     typeof OffscreenCanvas === "function"
@@ -243,7 +332,7 @@ export function render(ctx, scene) {
         ctx.save();
         ctx.filter = "brightness(" + (pressed ? 1.1 : 1 + 0.06 * pulse) + ")";
       }
-      ctx.drawImage(img, x, y, w, h);
+      drawIcon(ctx, scene, img, x, y, w, h);
       if (pressed || pulse) ctx.restore();
       continue;
     }

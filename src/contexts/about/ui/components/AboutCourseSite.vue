@@ -33,7 +33,7 @@ async function prepare() {
     const token = ++generation;
     loading = true;
     try {
-        const { mountScene } = await import("../../../../../vendor/phimotion-course/examples/contact-charge/scene.js");
+        const { mountScene } = await import("../../infrastructure/phimotionCourseScene.js");
         if (token !== generation || !nearby || media.matches) return;
         scene = mountScene(root.value, { speedPercent: speed.value, dark: theme.value === "dark", electric: true });
         await scene.initialized;

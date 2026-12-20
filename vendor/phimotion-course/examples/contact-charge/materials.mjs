@@ -27,9 +27,9 @@ export function supportRole(kind, nx, ny) {
 export function createMaterialModel(config, roleOf = cubeRole) {
   const value = role => coefficient(config, role);
   const metal = body => value(roleOf(body.id));
-  function response(a, b, kind, nx, ny) {
+  function response(a, b, kind, nx, ny, out) {
     const target = b ? roleOf(b.id) : supportRole(kind, nx, ny);
-    return electricalResponse(config, roleOf(a.id), target);
+    return electricalResponse(config, roleOf(a.id), target, out);
   }
   return Object.freeze({ value, metal, response });
 }

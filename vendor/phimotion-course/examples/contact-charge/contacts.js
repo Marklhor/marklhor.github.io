@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 import { clamp, smooth } from "../../src/math.js";
 
+import { createPairImpulse } from "./impulses.js";
+
 // Projected-box contacts. Each silhouette is the sum of three projected half-edges.
 export const contact=Object.freeze({
  enabled:true,heldMass:2.8,restitution:.65,heldRestitution:.76,
@@ -28,6 +30,9 @@ export function createContacts({
  walls=()=>false, preferVertical=()=>false, options=contact
 }){
  const contact=options;
+ const applyPair=createPairImpulse({unit:Math.min(tw,th),radius,options,impact});
+ // Scratch geometry belongs to this solver, never to another scene.
+ const hit={nx:0,ny:0,armA:0,armB:0,separation:0,rest:0};
  const sorted=[];
  function prepareBody(a){
   const r=a.spin+a.angle,ax=Math.sin(r*.85)*.52,ay=Math.sin(r)*.6+a.yaw,az=.28*r+a.roll;
@@ -77,23 +82,9 @@ export function createContacts({
   const rest=swept?step*(1-enter):0;
   const offset=(dy-sy*(swept?1-enter:0))*nx-(dx-sx*(swept?1-enter:0))*ny;
   const armA=.5*(lever(a.edges,nx,ny)+offset-lever(b.edges,nx,ny)),armB=armA-offset;
-  const va=b.vx-a.vx,vb=b.vy-a.vy;
-  const vn=va*nx+vb*ny+(a.turn+.28*a.omega)*armA-(b.turn+.28*b.omega)*armB;
-  if(vn<0){
-   const bounce=(held?contact.heldRestitution:contact.restitution)*separation*smooth(clamp(-vn/(unit*3)));
-   const J=-separation*(1+bounce)*vn/(sum+armA*armA*a.inertia+armB*armB*b.inertia);
-   const ra=radius(a.edges,nx,ny),rb=radius(b.edges,nx,ny);
-   impact?.(a,b,a.cx+a.x+nx*ra-ny*armA,a.cy+a.y+ny*ra+nx*armA,nx,ny,J);
-   const tangent=vb*nx-va*ny-(a.turn+.28*a.omega)*ra-(b.turn+.28*b.omega)*rb;
-   const F=Math.max(-contact.friction*J,Math.min(contact.friction*J,-tangent/(sum+ra*ra*a.inertia+rb*rb*b.inertia)));
-   const ix=nx*J-ny*F,iy=ny*J+nx*F;
-   a.vx-=ix*a.inv;a.vy-=iy*a.inv;b.vx+=ix*b.inv;b.vy+=iy*b.inv;
-   a.turn+=(armA*J-ra*F)*a.inertia;b.turn-=(armB*J+rb*F)*b.inertia;
-   if(rest){
-    const ta=rest*a.clock,tb=rest*b.clock;
-    a.x-=ix*a.inv*ta;a.y-=iy*a.inv*ta;b.x+=ix*b.inv*tb;b.y+=iy*b.inv*tb
-   }
-  }
+  hit.nx=nx;hit.ny=ny;hit.armA=armA;hit.armB=armB;
+  hit.separation=separation;hit.rest=rest;
+  applyPair(a,b,hit,held);
   if(!swept&&overlap>unit*contact.slop){
    const correction=separation*Math.min(unit*.055,(overlap-unit*contact.slop)*.58)*Math.min(a.lift,b.lift)/sum;
    a.x-=nx*correction*a.inv;a.y-=ny*correction*a.inv;

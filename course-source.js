@@ -1,25 +1,56 @@
-import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { lstatSync, readFileSync, readdirSync } from "node:fs";
 
 const root = new URL("./vendor/phimotion-course/", import.meta.url);
-const read = file => readFileSync(new URL(file, root), "utf8").replaceAll("\r\n","\n");
+// Recalculate this pin only after checking the release against an independent source.
+export const courseManifestSha256 = "c86038db35c8bfac6752e54bc3aa5e2037e34c53d628fa19e8f83e808170151d";
+const allowed = /^(LICENSE|(?:src|examples\/contact-charge)\/[\w-]+\.m?js)$/;
+const digest = text => createHash("sha256").update(text).digest("hex");
+const read = (root, file) => readFileSync(new URL(file, root), "utf8").replaceAll("\r\n", "\n");
 
-// Bundle the matching MPL sources with the site, for the Home, Sommaire, Fibonacci, course and footer.
+function inventory(directory, prefix = "") {
+    const files = [];
+    for (const name of readdirSync(directory)) {
+        const path = prefix + name;
+        const encoded = encodeURIComponent(name);
+        const url = new URL(encoded, directory);
+        const stat = lstatSync(url);
+        if (stat.isDirectory()) files.push(...inventory(new URL(encoded + "/", directory), path + "/"));
+        else if (stat.isFile()) files.push(path);
+        else throw Error("Invalid PhiMotion course entry: " + path);
+    }
+    return files;
+}
+
+export function verifyCourse(directory = root) {
+    const manifest = read(directory, "manifest.json");
+    if (digest(manifest) !== courseManifestSha256) throw Error("PhiMotion course manifest mismatch");
+    const { sha256 } = JSON.parse(manifest);
+    const expected = Object.keys(sha256);
+    const actual = inventory(directory);
+    if (actual.length !== expected.length + 1 || actual.some(file => file !== "manifest.json" && !Object.hasOwn(sha256, file)))
+        throw Error("Unexpected or missing PhiMotion course file");
+    const sources = new Map();
+    for (const file of expected) {
+        if (!allowed.test(file)) throw Error("Unexpected course file: " + file);
+        const source = read(directory, file);
+        if (digest(source) !== sha256[file]) throw Error("PhiMotion course source mismatch: " + file);
+        sources.set(file, source);
+    }
+    return { manifest, sources };
+}
+
+// Publish the exact, verified MPL sources used by the site.
 export function courseSource() {
     return {
         name: "pn-course-source",
         apply: "build",
+        buildStart() { verifyCourse(); },
         generateBundle() {
-            const manifest = read("manifest.json");
-            const { sha256 } = JSON.parse(manifest);
+            const { manifest, sources } = verifyCourse();
             const links = [];
-            for (const [file, hash] of Object.entries(sha256)) {
-                if (!/^(LICENSE|(?:src|examples\/contact-charge)\/[\w-]+\.m?js)$/.test(file))
-                    throw Error("Unexpected course file");
+            for (const [file, source] of sources) {
                 links.push('<li><a href="' + file + '.txt">' + file + '</a></li>');
-                const source = read(file);
-                if (createHash("sha256").update(source).digest("hex") !== hash)
-                    throw Error("Course source mismatch: " + file);
                 this.emitFile({ type: "asset", fileName: "phimotion/course/" + file + ".txt", source });
             }
             this.emitFile({
