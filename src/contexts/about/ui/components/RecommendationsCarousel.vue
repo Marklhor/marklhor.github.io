@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, ref } from "vue";
-import { ActionButton } from "../../../../core/ui";
+import { MarklhorActionButton } from "../../../../core/ui";
 
 const props = defineProps({
     data: { type: Object, required: true },
@@ -159,7 +159,7 @@ onBeforeUnmount(cancelPending);
         </div>
 
         <div class="about__reco-nav">
-            <ActionButton icon-only direction="left" class="about__reco-arrow" :aria-label="data.controls.previous" :disabled="active === 0" @click="goTo(active - 1)" />
+            <MarklhorActionButton icon-only direction="left" class="about__reco-arrow" :aria-label="data.controls.previous" :disabled="active === 0" @click="goTo(active - 1)" />
             <div class="about__reco-dots" role="group" :aria-label="data.controls.choose">
                 <button
                     v-for="(item, i) in data.items"
@@ -172,7 +172,7 @@ onBeforeUnmount(cancelPending);
                     @click="goTo(i)"
                 ></button>
             </div>
-            <ActionButton icon-only direction="right" class="about__reco-arrow" :aria-label="data.controls.next" :disabled="active === data.items.length - 1" @click="goTo(active + 1)" />
+            <MarklhorActionButton icon-only direction="right" class="about__reco-arrow" :aria-label="data.controls.next" :disabled="active === data.items.length - 1" @click="goTo(active + 1)" />
         </div>
     </section>
 </template>

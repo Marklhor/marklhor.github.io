@@ -120,6 +120,30 @@ describe("pied de page de l’accueil", () => {
             action.remove();
         }
     });
+
+    it("place le répertoire trop haut dans le flux après activation explicite", async () => {
+        const stage = document.createElement("div");
+        stage.className = "skills-stage";
+        stage.innerHTML = '<div class="tech-icons"></div>';
+        stage.getBoundingClientRect = () => ({ top: 0, bottom: 100 });
+        document.body.append(stage);
+        try {
+            wrapper = mountFooter();
+            const inner = wrapper.get(".site-footer__inner").element;
+            Object.defineProperty(inner, "scrollHeight", { configurable: true, value: 2000 });
+            const footer = wrapper.get(".home-footer");
+            sendPointer(footer.element, "pointerenter");
+            await new Promise(resolve => setTimeout(resolve, 0));
+            expect(wrapper.get("button").attributes("aria-expanded")).toBe("true");
+            expect(footer.classes()).not.toContain("home-footer--flow");
+            await wrapper.get("button").trigger("click");
+            await nextTick();
+            expect(wrapper.get("button").attributes("aria-expanded")).toBe("true");
+            expect(footer.classes()).toContain("home-footer--flow");
+        } finally {
+            stage.remove();
+        }
+    });
     it("ne s’ouvre pas quand le pointeur passe près du bas de l’écran", async () => {
         wrapper = mountFooter();
         window.dispatchEvent(new MouseEvent("pointermove", { clientY: window.innerHeight - 20 }));

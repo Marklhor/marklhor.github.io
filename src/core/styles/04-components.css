@@ -151,11 +151,10 @@
 .btn-more {
     --action-stroke: min(0.0625rem, 1px);
     --action-icon-size: min(1.65rem, 30px);
-    --action-motion-duration: 180ms;
-    --action-bridge-duration: 40ms;
-    --action-motion-easing: ease;
-    --action-rotation-duration: 420ms;
+    --action-motion-duration: 280ms;
+    --action-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
     --action-rotation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --action-border-color: var(--color-border);
     position: relative;
     display: flex;
     align-items: center;
@@ -163,15 +162,25 @@
     min-width: 0;
     min-height: 2.75rem;
     padding: 0.3rem min(0.8rem, 14px);
-    border: var(--action-stroke) solid var(--color-border);
+    /* The visible border is painted separately to keep the layout stable. */
+    border: 1px solid transparent;
     border-radius: var(--radius);
     background: var(--color-surface);
     color: var(--color-text);
     text-decoration: none;
     cursor: pointer;
+    transition: background-color var(--action-motion-duration) var(--action-motion-easing);
+}
+
+.btn-more::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: var(--action-stroke) solid var(--action-border-color);
+    border-radius: inherit;
+    pointer-events: none;
     transition: border-width var(--action-motion-duration) var(--action-motion-easing),
-        border-color var(--action-motion-duration) var(--action-motion-easing),
-        background-color var(--action-motion-duration) var(--action-motion-easing);
+        border-color var(--action-motion-duration) var(--action-motion-easing);
 }
 
 .btn-more .btn-more__circle {
@@ -182,10 +191,17 @@
     height: var(--action-icon-size);
     background: transparent;
     rotate: var(--action-direction-angle, 0deg);
-    transition: rotate var(--action-rotation-duration) var(--action-rotation-easing);
+    transition: rotate var(--action-rotation-duration, 0ms) var(--action-rotation-easing);
+}
+
+.btn-more .btn-more__circle[data-turning="true"] {
+    --action-contour-duration: var(--action-turn-retract-duration);
 }
 
 .btn-more .btn-more__graphic {
+    --action-contour-current: var(--action-contour-rest);
+    --action-inner-opacity: 1;
+    --action-inner-shift: 0px;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -206,16 +222,43 @@
     transition: stroke-width var(--action-motion-duration) var(--action-motion-easing);
 }
 
-.btn-more .btn-more__graphic .btn-more__bridge {
-    opacity: 1;
-    transition: opacity var(--action-bridge-duration) linear,
-        stroke-width var(--action-motion-duration) var(--action-motion-easing);
+.btn-more .btn-more__contour-fallback {
+    display: none;
 }
 
 .btn-more[data-symbol="chevron"] .btn-more__arrow {
-    transform: translateX(var(--action-chevron-rest-shift));
-    transition: transform var(--action-motion-duration) var(--action-motion-easing),
+    opacity: var(--action-inner-opacity);
+    transform: translateX(var(--action-inner-shift));
+    transition: transform var(--action-contour-duration, var(--action-motion-duration)) var(--action-motion-easing),
+        opacity var(--action-contour-duration, var(--action-motion-duration)) var(--action-motion-easing),
         stroke-width var(--action-motion-duration) var(--action-motion-easing);
+}
+
+.btn-more .btn-more__circle[data-turning="true"] .btn-more__arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@supports (d: path("M 0 0 L 1 1")) {
+    .btn-more[data-symbol="chevron"] .btn-more__contour {
+        d: var(--action-contour-current);
+        transition: d var(--action-contour-duration, var(--action-motion-duration)) var(--action-motion-easing),
+            stroke-width var(--action-motion-duration) var(--action-motion-easing);
+    }
+    .btn-more .btn-more__circle[data-turning="true"] .btn-more__contour {
+        d: var(--action-contour-rest);
+    }
+}
+
+@supports not (d: path("M 0 0 L 1 1")) {
+    .btn-more[data-symbol="chevron"] .btn-more__contour {
+        display: var(--action-contour-rest-display, inline);
+    }
+    .btn-more[data-symbol="chevron"] .btn-more__contour-fallback {
+        display: var(--action-contour-open-display, none);
+    }
+    .btn-more .btn-more__circle[data-turning="true"] .btn-more__contour { display: inline; }
+    .btn-more .btn-more__circle[data-turning="true"] .btn-more__contour-fallback { display: none; }
 }
 
 .btn-more .btn-more__text {
@@ -254,8 +297,9 @@
 }
 
 .btn-more:focus-visible,
+.btn-more:active:not(:disabled),
 .btn-more:not(:disabled):hover {
-    border-color: var(--color-accent);
+    --action-border-color: var(--color-accent);
 }
 
 .btn-more:disabled {
@@ -264,44 +308,52 @@
 }
 
 .btn-more:is(:focus-visible, :active):not(:disabled) { --action-stroke: min(0.125rem, 2px); }
-/* Les extrémités du chevron rejoignent les deux points du cercle. */
-.btn-more[data-symbol="chevron"]:not([data-animated="false"]):is(:focus-visible, :active):not(:disabled) .btn-more__arrow {
-    transform: translateX(0);
-}
-.btn-more[data-symbol="chevron"]:not([data-animated="false"]):is(:focus-visible, :active):not(:disabled) .btn-more__bridge {
-    opacity: 0;
-    transition-delay: calc(var(--action-motion-duration) - var(--action-bridge-duration)), 0ms;
+/* One state drives the outline and inner chevron in every direction. */
+.btn-more[data-symbol="chevron"]:not([data-animated="false"]):is(:focus-visible, :active):not(:disabled) .btn-more__graphic {
+    --action-contour-current: var(--action-contour-open);
+    --action-inner-opacity: 0;
+    --action-inner-shift: 5px;
+    --action-contour-rest-display: none;
+    --action-contour-open-display: inline;
 }
 
 @media (hover: hover) {
     .btn-more:not(:disabled):hover { --action-stroke: min(0.125rem, 2px); }
-    .btn-more[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled):hover .btn-more__arrow {
-        transform: translateX(0);
-    }
-    .btn-more[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled):hover .btn-more__bridge {
-        opacity: 0;
-        transition-delay: calc(var(--action-motion-duration) - var(--action-bridge-duration)), 0ms;
+    .btn-more[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled):hover .btn-more__graphic {
+        --action-contour-current: var(--action-contour-open);
+        --action-inner-opacity: 0;
+        --action-inner-shift: 5px;
+        --action-contour-rest-display: none;
+        --action-contour-open-display: inline;
     }
 }
 
 @media (hover: none) {
-    .btn-more--icon[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled) .btn-more__arrow {
-        transform: translateX(0);
-    }
-    .btn-more--icon[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled) .btn-more__bridge {
-        opacity: 0;
-        transition-delay: calc(var(--action-motion-duration) - var(--action-bridge-duration)), 0ms;
+    .btn-more--icon[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled) .btn-more__graphic {
+        --action-contour-current: var(--action-contour-open);
+        --action-inner-opacity: 0;
+        --action-inner-shift: 5px;
+        --action-contour-rest-display: none;
+        --action-contour-open-display: inline;
     }
 }
 
 .btn-more[data-animated="false"],
+.btn-more[data-animated="false"]::before,
 .btn-more[data-animated="false"] .btn-more__circle,
 .btn-more[data-animated="false"] .btn-more__graphic path { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .btn-more,
+    .btn-more::before,
     .btn-more .btn-more__circle,
-    .btn-more .btn-more__graphic :is(.btn-more__outline, .btn-more__bridge, .btn-more__arrow) { transition: none; }
+    .btn-more .btn-more__graphic :is(.btn-more__contour, .btn-more__arrow) { transition: none; }
+}
+
+@media (forced-colors: active) {
+    .btn-more { border-color: ButtonText; }
+    .btn-more::before { display: none; }
+    .btn-more .btn-more__graphic { stroke: ButtonText; }
 }
 
 /* --- Conteneurs d'images dans le texte --- */

@@ -30,7 +30,7 @@ Une navigation vers Mon parcours après avoir visité Home peut laisser le modul
 1. Lire `src/contexts/home/AGENTS.md` et `ARCHITECTURE.md` avant de modifier des styles partagés ou Home.
 2. Limiter les styles propres à Mon parcours aux classes `.about__*` et aux éléments qu’elles contiennent. Éviter les sélecteurs globaux sur `svg`, `img`, `button` et les classes `.pm-*`.
 3. Préserver la structure de la scène Home, les variables `--pm-*`, les délais `byBottom`, les ressources et les commandes. Vérifier aussi les styles des ancêtres, car la largeur, les marges, le rognage, le toucher et l’empilement influencent l’espace de vol.
-4. Pour une modification d’un composant commun comme `ActionButton`, vérifier les deux pages au clavier, au toucher et avec du texte agrandi. Une commande de À propos peut réutiliser ce composant sans piloter PhiMotion.
+4. Pour une modification d’un composant commun comme `MarklhorActionButton`, vérifier les deux pages au clavier, au toucher et avec du texte agrandi. Une commande de À propos peut réutiliser ce composant sans piloter PhiMotion.
 5. Si une demande implique de modifier la scène protégée ou le moteur, décrire le besoin et ses conséquences avant de toucher à cette zone. Préserver les modifications locales et les fichiers non suivis.
 
 ## Coordination avec le travail sur PhiMotion

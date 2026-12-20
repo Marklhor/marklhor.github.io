@@ -41,6 +41,10 @@ const year = new Date().getFullYear();
             </div>
 
             <nav class="site-footer__navigation" :aria-label="site.footer.navigationLabel">
+                <div class="site-footer__index-title" aria-hidden="true">
+                    <span>{{ site.footer.indexLabel }}</span>
+                    <span>{{ site.footer.indexSignature }}</span>
+                </div>
                 <section v-for="group in site.footer.groups" :key="group.number" class="site-footer__group">
                     <h2 class="site-footer__heading">
                         <span class="site-footer__number" aria-hidden="true">{{ group.number }}</span>
@@ -62,7 +66,12 @@ const year = new Date().getFullYear();
 
             <div class="site-footer__meta">
                 <span>© {{ year }} {{ site.footer.owner }} · {{ site.footer.signature }}</span>
-                <span>{{ site.footer.version }}</span>
+                <div class="site-footer__meta-links">
+                    <span>{{ site.footer.version }}</span>
+                    <RouterLink class="site-footer__link site-footer__legal" :to="site.footer.legalLink.to">
+                        {{ site.footer.legalLink.label }}
+                    </RouterLink>
+                </div>
             </div>
         </div>
     </footer>
@@ -100,7 +109,7 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.25rem;
 }
 
 .site-footer__wordmark {
@@ -109,8 +118,9 @@ const year = new Date().getFullYear();
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font: 400 clamp(1.35rem, 3.2vw, 2.45rem)/1.2 var(--font-display);
-    letter-spacing: 0.09em;
+    font: 400 clamp(1.55rem, 4vw, 2.65rem)/1.15 var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     overflow-wrap: anywhere;
 }
 
@@ -161,10 +171,29 @@ const year = new Date().getFullYear();
 
 .site-footer__navigation {
     display: grid;
+    min-width: 0;
+}
+
+.site-footer__index-title {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    padding-bottom: 0.6rem;
+    color: var(--color-muted);
+    font: 500 0.7rem/1.5 var(--font-code);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.site-footer__index-title > :first-child::before {
+    content: "/// ";
+    color: var(--color-accent);
 }
 
 .site-footer__group {
-    padding-block: 0.65rem;
+    min-width: 0;
+    padding-block: 0.7rem;
     border-top: 1px solid var(--color-border);
 }
 
@@ -187,7 +216,7 @@ const year = new Date().getFullYear();
 .site-footer__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2rem 1rem;
+    gap: 0.2rem 1.1rem;
     padding: 0;
     margin: 0 0 0 2.1rem;
     list-style: none;
@@ -199,7 +228,7 @@ const year = new Date().getFullYear();
     color: var(--color-muted);
     font-size: 0.9rem;
     text-decoration: underline;
-    text-decoration-color: transparent;
+    text-decoration-color: color-mix(in srgb, var(--color-muted) 35%, transparent);
     text-underline-offset: 0.2em;
     transition: color 160ms ease, text-decoration-color 160ms ease;
 }
@@ -225,6 +254,18 @@ const year = new Date().getFullYear();
     font: 400 0.75rem/1.5 var(--font-body);
 }
 
+.site-footer__meta-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+}
+
+.site-footer__legal {
+    font-size: inherit;
+    padding-block: 0;
+}
+
 @media (min-width: 700px) {
     .site-footer__inner {
         padding: 1.5rem var(--gutter) max(1rem, env(safe-area-inset-bottom, 0px));
@@ -233,7 +274,7 @@ const year = new Date().getFullYear();
 
     .site-footer__group {
         display: grid;
-        grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1.6fr);
+        grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.6fr);
         align-items: baseline;
         gap: 0.5rem;
     }
@@ -248,6 +289,10 @@ const year = new Date().getFullYear();
 }
 
 @media (max-width: 699px) {
+    .site-footer__links {
+        gap: 0.2rem 0.85rem;
+    }
+
     .site-footer__meta {
         padding-inline-end: calc(var(--round-control-size) + 2rem);
     }

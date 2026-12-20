@@ -10,6 +10,9 @@ function mountFooter() {
         routes: [
             { path: "/", component: { template: "<div />" } },
             { path: "/a-propos", component: { template: "<div />" } },
+            { path: "/mon-parcours", component: { template: "<div />" } },
+            { path: "/cv", component: { template: "<div />" } },
+            { path: "/mentions-legales", component: { template: "<div />" } },
         ],
     });
     const wrapper = mount(SiteFooter, { global: { plugins: [router] } });
@@ -21,10 +24,13 @@ describe("pied de page partagé", () => {
         const { wrapper } = mountFooter();
         expect(wrapper.get(".site-footer__wordmark").text()).toBe(site.footer.signature);
         expect(wrapper.get("nav").attributes("aria-label")).toBe(site.footer.navigationLabel);
+        expect(wrapper.get(".site-footer__index-title").text()).toContain(site.footer.indexLabel);
         expect(wrapper.findAll("h2")).toHaveLength(site.footer.groups.length);
         expect(wrapper.text()).toContain(site.footer.owner);
         const about = wrapper.findAll("a").find((link) => link.text() === "À propos");
         expect(about?.attributes("href")).toBe("/a-propos");
+        expect(wrapper.get(".site-footer__legal").attributes("href")).toBe("/mentions-legales");
+        expect(wrapper.findAll("a").filter(link => link.attributes("href") === "/cv")).toHaveLength(1);
         wrapper.unmount();
     });
 

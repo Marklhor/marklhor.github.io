@@ -3,7 +3,7 @@
 const homePlayback = { state: "playing" };
 </script>
 <script setup>
-import { ActionButton, SiteIdentity } from "../../../../core/ui";
+import { MarklhorActionButton, SiteIdentity } from "../../../../core/ui";
 import { site } from "../../../../core/domain";
 import TechIconList from "../components/TechIconList.vue";
 import CompetencyMark from "../components/CompetencyMark.vue";
@@ -53,9 +53,9 @@ import "../home.css";
             </div>
 
             <div class="home__cta">
-                <ActionButton to="/mon-parcours">
+                <MarklhorActionButton to="/mon-parcours">
                     {{ homePresentation.action }} <em>{{ homePresentation.subject }}</em>
-                </ActionButton>
+                </MarklhorActionButton>
             </div>
 
         </article>

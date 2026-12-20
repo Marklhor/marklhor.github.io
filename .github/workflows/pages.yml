@@ -41,6 +41,10 @@ jobs:
         run: cmp dist/index.html dist/patricknardi/index.html
       - name: Installer Firefox pour la recette du premier affichage
         run: npx playwright-core install --with-deps firefox
+      - name: Vérifier les boutons partagés dans Chrome et Firefox
+        run: |
+          node check-action-button.mjs chrome
+          node check-action-button.mjs firefox
       - name: Vérifier le premier affichage en développement
         run: node check-first-paint.mjs
       - name: Vérifier le premier affichage compilé

@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* Composants */
-export { default as ActionButton } from "./components/ActionButton.vue";
+export { default as MarklhorActionButton } from "./components/MarklhorActionButton.vue";
 export { default as BackToTop } from "./components/BackToTop.vue";
 export { default as ProgressBar } from "./components/ProgressBar.vue";
 export { default as SiteFooter } from "./components/SiteFooter.vue";
