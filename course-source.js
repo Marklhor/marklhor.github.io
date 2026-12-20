@@ -3,7 +3,7 @@ import { lstatSync, readFileSync, readdirSync } from "node:fs";
 
 const root = new URL("./vendor/phimotion-course/", import.meta.url);
 // Recalculate this pin only after checking the release against an independent source.
-export const courseManifestSha256 = "c86038db35c8bfac6752e54bc3aa5e2037e34c53d628fa19e8f83e808170151d";
+export const courseManifestSha256 = "f941d9a68895c41dbe39eb43bc65a6b51c605857579ae20721d4123499392b24";
 const allowed = /^(LICENSE|(?:src|examples\/contact-charge)\/[\w-]+\.m?js)$/;
 const digest = text => createHash("sha256").update(text).digest("hex");
 const read = (root, file) => readFileSync(new URL(file, root), "utf8").replaceAll("\r\n", "\n");

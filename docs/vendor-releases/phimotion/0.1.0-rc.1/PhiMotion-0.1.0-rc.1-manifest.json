@@ -1,5 +1,5 @@
 {
-  "commit": "af7b78b8d01f1badba4cd59e7e3146b9ebd2af4e",
+  "commit": "a731a59d94fe24aff232b419281f2ec9673efce9",
   "sha256": {
     ".gitattributes": "faba177e8df0cf58898520ce24f37f8a2bedc840a6932355d7f1811a6e044a93",
     ".github/workflows/quality.yml": "d0f263cb7beed01af02dde3e6f7fb642d1cfdd115e3fdff4d1c0134df4d864df",

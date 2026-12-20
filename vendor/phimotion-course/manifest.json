@@ -4,7 +4,7 @@
   "author": "Marklhor",
   "license": "MPL-2.0",
   "repository": "https://github.com/Marklhor/PhiMotion",
-  "commit": "af7b78b8d01f1badba4cd59e7e3146b9ebd2af4e",
+  "commit": "a731a59d94fe24aff232b419281f2ec9673efce9",
   "modified": [],
   "sha256": {
     "LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
@@ -36,5 +36,6 @@
     "src/quality.js": "e22e66a3db72630f7905c86757607f0960a69de41102ab2d8382c87fe08fc2e8",
     "src/render.js": "afc177deec03bafa9c81e054e7ecba7f22a841db3df401ceb9956bece82e9c00",
     "src/texture.js": "a3d1cc15d0830c7ed220d643d1f2b3bd441c4b35d38f6da9b528042ce65607a1"
-  }
+  },
+  "tag": "v0.1.0-rc.1"
 }

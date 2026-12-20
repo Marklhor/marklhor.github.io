@@ -11,7 +11,8 @@
     "test": "vitest run",
     "sync:github": "node scripts/sync-github-catalogue.mjs",
     "test:footer": "node check-home-footer-transition.mjs",
-    "test:motion": "node check-motion-isolation.mjs && node check-motion.mjs && node check-motion-qualification.mjs"
+    "test:motion": "node check-motion-isolation.mjs && node check-motion.mjs && node check-motion-qualification.mjs",
+    "test:motion:adaptive": "node check-motion-adaptive.mjs"
   },
   "dependencies": {
     "vue": "3.5.46",
