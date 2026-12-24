@@ -22,6 +22,9 @@ const dismissed = ref(false);
 const focusInPanel = ref(false);
 const expanded = computed(() => pinned.value || (!dismissed.value && (hovered.value || focusInPanel.value)));
 const closing = ref(false);
+// Keep the last completed direction when the drawer reverses mid-transition.
+const settledOpen = ref(false);
+let cancelScrollWatch;
 const drawerPresented = computed(() => expanded.value || closing.value);
 const minimumDrawerHeight = 180;
 const inFlow = computed(() => availableHeight.value !== null && availableHeight.value < minimumDrawerHeight);
@@ -171,9 +174,36 @@ function scrollBehavior() {
 function scrollToDrawer() {
     if (!mounted || !expanded.value || !useDocumentFlow.value) return;
     const footer = footerRoot.value;
+    const block = footer.offsetHeight > window.innerHeight ? "start" : "end";
+    const behavior = scrollBehavior();
+    const bounds = footer.getBoundingClientRect();
+    const distance = block === "start" ? bounds.top : bounds.bottom - window.innerHeight;
+    cancelScrollWatch?.();
+    if (behavior === "smooth" && Math.abs(distance) > 1) {
+        // The home page reveals tall drawers by scrolling after Vue's enter hook.
+        // Fall back to scroll inactivity when scrollend is unavailable or no scroll starts.
+        let timer;
+        const finish = () => {
+            cancelScrollWatch?.();
+            settledOpen.value = true;
+        };
+        const onScroll = () => {
+            clearTimeout(timer);
+            timer = setTimeout(finish, 120);
+        };
+        cancelScrollWatch = () => {
+            clearTimeout(timer);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("scrollend", finish);
+            cancelScrollWatch = undefined;
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("scrollend", finish);
+        onScroll();
+    } else settledOpen.value = true;
     footer.scrollIntoView?.({
-        block: footer.offsetHeight > window.innerHeight ? "start" : "end",
-        behavior: scrollBehavior(),
+        block,
+        behavior,
     });
 }
 
@@ -197,6 +227,8 @@ function onKeydown(event) {
 
 // Keep the drawer in the same layout until Vue finishes its leave transition.
 watch(expanded, (open, wasOpen) => {
+    cancelScrollWatch?.();
+    if (scrollBehavior() === "instant") settledOpen.value = open;
     // A reversal is part of the same interaction, not a new reading position.
     if (open && !closing.value) returnScrollY = window.scrollY;
     closing.value = !open && wasOpen;
@@ -214,12 +246,15 @@ function onDrawerAfterLeave() {
     if (useDocumentFlow.value && window.scrollY !== target) {
         window.scrollTo({ top: target, behavior: "instant" });
     }
+    settledOpen.value = false;
     closing.value = false;
     drawerInFlow.value = false;
 }
 
 function onDrawerAfterEnter() {
-    if (pinned.value) scrollToDrawer();
+    if (!expanded.value) return;
+    if (pinned.value && useDocumentFlow.value) scrollToDrawer();
+    else settledOpen.value = true;
 }
 
 watch(expanded, async (open) => {
@@ -262,6 +297,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+    cancelScrollWatch?.();
     mounted = false;
     window.removeEventListener("pointerdown", onOutsidePointerDown);
     window.removeEventListener("click", dismissOutside, true);
@@ -296,7 +332,8 @@ onBeforeUnmount(() => {
             ref="toggleButton"
             class="home-footer__toggle"
             icon-only
-            :direction="expanded ? 'down' : 'up'"
+            :class="{ 'home-footer__toggle--moving': closing || (expanded && !settledOpen) }"
+            :direction="settledOpen ? 'up' : 'down'"
             :aria-expanded="expanded"
             aria-controls="home-footer-content"
             :aria-label="expanded ? site.footer.hide : site.footer.show"
@@ -482,6 +519,15 @@ onBeforeUnmount(() => {
     margin-block-end: var(--toggle-gap);
     white-space: nowrap;
     pointer-events: auto;
+}
+
+/* Keep the tip extended even when the pointer has left the button. */
+.home-footer__toggle--moving :deep(.btn-more__graphic) {
+    --action-contour-current: var(--action-contour-open);
+    --action-inner-opacity: 0;
+    --action-inner-shift: 5px;
+    --action-contour-rest-display: none;
+    --action-contour-open-display: inline;
 }
 
 .home-footer--flow {
