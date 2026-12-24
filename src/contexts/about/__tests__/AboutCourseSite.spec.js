@@ -53,6 +53,29 @@ describe("Encadré des cours", () => {
         expect(engine.destroy).toHaveBeenCalledOnce();
         expect(wrapper.find("button").exists()).toBe(false);
     });
+    it("conserve la commande Reprendre après la restauration du Canvas en pause", async () => {
+        let paused = false;
+        const engine = {
+            initialized: Promise.resolve(), destroy: vi.fn(),
+            snapshot: () => ({ ready: true, state: paused ? "paused" : "running" }),
+            pause: vi.fn(value => { paused = value; }),
+        };
+        factory.mockReturnValueOnce(engine);
+        render().enter();
+        await flushPromises();
+        await wrapper.get("button[aria-expanded]").trigger("click");
+        const surface = wrapper.get("[data-pm-surface]").element;
+        surface.classList.add("active");
+        await flushPromises();
+        const button = label => wrapper.findAll("button").find(b => b.text() === label);
+        await button("Pause").trigger("click");
+        surface.classList.remove("active");
+        await flushPromises();
+        surface.classList.add("active");
+        await flushPromises();
+        await button("Reprendre").trigger("click");
+        expect(engine.pause).toHaveBeenLastCalledWith(false);
+    });
     it("préserve le contenu si Canvas est indisponible", async () => {
         factory.mockImplementationOnce(() => { throw Error("Canvas"); });
         render().enter();

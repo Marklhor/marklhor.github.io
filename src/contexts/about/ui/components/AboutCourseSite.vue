@@ -43,7 +43,7 @@ async function prepare() {
             const surface = root.value.querySelector("[data-pm-surface]");
             const update = () => {
                 active.value = surface.classList.contains("active");
-                if (!active.value) paused.value = false;
+                if (!active.value) paused.value = scene.snapshot().state === "paused";
             };
             activity = new MutationObserver(update);
             activity.observe(surface, { attributes: true, attributeFilter: ["class"] });
