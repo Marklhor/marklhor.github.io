@@ -5,6 +5,8 @@ import SiteMenu from "./SiteMenu.vue";
 
 import { site } from "../../domain";
 
+defineEmits(["menu-open"]);
+
 /* Header partagé (kernel). Props :
    - bare : page d'accueil -> header transparent, seul le burger flotte ;
    - showIdentity : page à propos -> identité animée dans la nav.
@@ -25,7 +27,7 @@ defineProps({
                 </template>
             </SiteIdentity>
 
-            <SiteMenu />
+            <SiteMenu @open="$emit('menu-open')" />
         </nav>
     </header>
 </template>

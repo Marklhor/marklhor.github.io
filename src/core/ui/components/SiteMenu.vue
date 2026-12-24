@@ -17,6 +17,7 @@ import { site } from "../../domain";
    Les libellés et entrées viennent du domaine (core/domain/site.content.js).
    ========================================================================== */
 const route = useRoute();
+const emit = defineEmits(["open"]);
 
 const open = ref(false);
 
@@ -28,7 +29,10 @@ const isActive = (item) => item.to && route.path === item.to;
 
 /* Menu ouvert = plein écran : bloque le scroll de la page. */
 watch(open, (value) => {
-    document.documentElement.classList.toggle("menu-open", value);
+    const root = document.documentElement;
+    if (value) emit("open");
+    root.classList.toggle("menu-has-scrollbar", value && window.innerWidth > root.clientWidth);
+    root.classList.toggle("menu-open", value);
 });
 
 function onKeydown(event) {
@@ -38,7 +42,7 @@ function onKeydown(event) {
 onMounted(() => window.addEventListener("keydown", onKeydown));
 onBeforeUnmount(() => {
     window.removeEventListener("keydown", onKeydown);
-    document.documentElement.classList.remove("menu-open");
+    document.documentElement.classList.remove("menu-open", "menu-has-scrollbar");
 });
 </script>
 

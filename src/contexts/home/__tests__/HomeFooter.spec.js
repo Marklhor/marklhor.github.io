@@ -6,7 +6,7 @@ import HomeFooter from "../ui/components/HomeFooter.vue";
 
 let wrapper;
 
-function mountFooter() {
+function mountFooter(props = {}) {
     const router = createRouter({
         history: createMemoryHistory(),
         routes: [
@@ -14,7 +14,7 @@ function mountFooter() {
             { path: "/a-propos", component: { template: "<div />" } },
         ],
     });
-    return mount(HomeFooter, { attachTo: document.body, global: { plugins: [router] } });
+    return mount(HomeFooter, { props, attachTo: document.body, global: { plugins: [router] } });
 }
 
 function sendPointer(target, type, pointerType = "mouse") {
@@ -30,12 +30,46 @@ afterEach(() => {
 });
 
 describe("pied de page de l’accueil", () => {
+    it.each([
+        ["accueil", {}],
+        ["page intérieure", { overlay: true }],
+        ["Mon parcours", { overlay: true, nearEndOnly: true }],
+    ])("%s : attend un appui confirmé avant de fermer au toucher hors du volet", async (_, props) => {
+        wrapper = mountFooter(props);
+        const toggle = wrapper.get("button");
+        await toggle.trigger("click");
+        sendPointer(document.body, "pointerdown", "touch");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("true");
+        document.body.click();
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+    });
+
+    it("préserve le défilement des pages intérieures même avec un long répertoire", async () => {
+        wrapper = mountFooter({ overlay: true });
+        const footer = wrapper.get(".home-footer");
+        const button = wrapper.get("button");
+        expect(footer.classes()).not.toContain("home-footer--locked");
+        Object.defineProperty(wrapper.get(".site-footer__inner").element, "scrollHeight", { value: 2000 });
+        await button.trigger("click");
+        await nextTick();
+        expect(button.attributes("aria-expanded")).toBe("true");
+        expect(footer.classes()).not.toContain("home-footer--flow");
+        expect(footer.classes()).not.toContain("home-footer--temporary-scroll");
+        await button.trigger("click");
+        expect(footer.classes()).not.toContain("home-footer--locked");
+    });
+
     it("s’ouvre au survol de sa commande et se ferme au départ du pointeur", async () => {
         wrapper = mountFooter();
         const toggle = wrapper.get("button");
         const footer = wrapper.get(".home-footer").element;
         expect(toggle.attributes("aria-expanded")).toBe("false");
-        sendPointer(footer, "pointerenter");
+        sendPointer(toggle.element, "pointerenter");
+        await nextTick();
+        expect(toggle.attributes("aria-expanded")).toBe("false");
+        sendPointer(toggle.element, "pointermove");
         await nextTick();
         expect(toggle.attributes("aria-expanded")).toBe("true");
         sendPointer(footer, "pointerleave");
@@ -47,7 +81,7 @@ describe("pied de page de l’accueil", () => {
         wrapper = mountFooter();
         const toggle = wrapper.get("button");
         const footer = wrapper.get(".home-footer").element;
-        sendPointer(footer, "pointerenter");
+        sendPointer(toggle.element, "pointermove");
         await nextTick();
         await toggle.trigger("click");
         sendPointer(footer, "pointerleave");
@@ -132,7 +166,7 @@ describe("pied de page de l’accueil", () => {
             const inner = wrapper.get(".site-footer__inner").element;
             Object.defineProperty(inner, "scrollHeight", { configurable: true, value: 2000 });
             const footer = wrapper.get(".home-footer");
-            sendPointer(footer.element, "pointerenter");
+            sendPointer(wrapper.get("button").element, "pointermove");
             await new Promise(resolve => setTimeout(resolve, 0));
             expect(wrapper.get("button").attributes("aria-expanded")).toBe("true");
             expect(footer.classes()).not.toContain("home-footer--flow");
@@ -154,7 +188,7 @@ describe("pied de page de l’accueil", () => {
     it("permet l’ouverture au toucher ou au clavier et la fermeture par Échap", async () => {
         wrapper = mountFooter();
         const toggle = wrapper.get("button");
-        sendPointer(wrapper.get(".home-footer").element, "pointerenter", "touch");
+        sendPointer(toggle.element, "pointermove", "touch");
         await nextTick();
         expect(toggle.attributes("aria-expanded")).toBe("false");
         await toggle.trigger("click");
@@ -165,11 +199,11 @@ describe("pied de page de l’accueil", () => {
         expect(wrapper.get("footer").attributes("aria-hidden")).toBe("true");
     });
 
-    it("ferme un volet ouvert lors d’un contact extérieur", async () => {
+    it("ferme un volet ouvert dès la pression de la souris à l’extérieur", async () => {
         wrapper = mountFooter();
         const toggle = wrapper.get("button");
         await toggle.trigger("click");
-        sendPointer(window, "pointerdown", "touch");
+        sendPointer(window, "pointerdown", "mouse");
         await nextTick();
         expect(toggle.attributes("aria-expanded")).toBe("false");
     });
@@ -178,7 +212,7 @@ describe("pied de page de l’accueil", () => {
         wrapper = mountFooter();
         const toggle = wrapper.get("button");
         const root = wrapper.get(".home-footer").element;
-        sendPointer(root, "pointerenter");
+        sendPointer(toggle.element, "pointermove");
         await nextTick();
         wrapper.get("footer a").element.focus();
         sendPointer(root, "pointerleave");
@@ -195,6 +229,7 @@ describe("pied de page de l’accueil", () => {
         wrapper = mountFooter();
         wrapper.unmount();
         wrapper = undefined;
+        expect(remove).toHaveBeenCalledWith("click", expect.any(Function), true);
         for (const event of ["pointerdown", "keydown"]) {
             expect(remove).toHaveBeenCalledWith(event, expect.any(Function));
         }

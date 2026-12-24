@@ -3,6 +3,11 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { MarklhorActionButton, SiteFooter } from "../../../../core/ui";
 import { site } from "../../../../core/domain";
 
+// On reading pages the drawer scrolls independently of the document.
+const props = defineProps({ overlay: Boolean, nearEndOnly: Boolean });
+const nearEnd = ref(!props.nearEndOnly);
+const showDistance = 220;
+const hideDistance = 300;
 const footerRoot = ref(null);
 const toggleButton = ref(null);
 const availableHeight = ref(null);
@@ -21,13 +26,15 @@ const drawerPresented = computed(() => expanded.value || closing.value);
 const minimumDrawerHeight = 180;
 const inFlow = computed(() => availableHeight.value !== null && availableHeight.value < minimumDrawerHeight);
 const useDocumentFlow = computed(() => drawerPresented.value && (inFlow.value || !fitsViewport.value || drawerInFlow.value));
-const lockPage = computed(() => !drawerPresented.value && fitsViewport.value);
+const lockPage = computed(() => !props.overlay && !drawerPresented.value && fitsViewport.value);
 let sizeObserver;
 let measureFrame;
 let mounted = false;
 let lastDrawerHeight = null;
+let returnScrollY = 0;
 
 function measureDrawerFit() {
+    if (props.overlay) return;
     const inner = footerRoot.value?.querySelector(".site-footer__inner");
     if (expanded.value && inner?.scrollHeight) lastDrawerHeight = inner.scrollHeight;
     if (lastDrawerHeight === null || availableHeight.value === null) return;
@@ -38,6 +45,16 @@ function measureDrawerFit() {
 
 function measureAvailableHeight() {
     measureFrame = undefined;
+    if (props.nearEndOnly) {
+        const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        // Keep the previous state between the two thresholds.
+        if (remaining <= showDistance) nearEnd.value = true;
+        else if (remaining >= hideDistance) {
+            nearEnd.value = false;
+            if (expanded.value) close();
+        }
+        return;
+    }
     const stage = document.querySelector(".skills-stage");
     const icons = stage?.querySelector(".tech-icons");
     const toggle = toggleButton.value?.$el;
@@ -81,7 +98,7 @@ function measureAvailableHeight() {
         const bounds = cta.getBoundingClientRect();
         const button = toggle.getBoundingClientRect();
         const left = (document.documentElement.clientWidth - button.width) / 2;
-        const top = window.innerHeight - safeBottom - rootSize / 2 - button.height;
+        const top = window.innerHeight - safeBottom - rootSize * 1.25 - button.height;
         placeAtSide.value = !compactLayout.value && document.documentElement.clientWidth < 900
             && bounds.left < left + button.width && bounds.right > left
             && bounds.top + window.scrollY < top + button.height && bounds.bottom + window.scrollY > top;
@@ -94,8 +111,10 @@ function scheduleMeasurement() {
     if (mounted && measureFrame === undefined) measureFrame = window.requestAnimationFrame(measureAvailableHeight);
 }
 
-function onPointerEnter(event) {
-    if (event.pointerType === "touch" || event.buttons || inFlow.value || !fitsViewport.value) return;
+// A route change can place a new button under a stationary mouse and fire
+// pointerenter. Only actual movement over the control should start a preview.
+function onTogglePointerMove(event) {
+    if (hovered.value || dismissed.value || event.pointerType === "touch" || event.buttons || inFlow.value || !fitsViewport.value) return;
     hovered.value = true;
 }
 
@@ -110,6 +129,19 @@ function close() {
     focusInPanel.value = false;
     dismissed.value = true;
 }
+
+function closeForNavigation() {
+    if (!drawerPresented.value) return;
+    close();
+    // A second navigation can arrive while a pointer-initiated leave is running.
+    if (closing.value) {
+        return new Promise(resolve => {
+            watch(closing, () => resolve(), { once: true, flush: "post" });
+        });
+    }
+}
+
+defineExpose({ closeForNavigation });
 
 function onPanelFocusIn() {
     focusInPanel.value = true;
@@ -132,13 +164,26 @@ function toggle() {
     }
 }
 
+function scrollBehavior() {
+    return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}
+
 function scrollToDrawer() {
     if (!mounted || !expanded.value || !useDocumentFlow.value) return;
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    toggleButton.value?.$el?.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
+    const footer = footerRoot.value;
+    footer.scrollIntoView?.({
+        block: footer.offsetHeight > window.innerHeight ? "start" : "end",
+        behavior: scrollBehavior(),
+    });
 }
 
 function onOutsidePointerDown(event) {
+    // A touch may start a scroll. Wait for a confirmed tap outside the drawer.
+    if (event.pointerType === "touch") return;
+    dismissOutside(event);
+}
+
+function dismissOutside(event) {
     if (event.target instanceof Node && footerRoot.value?.contains(event.target)) return;
     if (expanded.value) close();
 }
@@ -152,16 +197,25 @@ function onKeydown(event) {
 
 // Keep the drawer in the same layout until Vue finishes its leave transition.
 watch(expanded, (open, wasOpen) => {
+    // A reversal is part of the same interaction, not a new reading position.
+    if (open && !closing.value) returnScrollY = window.scrollY;
     closing.value = !open && wasOpen;
 }, { flush: "sync" });
 
+function onDrawerBeforeLeave() {
+    // Return while the drawer still occupies space, before the page locks.
+    if (!useDocumentFlow.value || scrollBehavior() === "instant") return;
+    window.scrollTo({ top: fitsViewport.value ? 0 : returnScrollY, behavior: "smooth" });
+}
+
 function onDrawerAfterLeave() {
     if (expanded.value) return;
+    const target = fitsViewport.value ? 0 : returnScrollY;
+    if (useDocumentFlow.value && window.scrollY !== target) {
+        window.scrollTo({ top: target, behavior: "instant" });
+    }
     closing.value = false;
     drawerInFlow.value = false;
-    if (fitsViewport.value && window.scrollY) {
-        window.scrollTo({ top: 0, behavior: "instant" });
-    }
 }
 
 function onDrawerAfterEnter() {
@@ -184,10 +238,20 @@ watch(expanded, async (open) => {
 onMounted(() => {
     mounted = true;
     window.addEventListener("pointerdown", onOutsidePointerDown, { passive: true });
+    window.addEventListener("click", dismissOutside, true);
     window.addEventListener("keydown", onKeydown);
+    if (props.overlay && !props.nearEndOnly) return;
     window.addEventListener("resize", scheduleMeasurement);
     window.visualViewport?.addEventListener("resize", scheduleMeasurement);
     measureAvailableHeight();
+    if (props.nearEndOnly) {
+        window.addEventListener("scroll", scheduleMeasurement, { passive: true });
+        if (typeof ResizeObserver !== "undefined") {
+            sizeObserver = new ResizeObserver(scheduleMeasurement);
+            sizeObserver.observe(document.body);
+        }
+        return;
+    }
     if (typeof ResizeObserver !== "undefined") {
         sizeObserver = new ResizeObserver(scheduleMeasurement);
         for (const element of document.querySelectorAll(".home__article, .home__identity, .skills-stage, .home__pitch, .home__cta, .home-footer .site-footer__inner")) {
@@ -200,21 +264,33 @@ onMounted(() => {
 onBeforeUnmount(() => {
     mounted = false;
     window.removeEventListener("pointerdown", onOutsidePointerDown);
+    window.removeEventListener("click", dismissOutside, true);
     window.removeEventListener("keydown", onKeydown);
     window.removeEventListener("resize", scheduleMeasurement);
     window.visualViewport?.removeEventListener("resize", scheduleMeasurement);
     sizeObserver?.disconnect();
+    window.removeEventListener("scroll", scheduleMeasurement);
     if (measureFrame !== undefined) window.cancelAnimationFrame(measureFrame);
 });
 </script>
 <template>
+    <div v-if="overlay" class="footer-clearance" aria-hidden="true"></div>
     <div
         ref="footerRoot"
         class="home-footer"
-        :class="{ 'home-footer--open': drawerPresented, 'home-footer--flow': useDocumentFlow, 'home-footer--locked': lockPage, 'home-footer--side': placeAtSide, 'home-footer--compact': compactLayout }"
+        :inert="!nearEnd"
+        :class="{
+            'home-footer--open': drawerPresented,
+            'home-footer--flow': useDocumentFlow,
+            'home-footer--locked': lockPage,
+            'home-footer--temporary-scroll': !overlay && drawerPresented && fitsViewport,
+            'home-footer--overlay': overlay,
+            'home-footer--side': placeAtSide,
+            'home-footer--compact': compactLayout,
+        }"
         :style="availableHeight === null ? undefined : { '--home-footer-room': availableHeight + 'px' }"
-        @pointerenter="onPointerEnter"
         @pointerleave="onPointerLeave"
+        @pointerover.self="onPointerLeave"
     >
         <MarklhorActionButton
             ref="toggleButton"
@@ -224,10 +300,11 @@ onBeforeUnmount(() => {
             :aria-expanded="expanded"
             aria-controls="home-footer-content"
             :aria-label="expanded ? site.footer.hide : site.footer.show"
+            @pointermove="onTogglePointerMove"
             @click="toggle"
         >
         </MarklhorActionButton>
-        <Transition name="footer-drawer" @after-enter="onDrawerAfterEnter" @after-leave="onDrawerAfterLeave">
+        <Transition name="footer-drawer" @after-enter="onDrawerAfterEnter" @before-leave="onDrawerBeforeLeave" @after-leave="onDrawerAfterLeave">
             <div v-show="expanded" class="home-footer__drawer" :inert="!expanded">
                 <div class="home-footer__clip">
                     <div class="home-footer__content">
@@ -245,9 +322,43 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+:global(html.menu-has-scrollbar:has(.home-footer)) {
+    scrollbar-gutter: stable;
+}
+
+.home-footer[inert] {
+    visibility: hidden;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-footer--overlay {
+        transition: opacity 180ms ease-out, visibility 180ms;
+    }
+}
+
 :global(html:has(.home-footer--locked)) {
     overflow-y: hidden;
     overscroll-behavior-y: none;
+}
+
+/* Keep the same viewport width as the locked page while the drawer scrolls.
+   Pages that already need scrolling keep their normal scrollbar. */
+:global(html:has(.home-footer--temporary-scroll)) {
+    scrollbar-width: none;
+}
+
+:global(html:has(.home-footer--temporary-scroll)::-webkit-scrollbar) {
+    width: 0;
+}
+
+:global(.shell:has(> .home-footer)) {
+    --toggle-gap: 1.25rem;
+    --control-bottom: calc(var(--toggle-gap) + env(safe-area-inset-bottom, 0px));
+}
+
+:global(.home-footer + .theme-toggle) {
+    bottom: var(--control-bottom);
 }
 
 .home-footer {
@@ -264,7 +375,16 @@ onBeforeUnmount(() => {
 .home-footer--open {
     z-index: 18;
     background: var(--color-footer);
+    /* Catch clicks above the page even when the pointer leaves the button. */
     pointer-events: auto;
+}
+
+.footer-clearance {
+    height: calc(var(--round-control-size) + var(--control-bottom));
+}
+
+.home-footer--overlay {
+    --home-footer-room: 65dvh;
 }
 
 .home-footer__drawer {
@@ -359,7 +479,7 @@ onBeforeUnmount(() => {
     order: 2;
     position: relative;
     z-index: 1;
-    margin-block-end: 0.5rem;
+    margin-block-end: var(--toggle-gap);
     white-space: nowrap;
     pointer-events: auto;
 }
@@ -368,43 +488,121 @@ onBeforeUnmount(() => {
     position: relative;
     inset: auto;
     pointer-events: auto;
+    overflow-anchor: none;
 }
 
-.home-footer--flow .home-footer__toggle { order: 1; }
-.home-footer--flow .home-footer__drawer { order: 2; }
+/* Keep padding-bottom reserved for the safe-area measurement. */
+.home-footer--flow::after {
+    content: "";
+    order: 2;
+    height: calc(var(--round-control-size) + var(--toggle-gap));
+}
+
+/* Keep the same hit target while the document scrolls or reverses direction. */
+.home-footer--flow .home-footer__toggle {
+    position: fixed;
+    bottom: env(safe-area-inset-bottom, 0px);
+}
+
 .home-footer--flow .home-footer__content {
     max-height: none;
     overflow: visible;
 }
 
 /* Move the control beside the theme switch when the CTA occupies the centre. */
-.home-footer--side:not(.home-footer--flow) .home-footer__toggle {
+.home-footer--side .home-footer__toggle {
     align-self: flex-end;
     margin-inline-end: calc(1.25rem + var(--round-control-size) + 0.5rem);
-    margin-block-end: 1.25rem;
 }
 
-@media (max-width: 430px) and (max-height: 520px) {
-    .home-footer--side:not(.home-footer--flow) .home-footer__toggle {
-        margin-block-end: 0.75rem;
-    }
-}
-
-.home-footer--compact:not(.home-footer--open) .home-footer__toggle {
+.home-footer--compact .home-footer__toggle {
     position: fixed;
-    inset: auto auto 1.25rem 42%;
+    inset: auto auto var(--control-bottom) 42%;
     margin: 0;
     transform: translateX(-50%);
 }
 
 .footer-drawer-enter-active,
 .footer-drawer-leave-active {
-    transition: grid-template-rows calc(var(--dur-med) + 150ms) var(--ease-out);
+    transition: grid-template-rows 350ms ease-out;
 }
 
-.footer-drawer-enter-from,
+/* In document flow, the scroll itself reveals the drawer. Give it its
+   final height immediately so the browser can scroll in one motion. */
+.home-footer--flow .footer-drawer-enter-active {
+    transition: none;
+}
+
+.home-footer--flow .footer-drawer-leave-active {
+    transition-timing-function: ease-in-out;
+}
+
+.home-footer:not(.home-footer--flow) .footer-drawer-enter-from,
 .footer-drawer-leave-to {
     grid-template-rows: 0fr;
+}
+
+/* Stack the return control above the theme switch, including the safe area. */
+:global(main.parcours .btn-more.back-to-top) {
+    bottom: calc(var(--control-bottom) + var(--round-control-size) + 0.75rem);
+}
+
+@media (max-width: 699px), (pointer: coarse) {
+    /* Leave room for both controls below the last carousel arrow. */
+    :global(main.parcours + .footer-clearance) {
+        height: calc(2 * var(--round-control-size) + 0.75rem + var(--control-bottom));
+    }
+
+    .home-footer:not(.home-footer--flow) {
+        background: transparent;
+    }
+
+    .home-footer:not(.home-footer--flow)::before {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: calc(var(--round-control-size) + var(--control-bottom));
+        background: var(--color-footer);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .home-footer:has(.home-footer__toggle[aria-expanded="true"])::before {
+        opacity: 1;
+    }
+
+    .home-footer__toggle {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+@media (hover: none) {
+    .home-footer .home-footer__toggle:hover:not(:active, :focus-visible) {
+        --action-border-color: var(--color-border);
+    }
+}
+
+/* Slide a fully laid-out panel, clipping its lower edge above the controls. */
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference),
+       (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    .home-footer::before {
+        transition: opacity 180ms ease-out;
+    }
+
+    .home-footer:not(.home-footer--flow) .home-footer__drawer {
+        grid-template-rows: 1fr;
+        clip-path: inset(0);
+    }
+
+    .home-footer:not(.home-footer--flow) :is(.footer-drawer-enter-active, .footer-drawer-leave-active) {
+        transition: transform 350ms ease-out, clip-path 350ms ease-out;
+    }
+
+    .home-footer:not(.home-footer--flow) :is(.footer-drawer-enter-from, .footer-drawer-leave-to) {
+        transform: translateY(100%);
+        clip-path: inset(0 0 100%);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

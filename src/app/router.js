@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from "vue-router";
+import { hasFooterDrawer } from "./footerRoutes";
 
 import { routes as homeRoutes } from "../contexts/home";
 import { routes as aboutRoutes } from "../contexts/site-about";
@@ -15,9 +16,11 @@ const router = createRouter({
     history: createWebHashHistory(),
     routes: [...homeRoutes, ...parcoursRoutes, ...aboutRoutes.map(route => ({ ...route, component: () => import("./AboutEntry.vue") })), ...legalRoutes, ...cvRoutes, ...githubRoutes],
     scrollBehavior: (to, from, savedPosition) => {
-        if (savedPosition) return savedPosition;
+        // Do not animate the new page through the previous page's scroll offset.
+        const instant = hasFooterDrawer(from) && hasFooterDrawer(to);
+        if (savedPosition) return instant ? { ...savedPosition, behavior: "instant" } : savedPosition;
         if (to.path === from.path || (to.path === "/mon-parcours" && to.query.section)) return false;
-        return { top: 0 };
+        return instant ? { top: 0, behavior: "instant" } : { top: 0 };
     },
 });
 
