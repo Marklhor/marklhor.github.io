@@ -38,7 +38,8 @@ async function slowStart(browser, name, theme, blockMotion) {
         await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
         await page.route("**/*", async (route) => {
             const url = new URL(route.request().url());
-            if (blockMotion && url.pathname.includes("/vendor/phimotion/")) return route.abort();
+            // Only index.js is optional here. The footer statically imports math and lifecycle.
+            if (blockMotion && url.pathname.endsWith("/vendor/phimotion-course/src/index.js")) return route.abort();
             if (route.request().resourceType() === "script" && url.pathname !== "/theme-init.js")
                 await pending;
             await route.continue();
@@ -60,8 +61,16 @@ async function slowStart(browser, name, theme, blockMotion) {
                 colors[theme],
             );
         }
+        const fallback = blockMotion && page.waitForEvent("console", {
+            predicate: msg => msg.type() === "warning" && msg.text().includes("Animation unavailable"),
+            timeout: 15000,
+        });
         release();
-        await page.waitForSelector(".home__hero");
+        await Promise.all([page.waitForSelector(".home__hero"), fallback]);
+        if (blockMotion) {
+            assert.equal(await page.locator(".tech-icons canvas").count(), 0);
+            await page.locator(".tech-icons img:visible").first().waitFor();
+        }
     } finally {
         release();
         await page.close();

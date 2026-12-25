@@ -1,3 +1,5 @@
+import impacts from "./PhiMotion-impacts.json";
+
 export const courseMotion = Object.freeze({
     toggle: "Commandes des cubes",
     group: "Cubes du site de cours",
@@ -6,8 +8,8 @@ export const courseMotion = Object.freeze({
     pause: "Pause",
     resume: "Reprendre",
     speed: "Vitesse",
-    initialSpeed: 45,
+    initialSpeed: impacts.speedPercent,
     min: 5,
     max: 100,
-    step: 5,
+    step: 1,
 });

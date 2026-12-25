@@ -11,7 +11,7 @@ Voir [les règles d’architecture](ARCHITECTURE.md).
 | Présentation | `src/contexts/site-about` | Présentation du site et de ses projets. |
 | Dépôts GitHub | `src/contexts/github` | Catalogue public par domaine et espace, archives et rapports associés. |
 | Mentions légales | `src/contexts/legal` | Informations légales et confidentialité. |
-| Moteur réutilisable | `vendor/phimotion/src` | Import dynamique depuis TechIconList. Aucun import de Vue dans le moteur. Voir [la procédure de mise à jour](vendor/phimotion/README.md). |
+| Moteur réutilisable | `vendor/phimotion-course/src` | Import dynamique depuis TechIconList. Aucun import de Vue dans le moteur. Voir [la procédure de mise à jour](docs/decisions/phimotion-rc1-migration.md). |
 
 Les tests vivent à proximité des fonctionnalités. Les contextes ne doivent pas importer les détails internes de leurs voisins.
 

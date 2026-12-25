@@ -80,7 +80,8 @@ try {
   );
   assert.ok(JSON.parse(modulePath).sha256["src/index.js"]);
   const modules = Object.keys(JSON.parse(modulePath).sha256).filter(path => /^src\/[a-z]+\.js$/.test(path));
-  assert.equal(modules.length, 12);
+  assert.equal(modules.length, 14);
+  assert.ok(modules.includes("src/performance.js") && modules.includes("src/surfaces.js"));
   for (const path of modules)
     await page.route("**/fixture/" + path.slice(4), (r) =>
       r.fulfill({
@@ -249,7 +250,39 @@ try {
   );
   console.log("invalid foreground image: native fallback");
   assert.deepEqual(errors, []);
+  await checkCourse(browser, url);
 } finally {
   await browser?.close();
   server.httpServer.close();
+}
+
+async function checkCourse(browser, url) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.setDefaultTimeout(15000);
+  try {
+    await page.goto(url + "mon-parcours");
+    const stage = page.locator("[data-pm-surface]");
+    await stage.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.locator(".course-toggle").click();
+    const slider = page.locator(".course-panel input");
+    assert.equal(await slider.inputValue(), "56");
+    await page.locator('[data-command="play"]').click();
+    const active = page.locator("[data-pm-surface].active");
+    await active.waitFor();
+    const canvas = stage.locator("canvas");
+    await canvas.dispatchEvent("contextlost");
+    await active.waitFor({ state: "detached" });
+    await canvas.dispatchEvent("contextrestored");
+    await active.waitFor();
+    await page.setViewportSize({ width: 960, height: 760 });
+    await page.getByRole("button", { name: "Recomposer", exact: true }).click();
+    await active.waitFor({ state: "detached" });
+    assert.equal(await stage.locator("h2").evaluate(el => getComputedStyle(el).opacity), "1");
+    assert.deepEqual(errors, []);
+    console.log("Course profile 56%, Canvas recovery, resize and HTML restoration passed");
+  } finally {
+    await page.close();
+  }
 }

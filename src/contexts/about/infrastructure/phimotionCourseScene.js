@@ -3,8 +3,8 @@ import { createContactResponse } from "../../../../vendor/phimotion-course/examp
 import { advancePlay, advanceReturn } from "../../../../vendor/phimotion-course/examples/contact-charge/stepping.js";
 import { compression } from "../../../../vendor/phimotion-course/examples/contact-charge/compression.js";
 import { advanceCharge, projectBlast } from "../../../../vendor/phimotion-course/examples/contact-charge/overload.js";
-import { integrateMotion } from "../../../../vendor/phimotion-course/examples/contact-charge/integration.js";
-// PN host adaptation of PhiMotion v0.1.0-rc.1 a731a59.
+import { integrateMotion, rescaleVelocity } from "../../../../vendor/phimotion-course/examples/contact-charge/integration.js";
+// PN host adaptation of PhiMotion 2e2f083.
 // The host owns semantic HTML, theme and accessible controls.
 import { faces, interact, releaseGrip } from "../../../../vendor/phimotion-course/examples/contact-charge/interaction.js";
 import { bindPointer } from "../../../../vendor/phimotion-course/examples/contact-charge/pointer.js";
@@ -14,20 +14,23 @@ import { createSceneClock, createFrameLoop } from "../../../../vendor/phimotion-
 import { corners as vertices } from "../../../../vendor/phimotion-course/src/projection.js";
 import { clamp, smooth, golden, random } from "../../../../vendor/phimotion-course/src/math.js";
 import { flightDistance, explosion } from "../../../../vendor/phimotion-course/src/motion.js";
-import { createPlaySettings, createSceneOptions, presets } from "../../../../vendor/phimotion-course/examples/contact-charge/settings.js";
+import { createPlaySettings, createProfiles, createSceneOptions } from "../../../../vendor/phimotion-course/examples/contact-charge/settings.js";
 import { electricalResponse } from '../../../../vendor/phimotion-course/examples/contact-charge/conductivity.mjs';
 import { createMaterialModel, cubeRole } from '../../../../vendor/phimotion-course/examples/contact-charge/materials.mjs';
 import {createResidualCharge} from '../../../../vendor/phimotion-course/examples/contact-charge/residual-charge.mjs';
 import {createCascade} from '../../../../vendor/phimotion-course/examples/contact-charge/cascade.mjs';
 
 
-// The root owns its controls. The host owns insertion and removal of the root.
-export function mountScene(root, {autoplay=true, dark, speedPercent, electric=true, playSettings}={}) {
+import { createPerformanceController } from "../../../../vendor/phimotion-course/src/performance.js";
+import impactsProfile from "../domain/PhiMotion-impacts.json";
+
+const initial = createSceneOptions(impactsProfile);
+export function mountScene(root, {autoplay=true, dark, speedPercent, electric=initial.electricity.enabled, playSettings, renderController=createPerformanceController()}={}) {
  if (!root?.querySelector || !root.ownerDocument) throw new TypeError('Expected a scene root');
  const document=root.ownerDocument, window=document.defaultView;
  const events=new AbortController();
  const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal:events.signal});
- const timer=createSceneClock(),settings=createPlaySettings(playSettings);
+ const timer=createSceneClock(),settings=createPlaySettings(playSettings),profiles=createProfiles();
  let count=0;
  const lostSurfaces=new Set();
  const enabled=()=>!lostSurfaces.size&&!timer.disposed&&visible&&!document.hidden&&!timer.paused&&!reduce.matches;
@@ -37,7 +40,7 @@ function supportCharge(){
  function clear(){state=null;cascade?.clear();energy?.clear()}
  function configure(options){
   clear();
-  cfg=options.impacts.enabled&&options.electricity.enabled&&options.charge.enabled?options.charge:null;
+  cfg=profiles.electric&&options.charge.enabled?options.charge:null;
   energy=cfg?createResidualCharge(cfg):null;
   cascade=cfg?createCascade(cfg,energy,materials.metal):null
  }
@@ -388,9 +391,9 @@ return {clear,advance,begin,impact,sparks,configure(options){configure(options);
 
 
 // The engine accepts an optional scene-local observer.
-let materials=createMaterialModel(presets[0].electricity);
+let materials=createMaterialModel(initial.electricity);
 const overload=supportCharge();
-const effects=impactRenderer(presets[0]);
+const effects=impactRenderer(initial);
 const $=s=>root.querySelector(s),stage=$('[data-pm-surface]'),card=$('[data-pm-card]'),canvas=$('canvas'),texture=document.createElement('canvas');
 // Keep the two course surfaces off the accelerated Canvas path on Windows Edge.
 // Leave the pixel density, timing and all other canvases unchanged.
@@ -419,14 +422,72 @@ function letters(el){
  const m=b.measureText('Mg');
  for(const line of lines)b.fillText(line.text,line.x,line.y+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)*.5)
 }
-function build(){
- reset();
+// Density is independent of the logical world. Only repaint retained surfaces here.
+let requestedDpr=null, pendingDensity=false, lastSample=null;
+const density=()=>requestedDpr??window.devicePixelRatio??1;
+function allocate(){
+ const plan=renderController?.measurePair(w,h,cw,ch,density());
+ d=plan?.effectivePixelRatio??2;
+ const W=Math.ceil(w*d),H=Math.ceil(h*d),T=Math.ceil(cw*d),U=Math.ceil(ch*d);
+ if(canvas.width!==W)canvas.width=W;
+ if(canvas.height!==H)canvas.height=H;
+ if(texture.width!==T)texture.width=T;
+ if(texture.height!==U)texture.height=U;
+ b.setTransform(d,0,0,d,0,0);
+ paintTexture();
+ pendingDensity=false;
+}
+function sampleRendering(now){
+ if(!renderController)return;
+ const elapsed=lastSample===null?0:now-lastSample;
+ lastSample=now;
+ if(elapsed>0)renderController.sample(elapsed);
+ renderController.setInteraction(!!hold);
+ if(!hold && (pendingDensity||renderController.commitResolution('transition')))allocate()
+}
+function layout(){
  const r=stage.getBoundingClientRect(),a=card.getBoundingClientRect();
  w=stage.clientWidth;h=stage.clientHeight;x=a.left-r.left;y=a.top-r.top-stage.clientTop;cw=a.width;ch=a.height;
- d=2;canvas.width=Math.ceil(w*d);canvas.height=Math.ceil(h*d);
- texture.width=Math.ceil(cw*d);texture.height=Math.ceil(ch*d);b.scale(d,d);
- paintTexture();
- initialisePieces();
+}
+function build(){
+ reset();layout();
+ if(!w||!h||!cw||!ch){ready=false;return}
+ allocate();initialisePieces();
+}
+// Keep the current topology and phase across a real CSS reflow.
+function reflow(){
+ const oldW=w,oldH=h,cols=Math.round(cw/tw),rows=pieces.length/cols;
+ layout();allocate();
+ tw=cw/cols;th=ch/rows;
+ for(const p of pieces){
+  p.sx=(p.i%cols)*tw;p.sy=Math.floor(p.i/cols)*th;
+  p.cx=x+p.sx+tw/2;p.cy=y+p.sy+th/2;
+ }
+ prepareCracks(cols);
+ if(game){
+  const sx=w/oldW,sy=h/oldH;
+  for(const a of game.bodies){
+   a.cx*=sx;a.cy*=sy;a.x*=sx;a.y*=sy;
+   rescaleVelocity(a,sx,sy);
+   a.oldX=a.x;a.oldY=a.y
+  }
+  if(hold){hold.X*=sx;hold.Y*=sy;hold.vx=(hold.vx??0)*sx;hold.vy=(hold.vy??0)*sy}
+  const [left,top,width,height]=rect($('a'));
+  game.button=obstacle({cx:x+left+width/2,cy:y+top+height/2,width,height,corner:14,kind:'button'});
+  bindGeometry();
+  // Re-anchor the held world to the new cinematic pose without moving visible bodies.
+  for(const a of game.bodies)a.reanchor=true;
+  render();
+  if(game.release){
+   const back=game.release,t=back.time/back.duration;
+   for(const a of game.bodies)if(a.alive){
+    const route=itinerary(a);
+    for(const point of route.path)point.until=t+(1-t)*point.until;
+    back.routes[a.id]=route;
+   }
+  }
+ }
+ if(!game&&timer.running)render()
 }
 function paintTexture(){
  b.clearRect(0,0,cw,ch);
@@ -627,11 +688,12 @@ function fissure(p){
  if(u>=.37||p.motion>.1)return;
  const dark=root.classList.contains('dark');
  g.save();g.translate(x,y);g.lineCap='round';g.lineJoin='round';
- if(electric&&!brake&&timer.elapsed<orbit.start)impactLight(p,dark);
+ const showArcs=profiles.current.impacts.enabled&&!brake&&timer.elapsed<orbit.start;
+ if(showArcs)impactLight(p,dark);
  for(const line of p.lines){
   const {points,from,to,kind,width}=line;
   if(kind!==2){
-   if(electric&&!brake&&timer.elapsed<orbit.start)drawArc(line,dark);
+   if(showArcs)drawArc(line,dark);
    continue
   }
   if(u<=from)continue;
@@ -725,6 +787,7 @@ function render(){
  stage.classList.add('active')
 }
 function reset(){
+ lastSample=null;if(!timer.disposed)renderController?.resetMeasurements();
  effects?.clear();overload.clear();
  frames.park();timer.reset();releaseHold();gesture.sample=null;game=null;brake=null;stage.classList.remove('active');
  if(g){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height)}
@@ -746,6 +809,9 @@ function startGame(now){
   alive:p.opacity>=settings.minOpacity&&p.motion>0,
   visible:p.opacity>=settings.minOpacity,seed:p.i*golden
  }))};
+ bindGeometry()
+}
+function bindGeometry(){
  game.bounds=createBoundaries({width:w,height:h,tileWidth:tw,tileHeight:th,
   obstacles:[game.button],heldBody:()=>hold?.body,isReleasing:()=>!!game.release,impact:effects?.impact});
  game.contacts=createContacts({game,width:tw,height:th,heldBody:()=>hold?.body,
@@ -753,6 +819,10 @@ function startGame(now){
 }
 function displace(p){
  const a=game.bodies[p.i];
+ if(a.reanchor){
+  a.x+=a.cx-p.px;a.y+=a.cy-p.py;
+  a.cx=p.px;a.cy=p.py;a.oldX=a.x;a.oldY=a.y;a.reanchor=false;
+ }
  if(!a.visible){p.opacity*=1-smooth(game.fade);return}
  if(!a.lift)return;
  p.px=a.cx+a.x;p.py=a.cy+a.y;p.spin+=a.angle;p.roll=a.roll;
@@ -823,11 +893,12 @@ function solve(step){
  let edge=false;
  for(const a of game.bodies)if(a.alive)list.push(a);
  groups(list,step);
+ const boostEnabled=profiles.electric;
  let active=0;
  for(const a of list){
   const dt=step*a.clock;
   a.oldX=a.x;a.oldY=a.y;
-  integrateMotion(a,dt,game.age,Math.min(tw,th),settings,hold,w,h);
+  integrateMotion(a,dt,game.age,Math.min(tw,th),settings,hold,w,h,boostEnabled);
   game.contacts.prepareBody(a);edge=game.bounds.walls(a)||edge;
   if(a.lift>.03)list[active++]=a
  }
@@ -933,14 +1004,18 @@ function tick(now){
  }
  lastAmount=amount;
  for(const p of pieces)p.u=clamp((amount-p.delay)/.42);
- try{render();count++;if(timer.rate)frames.wake()}catch{reset();ready=false}
+ try{sampleRendering(now);render();count++;if(timer.rate)frames.wake()}catch{reset();ready=false}
 }
 function play(){
  if(timer.disposed||!ready||reduce.matches||document.hidden)return;
+ if(pendingDensity&&!hold)allocate();
  lastAmount=0;timer.start(performance.now());sync()
 }
 function sync(){
  if(timer.disposed)return;
+ if(!enabled()||!timer.rate||timer.paused){
+  lastSample=null;renderController?.resetMeasurements();
+ }
  const delay=timer.sync(performance.now(),enabled());
  if(game)game.last+=delay;
  if(!enabled()||!timer.rate){frames.park();releaseHold()}
@@ -970,12 +1045,22 @@ for(const surface of [canvas,texture]){
  listen(surface,'contextlost',loseSurface);
  listen(surface,'contextrestored',restoreSurface);
 }
-const resize=new ResizeObserver(()=>{
- if(ready&&!timer.disposed&&(stage.clientWidth!==w||stage.clientHeight!==h)){
-  const replay=timer.running,stop=timer.paused;build();
-  if(replay){play();timer.pause(stop);sync()}
- }
-});
+function resized(){
+ if(timer.disposed||!stage.clientWidth||!stage.clientHeight)return;
+ const box=card.getBoundingClientRect();
+ if(!box.width||!box.height)return;
+ try{
+  if(!ready){if(!w||!h||!cw||!ch){build();if(visible&&autoplay&&!timer.running)play()}return}
+  if(stage.clientWidth!==w||stage.clientHeight!==h||box.width!==cw||box.height!==ch){
+   if(timer.running)reflow();else build()
+  }else if(renderController&&requestedDpr===null){
+   if(hold)pendingDensity=true;
+   else {allocate();if(timer.running)render()}
+  }
+ }catch{reset();ready=false}
+}
+const resize=new ResizeObserver(resized);
+listen(window,'resize',resized);
 const visibility=new IntersectionObserver(([entry])=>{
  if(timer.disposed)return;
  visible=entry.isIntersecting&&entry.intersectionRatio>=.35;
@@ -986,23 +1071,35 @@ async function init(){
  root.classList.toggle('dark',dark??matchMedia('(prefers-color-scheme: dark)').matches);
  await document.fonts.ready;
  if(timer.disposed)return;
- build();resize.observe(stage);visibility.observe(stage)
+ build();resize.observe(stage);resize.observe(card);visibility.observe(stage)
 }
 function configure(input){
- const options=createSceneOptions(input);
+ const options=profiles.save(input);
  materials=createMaterialModel(options.electricity);
  effects.configure(options);overload.configure(options);
  setRate(options.speedPercent);
 }
-const initial=presets[0];
 configure({...initial,speedPercent:speedPercent??initial.speedPercent,
  electricity:{...initial.electricity,enabled:electric},
- impacts:{...initial.impacts,enabled:electric}});
+ impacts:{...initial.impacts,enabled:electric&&initial.impacts.enabled}});
 const initialized=init().catch(()=>{reset();ready=false});
 return {
  initialized,
+ getRendering(){
+  if(timer.disposed||!ready)return null;
+  return {...renderController?.getSnapshot(),effectivePixelRatio:d,width:canvas.width,height:canvas.height,
+   textureWidth:texture.width,textureHeight:texture.height,estimatedBytes:4*(canvas.width*canvas.height+texture.width*texture.height)}
+ },
+ setPixelRatio(value){
+  if(timer.disposed)return;
+  if(!renderController)throw new Error('renderController required');
+  if(value!==null&&(!Number.isFinite(value)||value<=0))throw new RangeError('density');
+  requestedDpr=value;
+  if(!ready||hold){pendingDensity=true;return}
+  allocate();if(timer.running)render()
+ },
  snapshot:()=>({frames:count,phase:phase(),elapsed:timer.elapsed,rate:timer.rate,ready,held:!!hold,
-  electric,dark:root.classList.contains('dark'),
+  electric:profiles.electric,dark:root.classList.contains('dark'),
   state:timer.disposed?'disposed':reduce.matches?'reduced':!ready?'loading':!timer.running?'idle':timer.paused||!timer.rate?'paused':!enabled()?'suspended':'running'}),
  play(){if(timer.disposed||!ready)return;reset();play();sync()},
  pause(value){if(timer.disposed||!timer.running)return;timer.pause(value);sync()},
@@ -1020,10 +1117,16 @@ return {
   if(!ready)return;
   paintTexture();if(timer.running)render()
  },
+ setElectric(value){
+  if(timer.disposed)return;
+  const cfg=profiles.current;
+  configure({...cfg,impacts:{...cfg.impacts,enabled:value},electricity:{...cfg.electricity,enabled:value}})
+ },
  destroy(){
   if(timer.disposed)return;
-  timer.dispose();events.abort();resize.disconnect();visibility.disconnect();reset();frames.dispose();
+  timer.dispose();events.abort();resize.disconnect();visibility.disconnect();reset();frames.dispose();renderController?.dispose();
   ready=false;pieces=[];order=[];canvas.width=texture.width=0
  }
 }
 }
+if(typeof document!=='undefined'&&document.body?.hasAttribute('data-contact-demo'))mountScene(document.body);

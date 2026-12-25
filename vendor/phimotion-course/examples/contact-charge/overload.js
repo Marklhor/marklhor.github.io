@@ -26,7 +26,7 @@ export function advanceCharge(state, load, dt, cfg, energy) {
   return state.q >= 1;
 }
 const aperture = 1.23,
-  speedScale = 10,
+  speedScale = 16,
   spin = 5;
 export function projectBlast({ sx, sy, members }, u, cfg) {
   const angle0 = Math.atan2(sy, sx);
@@ -34,6 +34,8 @@ export function projectBlast({ sx, sy, members }, u, cfg) {
   members.forEach((o, i) => {
     const angle = angle0 + aperture * ((i + 0.5) / members.length - 0.5),
       speed = (u * speedScale * cfg.blastPercent) / 100;
+    // Let the launch survive the free-flight limiter, without adding thrust.
+    o.blastLimit = speed;
     o.vx = Math.cos(angle) * speed;
     o.vy = Math.sin(angle) * speed;
     o.turn = (i % 2 ? 1 : -1) * spin;

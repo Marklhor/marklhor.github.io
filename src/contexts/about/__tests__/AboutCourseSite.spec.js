@@ -43,6 +43,10 @@ describe("Encadré des cours", () => {
         enter();
         await flushPromises();
         expect(factory).toHaveBeenCalledOnce();
+        expect(factory.mock.calls[0][1].speedPercent).toBe(56);
+        const speed = wrapper.get('input[type="range"]').element;
+        expect(speed.valueAsNumber).toBe(56);
+        expect(speed.validity.stepMismatch).toBe(false);
         expect(wrapper.get("[data-pm-surface]").find("button").exists()).toBe(false);
         await wrapper.get("button[aria-expanded]").trigger("click");
         await wrapper.get('[data-command="play"]').trigger("click");

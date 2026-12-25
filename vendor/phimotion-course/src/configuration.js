@@ -32,7 +32,7 @@ function requireRecord(value) {
   )
     throw new TypeError("settings");
 }
-function performanceOptions(overrides, legacy) {
+export function performanceOptions(overrides, legacy) {
   requireRecord(overrides);
   const p = { ...PerformanceDefaults };
   if (legacy.suspendFps !== undefined) p.warningFps = legacy.suspendFps;

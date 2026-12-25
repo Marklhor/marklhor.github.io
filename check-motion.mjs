@@ -3,29 +3,14 @@ import { motionControls } from "./src/contexts/home/domain/home.content.js";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { preview } from "vite";
-import { createHash } from "node:crypto";
+import { verifyCourse } from "./course-source.js";
 import { readFileSync } from "node:fs";
 
-const read = (file) => readFileSync(new URL(file, import.meta.url));
-const { sha256, ...metadata } = JSON.parse(
-  read("./dist-phimotion/phimotion/manifest.json"),
-);
-assert.deepEqual(metadata, JSON.parse(read("./vendor/phimotion/metadata.json")));
-assert.equal(metadata.author, "Marklhor");
-assert.ok(!Object.hasOwn(metadata, "autor"));
-const files = [
-  "LICENSE",
-  "src/cloud.js",
-  "src/domain.js",
-  "src/index.js",
-  "src/render.js",
-];
-assert.deepEqual(Object.keys(sha256).sort(), files);
-for (const file of files) {
-  const source = read("./vendor/phimotion/" + file);
-  assert.equal(sha256[file], createHash("sha256").update(source).digest("hex"));
-  assert.deepEqual(read("./dist-phimotion/phimotion/" + file + ".txt"), source);
-}
+const { manifest, sources } = verifyCourse();
+const published = file => readFileSync(new URL("./dist-phimotion/phimotion/course/" + file, import.meta.url), "utf8");
+assert.equal(published("manifest.json"), manifest);
+assert.equal(JSON.parse(manifest).author, "Marklhor");
+for (const [file, text] of sources) assert.equal(published(file + ".txt"), text);
 const server = await preview({
   build: { outDir: "dist-phimotion" },
   preview: { host: "127.0.0.1", port: 4428, strictPort: true },
@@ -43,7 +28,7 @@ try {
     if (m.type() === "warning") console.log(m.text().slice(0, 90));
   });
   await tab.goto("http://127.0.0.1:4428/#/");
-  const { compare } = await import("./vendor/phimotion/benchmarks/geometry.js");
+  const { compare } = await import("./vendor/phimotion-course/benchmarks/geometry.js");
   console.log(await tab.evaluate(compare));
   const button = tab.locator(".pm-controls button:not(.pm-game)");
   await button.waitFor({ timeout: 8000 });

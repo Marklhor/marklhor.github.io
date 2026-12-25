@@ -1,6 +1,19 @@
 // SPDX-License-Identifier: MPL-2.0
 import { clamp } from "../../src/math.js";
 
+// A CSS resize scales each axis independently. Keep the discharge limit
+// proportional to the speed along the actual direction of travel.
+export function rescaleVelocity(body, sx, sy) {
+  const speed = body.blastLimit ? Math.hypot(body.vx, body.vy) : 0;
+  body.vx *= sx;
+  body.vy *= sy;
+  if (body.blastLimit) {
+    body.blastLimit = speed > 0
+      ? body.blastLimit * (Math.hypot(body.vx, body.vy) / speed)
+      : 0;
+  }
+}
+
 // Project one component of the local grip onto a screen axis, in CSS pixels.
 export function gripOffset(body, hold, axis) {
   const e = body.edges,
@@ -19,6 +32,7 @@ export function integrateMotion(
   hold,
   width,
   height,
+  electric = false,
 ) {
   if (!body.alive) return;
   const phase = body.seed + age * (0.95 + 0.32 * Math.sin(body.seed));
@@ -42,15 +56,27 @@ export function integrateMotion(
     body.turn +=
       dt * Math.max(-20, Math.min(20, (0.23 * torque) / (size * size)));
   } else {
-    ax = size * 0.87 * Math.cos(phase) - settings.recall * body.x;
-    ay = size * 0.74 * Math.sin(phase * 1.3) - settings.recall * body.y;
+    // Ease ambient drift out as speed approaches the limit in cube widths/s.
+    let drift = size;
+    if (electric && !hold && settings.calmBoost > 1 && size > 0) {
+      const u = clamp(1 - Math.hypot(body.vx, body.vy) / (size * settings.calmSpeed));
+      drift *= 1 + (settings.calmBoost - 1) * u * u * (3 - 2 * u);
+    }
+    ax = drift * 0.87 * Math.cos(phase) - settings.recall * body.x;
+    ay = drift * 0.74 * Math.sin(phase * 1.3) - settings.recall * body.y;
   }
   body.vx += (ax - damping * body.vx) * dt;
   body.vy += (ay - damping * body.vy) * dt;
-  const cap = Math.max(
-    1,
-    Math.hypot(body.vx, body.vy) / (size * (grabbed ? 22 : 12)),
-  );
+  const speed = Math.hypot(body.vx, body.vy);
+  const cruiseLimit = size * 12;
+  // Only preserve excess speed from a discharge. Grabbing or slowing ends it.
+  if (body.blastLimit) {
+    body.blastLimit = grabbed || speed <= cruiseLimit
+      ? 0
+      : Math.min(body.blastLimit, speed);
+  }
+  const limit = grabbed ? size * 22 : Math.max(cruiseLimit, body.blastLimit || 0);
+  const cap = Math.max(1, speed / limit);
   body.vx /= cap;
   body.vy /= cap;
   body.x += dt * body.vx;

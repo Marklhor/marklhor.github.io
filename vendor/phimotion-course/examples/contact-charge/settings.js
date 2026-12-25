@@ -36,7 +36,22 @@ function createSceneOptions({speedPercent=100,impacts={},charge,electricity}={})
 }
 const personal={enabled:true,style:'arc',intensityPercent:47,lengthPercent:57,branches:0,durationMs:324,reflectionPercent:26,particles:17};
 const presets=Object.freeze([
- createSceneOptions({speedPercent:71,charge:{enabled:true},electricity:{...materialDefaults,enabled:true},impacts:{enabled:true,style:'fusion',arcIntensityPercent:134,lengthPercent:138,obstacleIntensityPercent:160,obstacleLengthPercent:190,branches:1}}),
+ createSceneOptions({
+  speedPercent:56,
+  charge:{
+   enabled:true,chargeMs:904,blastPercent:137,glowPercent:107,wallPercent:34,
+   strikePercent:150,kickPercent:150,reachPercent:500,propagationPercent:100,fanReachPercent:307,
+  },
+  electricity:{
+   enabled:true,
+   materials:{...materialDefaults.materials,steel:147},
+   bindings:{...materialDefaults.bindings,button:'steel'},
+  },
+  impacts:{
+   enabled:true,style:'fusion',arcIntensityPercent:134,lengthPercent:138,
+   obstacleIntensityPercent:42,obstacleLengthPercent:190,branches:1,contactRays:14,
+  },
+ }),
  ...['arcEdges','arcFusion'].map(style=>createSceneOptions({speedPercent:71,impacts:{...personal,style}})),
  createSceneOptions({impacts:{enabled:true}}),
  createSceneOptions({speedPercent:71,impacts:personal}),
@@ -50,6 +65,8 @@ for (const table of [ranges, chargeRanges]) {
 }
 const playLimits = {
   minOpacity: [0, 1, 0.32],
+  calmBoost: [1, 4, 2.4],
+  calmSpeed: [0.1, 4, 1.6],
   drag: [0, 100, 1.35],
   recall: [0, 100, 0.055],
   restoreFloor: [0.01, 1, 0.4],
@@ -74,6 +91,11 @@ export function createProfiles() {
   return {
     get current() {
       return saved[index]
+    },
+    // Electrical motion needs both switches. Overload is a separate effect.
+    get electric() {
+      const { impacts, electricity } = saved[index]
+      return impacts.enabled && electricity.enabled
     },
     get defaults() {
       return presets[index]

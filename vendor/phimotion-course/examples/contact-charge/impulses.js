@@ -53,6 +53,12 @@ export function createPairImpulse({ unit, radius, options, impact }) {
     a.vy -= iy * a.inv;
     b.vx += ix * b.inv;
     b.vy += iy * b.inv;
+    // Keep the transferred momentum on the next step, never amplify it.
+    if (a.blastLimit || b.blastLimit) {
+      const limit = Math.max(a.blastLimit || 0, b.blastLimit || 0);
+      a.blastLimit = Math.min(limit, Math.hypot(a.vx, a.vy));
+      b.blastLimit = Math.min(limit, Math.hypot(b.vx, b.vy));
+    }
     a.turn += (armA * normal - ra * tangent) * a.inertia;
     b.turn -= (armB * normal + rb * tangent) * b.inertia;
     if (rest) {

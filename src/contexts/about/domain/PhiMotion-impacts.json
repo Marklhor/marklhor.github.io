@@ -1,0 +1,73 @@
+{
+  "charge": {
+    "enabled": true,
+    "chargeMs": 904,
+    "pressurePercent": 35,
+    "decayMs": 350,
+    "blastPercent": 137,
+    "glowPercent": 107,
+    "residualMs": 1500,
+    "releasePercent": 95,
+    "transferPercent": 35,
+    "wallPercent": 34,
+    "buttonPercent": 90,
+    "contactPercent": 6,
+    "afterglowPercent": 90,
+    "strikeThresholdPercent": 24,
+    "strikePercent": 150,
+    "kickPercent": 150,
+    "chainLimit": 4,
+    "reachPercent": 500,
+    "delayMs": 110,
+    "propagationPercent": 100,
+    "relayPercent": 35,
+    "cooldownMs": 850,
+    "pulseMs": 295,
+    "pulsePercent": 88,
+    "arcPercent": 90,
+    "blastRays": 9,
+    "fanAngle": 82,
+    "fanReachPercent": 307,
+    "fanTrailPercent": 24,
+    "fanStaggerPercent": 31,
+    "fanLightPercent": 104,
+    "fanMs": 355
+  },
+  "electricity": {
+    "enabled": true,
+    "materials": {
+      "insulator": 0,
+      "stone": 35,
+      "steel": 147,
+      "neutral": 100,
+      "alloy": 120,
+      "copper": 160
+    },
+    "bindings": {
+      "orange": "neutral",
+      "blue": "alloy",
+      "button": "steel",
+      "left": "steel",
+      "right": "steel",
+      "top": "steel",
+      "bottom": "steel"
+    },
+    "lengthResponse": 40,
+    "durationResponse": 25
+  },
+  "speedPercent": 56,
+  "impacts": {
+    "enabled": true,
+    "style": "fusion",
+    "intensityPercent": 105,
+    "arcIntensityPercent": 134,
+    "lengthPercent": 138,
+    "obstacleIntensityPercent": 42,
+    "obstacleLengthPercent": 190,
+    "branches": 1,
+    "durationMs": 310,
+    "reflectionPercent": 65,
+    "particles": 8,
+    "contactRays": 14
+  }
+}

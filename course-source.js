@@ -3,8 +3,8 @@ import { lstatSync, readFileSync, readdirSync } from "node:fs";
 
 const root = new URL("./vendor/phimotion-course/", import.meta.url);
 // Recalculate this pin only after checking the release against an independent source.
-export const courseManifestSha256 = "f941d9a68895c41dbe39eb43bc65a6b51c605857579ae20721d4123499392b24";
-const allowed = /^(LICENSE|(?:src|examples\/contact-charge)\/[\w-]+\.m?js)$/;
+export const courseManifestSha256 = "186e080b5c346638a4fcbff777934fe56e20e998996a31b97b741b266608a66c";
+const allowed = /^(LICENSE|benchmarks\/geometry\.js|(?:src|examples\/contact-charge)\/[\w-]+\.m?js)$/;
 const digest = text => createHash("sha256").update(text).digest("hex");
 const read = (root, file) => readFileSync(new URL(file, root), "utf8").replaceAll("\r\n", "\n");
 
@@ -48,6 +48,12 @@ export function courseSource() {
         buildStart() { verifyCourse(); },
         generateBundle() {
             const { manifest, sources } = verifyCourse();
+            // Keep the previous public source URL useful without shipping a second engine.
+            this.emitFile({
+                type: "asset",
+                fileName: "phimotion/index.html",
+                source: '<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=course/"><title>PhiMotion</title><a href="course/">Sources de PhiMotion</a></html>',
+            });
             const links = [];
             for (const [file, source] of sources) {
                 links.push('<li><a href="' + file + '.txt">' + file + '</a></li>');
