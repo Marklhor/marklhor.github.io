@@ -26,6 +26,19 @@ describe("page des dépôts GitHub", () => {
         wrapper.unmount();
     });
 
+    it("affiche uniquement Marklhor/PhiMotion dans tous les espaces, forks inclus", async () => {
+        const { wrapper } = await mountPage();
+        await wrapper.get("input[type='checkbox']").setValue(true);
+        await wrapper.get("input[type='search']").setValue("PhiMotion");
+        expect(wrapper.findAll(".github-page__card")).toHaveLength(1);
+        const card = wrapper.get(".github-page__card");
+        expect(card.get("h2").text()).toBe("PhiMotion");
+        expect(card.find("a[href='https://github.com/Marklhor/PhiMotion']").exists()).toBe(true);
+        await wrapper.get("select").setValue("TimmyWeatherhead");
+        expect(wrapper.findAll(".github-page__card")).toHaveLength(0);
+        wrapper.unmount();
+    });
+
     it("combine les filtres et permet de les effacer", async () => {
         const { wrapper } = await mountPage();
         const animation = wrapper.findAll("button").find((button) => button.text() === "Animation");

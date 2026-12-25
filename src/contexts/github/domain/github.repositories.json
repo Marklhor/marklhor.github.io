@@ -369,14 +369,6 @@
   },
   {
     "owner": "TimmyWeatherhead",
-    "name": "PhiMotion",
-    "branch": "main",
-    "fork": false,
-    "archived": false,
-    "language": "JavaScript"
-  },
-  {
-    "owner": "TimmyWeatherhead",
     "name": "site-cours",
     "branch": "main",
     "fork": false,

@@ -22,6 +22,8 @@ async function readSpace({ owner, endpoint }) {
         if (!Array.isArray(items)) throw new Error("Réponse GitHub inattendue pour " + owner);
         for (const item of items) {
             if (item.private || item.visibility !== "public") continue;
+            // Seul le dépôt de référence Marklhor/PhiMotion a une fiche.
+            if (owner !== "Marklhor" && /^PhiMotion$/i.test(item.name)) continue;
             if (!/^[A-Za-z0-9._-]+$/.test(item.name) || typeof item.default_branch !== "string"
                 || !item.default_branch || item.owner?.login?.toLowerCase() !== owner.toLowerCase()) {
                 throw new Error("Métadonnées de dépôt invalides pour " + owner);
