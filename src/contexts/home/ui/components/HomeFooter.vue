@@ -603,7 +603,7 @@ onBeforeUnmount(() => {
         flex-shrink: 0;
     }
 
-    :global(main:is(.legal, .parcours) + .footer-clearance::after) {
+    :global(main.legal + .footer-clearance::after) {
         content: "";
         position: fixed;
         inset: auto 0 0;
@@ -611,6 +611,23 @@ onBeforeUnmount(() => {
         background: var(--color-footer);
         border-top: 1px solid var(--color-border);
         z-index: 9;
+    }
+
+    /* Continue the page grid behind the controls without covering the text
+       with a solid footer bar. Align the pattern to the viewport origin. */
+    :global(main.parcours + .footer-clearance::after) {
+        content: "";
+        position: fixed;
+        inset: 0;
+        clip-path: inset(calc(100% - var(--strip-height)) 0 0);
+        background-color: var(--color-background);
+        background-image: var(--page-artwork);
+        background-size: var(--page-artwork-size);
+        z-index: 9;
+    }
+
+    :global(main.parcours + .footer-clearance + .home-footer::before) {
+        content: none;
     }
 
     :global(main.parcours .btn-more.back-to-top) {
