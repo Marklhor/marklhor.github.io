@@ -4,7 +4,7 @@ export const legal = {
     title: "Mentions légales",
     publisherTitle: "Édition du site",
     publisherName: "Marklhor",
-    publisherText: "Je suis Patrick Nardi et je publie ce portfolio personnel sous le pseudonyme Marklhor. J’y présente mon parcours et mes projets.",
+    publisherText: "Ce portfolio personnel est édité par Patrick Nardi sous le pseudonyme Marklhor. Il présente son parcours professionnel, ses compétences et ses réalisations.",
     hostTitle: "Hébergement",
     hostName: "GitHub, Inc.",
     hostAddress: "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis",
