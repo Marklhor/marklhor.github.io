@@ -73,7 +73,7 @@ export const chapters = [
         id: "reconversion",
         logo: { src: "/assets/img/code.jpg", alt: "Code informatique", width: 474, height: 234 },
         title: "La reconversion",
-        span: "depuis 2022",
+        span: "2022 — 2024",
         year: 2022,
         blocks: [
             { type: "p", text: "Cet accident du travail m'a amené à repenser mon avenir professionnel en cohérence avec ma situation et mon passé pro. J'ai alors fait le choix d'adosser à mes compétences dans l'industrie et une nouvelle en me reconvertissant dans le développement informatique. Avec mon statut de travailleur handicapé (RQTH) et l'accompagnement de la MDPH, j'ai intégré en novembre 2022 l'ESRP 2isa à Millau, où j'ai décroché en 2024 le titre professionnel de Concepteur Développeur d'Applications (RNCP 31678 – niveau 6)." },
