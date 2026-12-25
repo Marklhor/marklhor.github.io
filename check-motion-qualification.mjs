@@ -271,6 +271,22 @@ async function checkCourse(browser, url) {
     await page.locator('[data-command="play"]').click();
     const active = page.locator("[data-pm-surface].active");
     await active.waitFor();
+    // A drag can start over invisible HTML before a cube takes pointer capture.
+    async function dragTitle() {
+      const box = await stage.locator("h2").boundingBox();
+      const y = box.y + box.height / 2;
+      await page.mouse.move(box.x + 5, y);
+      await page.mouse.down();
+      try {
+        await page.mouse.move(box.x + Math.min(140, box.width - 5), y, { steps: 10 });
+      } finally {
+        await page.mouse.up();
+      }
+      return page.evaluate(() => window.getSelection().toString());
+    }
+    assert.equal(await dragTitle(), "", "dragging during the animation selected hidden text");
+    assert.equal(await active.count(), 1);
+    await stage.locator("a").click({ trial: true });
     const canvas = stage.locator("canvas");
     await canvas.dispatchEvent("contextlost");
     await active.waitFor({ state: "detached" });
@@ -280,6 +296,7 @@ async function checkCourse(browser, url) {
     await page.getByRole("button", { name: "Recomposer", exact: true }).click();
     await active.waitFor({ state: "detached" });
     assert.equal(await stage.locator("h2").evaluate(el => getComputedStyle(el).opacity), "1");
+    assert.ok((await dragTitle()).trim(), "the title must remain selectable at rest");
     assert.deepEqual(errors, []);
     console.log("Course profile 56%, Canvas recovery, resize and HTML restoration passed");
   } finally {

@@ -151,8 +151,10 @@ onBeforeUnmount(() => {
 .course-stage .about__course { margin-block: 0; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .course-stage:not(.active) canvas { visibility: hidden; }
+.course-stage.active { user-select: none; }
 .active .about__course { opacity: 1; background: transparent; border-color: transparent; }
-.active .about__course-body, .active h2 { opacity: 0; }
+/* Mouse focus on the hidden heading would stop the scene via read(). */
+.active .about__course-body, .active h2 { opacity: 0; pointer-events: none; }
 .about__course-link { position: relative; z-index: 1; background: var(--color-surface); border-radius: .8rem; }
 .course-tools {
     width: min(calc(100% - 2 * var(--gutter)), 68ch);
