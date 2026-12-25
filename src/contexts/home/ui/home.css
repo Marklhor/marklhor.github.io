@@ -1,27 +1,6 @@
 /* Mise en page de l’accueil. Les dimensions et les interactions des icônes
    restent gérées par le composant de la rangée. */
 
-.shell--home .site-header {
-    background: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border-bottom: none;
-    transform: none !important;
-}
-
-.shell--home .page {
-    padding-top: 0;
-    min-height: 100vh;
-    min-height: 100dvh;
-}
-
-/* La hauteur suit la zone visible du navigateur mobile. Si le texte agrandi
-   ne tient plus, le document peut défiler naturellement. */
-:root:has(.shell--home),
-body:has(.shell--home) {
-    min-height: 100dvh;
-}
-
 .home {
     display: flex;
     flex-direction: column;
@@ -354,13 +333,13 @@ body:has(.shell--home) {
 .home__pitch-reserve { display: none; }
 
 /* Preserve the scene's layout on wide, short screens while fitting the text below it. */
-.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__pitch-reserve {
+.shell:has(.home-footer--compact:not(.home-footer--open)) .home__pitch-reserve {
     display: block;
     visibility: hidden;
     pointer-events: none;
 }
 
-.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__pitch-text:not(.home__pitch-reserve) {
+.shell:has(.home-footer--compact:not(.home-footer--open)) .home__pitch-text:not(.home__pitch-reserve) {
     position: fixed;
     right: var(--gutter);
     bottom: 0.5rem;
@@ -371,11 +350,11 @@ body:has(.shell--home) {
     text-align: right;
 }
 
-.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__cta {
+.shell:has(.home-footer--compact:not(.home-footer--open)) .home__cta {
     min-height: 3.25rem;
 }
 
-.shell--home:has(.home-footer--compact:not(.home-footer--open)) .home__cta .btn-more {
+.shell:has(.home-footer--compact:not(.home-footer--open)) .home__cta .btn-more {
     position: fixed;
     left: var(--gutter);
     bottom: 1rem;
@@ -395,13 +374,13 @@ body:has(.shell--home) {
 }
 
 @media (max-width: 430px) {
-    .shell--home:has(.home-footer--side) .home__cta .btn-more {
+    .shell:has(.home-footer--side) .home__cta .btn-more {
         width: min(16rem, calc(100vw - var(--gutter) - 8.25rem));
         padding: 0.2rem 0.4rem;
         gap: 0.4rem;
     }
 
-    .shell--home:has(.home-footer--side) .home__cta .btn-more__text {
+    .shell:has(.home-footer--side) .home__cta .btn-more__text {
         font-size: 0.85rem;
         line-height: 1.15;
     }

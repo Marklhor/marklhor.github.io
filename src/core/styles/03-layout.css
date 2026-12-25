@@ -63,7 +63,7 @@ html.js-progressbar .progressbar {
     z-index: 10;
     width: 100%;
     /* Verre dépoli façon site B (fallback opaque si color-mix/backdrop-filter
-       absents). Sur la page d'accueil, home.css rend ce header transparent. */
+       absents). */
     background-color: var(--color-background);
     background: color-mix(in srgb, var(--color-background) 72%, transparent);
     -webkit-backdrop-filter: blur(16px);
@@ -73,7 +73,14 @@ html.js-progressbar .progressbar {
     will-change: transform;
 }
 
-html.header-tucked .site-header {
+.site-header--bare {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: none;
+}
+
+html.header-tucked .site-header:not(.site-header--bare) {
     transform: translateY(-100%);
 }
 
@@ -304,8 +311,8 @@ html.menu-open {
 /* --- Bouton de changement de thème (shared/partials/theme-toggle.html) --- */
 .theme-toggle {
     position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
+    right: var(--toggle-gap);
+    bottom: var(--control-bottom);
     z-index: 18;
     display: flex;
     align-items: center;
@@ -368,6 +375,19 @@ html.menu-open {
     width: 100%;
     min-height: 100vh;
     padding-top: var(--header-height);
+}
+
+.shell--bare .page {
+    padding-top: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* La hauteur suit la zone visible du navigateur mobile. Si le texte agrandi
+   ne tient plus, le document peut défiler naturellement. */
+:root:has(.shell--bare),
+body:has(.shell--bare) {
+    min-height: 100dvh;
 }
 
 /* ==========================================================================

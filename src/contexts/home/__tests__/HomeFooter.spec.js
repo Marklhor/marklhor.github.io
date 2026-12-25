@@ -2,11 +2,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
-import HomeFooter from "../ui/components/HomeFooter.vue";
+import { FooterDrawer } from "../../../core/ui";
+import { homeFooterLayout } from "../ui/homeFooterLayout";
 
 let wrapper;
 
-function mountFooter(props = {}) {
+function mountFooter(props = { layout: homeFooterLayout }) {
     const router = createRouter({
         history: createMemoryHistory(),
         routes: [
@@ -14,7 +15,7 @@ function mountFooter(props = {}) {
             { path: "/a-propos", component: { template: "<div />" } },
         ],
     });
-    return mount(HomeFooter, { props, attachTo: document.body, global: { plugins: [router] } });
+    return mount(FooterDrawer, { props, attachTo: document.body, global: { plugins: [router] } });
 }
 
 function sendPointer(target, type, pointerType = "mouse") {
@@ -29,11 +30,11 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-describe("pied de page de l’accueil", () => {
+describe("volet de pied de page partagé", () => {
     it.each([
-        ["accueil", {}],
-        ["page intérieure", { overlay: true }],
-        ["Mon parcours", { overlay: true, nearEndOnly: true }],
+        ["accueil", { layout: homeFooterLayout }],
+        ["page intérieure", {}],
+        ["Mon parcours", { nearEndOnly: true }],
     ])("%s : attend un appui confirmé avant de fermer au toucher hors du volet", async (_, props) => {
         wrapper = mountFooter(props);
         const toggle = wrapper.get("button");
@@ -47,7 +48,7 @@ describe("pied de page de l’accueil", () => {
     });
 
     it("préserve le défilement des pages intérieures même avec un long répertoire", async () => {
-        wrapper = mountFooter({ overlay: true });
+        wrapper = mountFooter({});
         const footer = wrapper.get(".home-footer");
         const button = wrapper.get("button");
         expect(footer.classes()).not.toContain("home-footer--locked");

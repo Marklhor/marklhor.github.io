@@ -2,9 +2,7 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 import { isNavigationFailure, NavigationFailureType, useRoute, useRouter } from "vue-router";
 import { hasFooterDrawer } from "./footerRoutes";
-import { ProgressBar, SiteFooter, SiteHeader, ThemeToggle } from "../core/ui";
-import { useHeaderTucking } from "../core/ui";
-import { HomeFooter } from "../contexts/home";
+import { FooterDrawer, ProgressBar, SiteFooter, SiteHeader, ThemeToggle, useHeaderTucking } from "../core/ui";
 
 /* Coquille de l'app (shared kernel). La variante de layout vient des meta
    de route : bare = home (header invisible, burger seul), identity = about. */
@@ -14,8 +12,6 @@ const headerRef = ref(null);
 const footerRef = ref(null);
 
 const isBare = computed(() => route.meta.bare === true);
-const isHome = computed(() => route.name === "home");
-const isParcours = computed(() => route.name === "parcours" || (route.name === "about" && route.query.section === "contenu"));
 const showIdentity = computed(() => route.meta.identity === true);
 
 useHeaderTucking(headerRef, isBare);
@@ -33,22 +29,21 @@ onBeforeUnmount(() => {
     stopAfterEach();
 });
 
-const shellClass = computed(() => (isBare.value ? "shell shell--home" : "shell shell--about"));
 </script>
 
 <template>
-    <div :class="shellClass">
+    <div class="shell" :class="{ 'shell--bare': isBare }">
         <ProgressBar />
         <SiteHeader ref="headerRef" :bare="isBare" :show-identity="showIdentity" @menu-open="footerRef?.closeForNavigation()" />
         <main id="contenu" class="page" :class="route.name" tabindex="-1">
             <router-view />
         </main>
-        <HomeFooter
+        <FooterDrawer
             v-if="hasFooterDrawer(route)"
             ref="footerRef"
-            :key="isParcours ? 'parcours' : route.path"
-            :overlay="!isHome"
-            :near-end-only="isParcours || route.name === 'cv'"
+            :key="route.meta.contentKey ?? route.path"
+            :layout="route.meta.footerLayout"
+            :near-end-only="route.meta.footerNearEnd"
         />
         <SiteFooter v-else />
         <ThemeToggle />

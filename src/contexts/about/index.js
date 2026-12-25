@@ -9,6 +9,6 @@ export const routes = [
         path: "/mon-parcours",
         name: "parcours",
         component: loadParcoursPage,
-        meta: { identity: true, title: "Mon parcours" },
+        meta: { identity: true, title: "Mon parcours", footerNearEnd: true },
     },
 ];

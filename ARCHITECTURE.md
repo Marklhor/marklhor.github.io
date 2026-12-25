@@ -9,7 +9,7 @@ les couches `domain/`** — aucun texte en dur dans les composants Vue.
 src/
   main.js                 bootstrap (monte l'app + styles du core, classe .js)
   app/                    coquille de l'application
-    App.vue               shell : ProgressBar + SiteHeader + <router-view> + SiteFooter + ThemeToggle
+    App.vue               shell : ProgressBar + SiteHeader + <router-view> + FooterDrawer + ThemeToggle
     router.js             compose les routes publiques des contextes + titre d'onglet
   core/                   shared kernel (ne dépend jamais des contexts)
     index.js              barrel du kernel : domaine transverse + UI
@@ -22,7 +22,7 @@ src/
     ui/
       index.js            barrel : composants transverses + composables
       components/         SiteHeader, SiteMenu, SiteIdentity, ProgressBar,
-                          SiteFooter, ThemeToggle, BackToTop
+                          FooterDrawer, SiteFooter, ThemeToggle, BackToTop
       composables/        useReveal, useHeaderTucking, useReadingProgress,
                           useTheme, useMediaQuery, useBackToTop
       __tests__/          tests du kernel (vitest)
@@ -34,6 +34,7 @@ src/
         views/HomePage.vue      hero : identité + icônes techno + pitch + CTA
         components/TechIconList.vue  rangée d'icônes techno
         home.css
+        homeFooterLayout.js     mesure la place laissée par la scène animée
       __tests__/          HomePage.spec.js
     about/
       index.js            routes et chargement du parcours

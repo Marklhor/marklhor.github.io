@@ -21,8 +21,10 @@ describe("Navigation des pages PN", () => {
     it("conserve l’accès historique au contenu du parcours", async () => {
         await router.push("/a-propos?section=contenu");
         expect(router.currentRoute.value.path).toBe("/a-propos");
+        expect(router.currentRoute.value.meta.footerNearEnd).toBe(true);
         expect(document.title).toBe("Mon parcours · Patrick Nardi · Marklhor");
         await router.push("/a-propos");
+        expect(router.currentRoute.value.meta.footerNearEnd).toBeUndefined();
         expect(document.title).toBe("À propos · Patrick Nardi · Marklhor");
     });
     it("identifie l’éditeur du portfolio sans consigne de préparation", () => {

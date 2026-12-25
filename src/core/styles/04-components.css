@@ -419,14 +419,20 @@ html.js .reveal.is-visible {
    Position fixed en bas à droite, AU-DESSUS du bouton de thème. */
 .btn-more.back-to-top {
     position: fixed;
-    right: 1.25rem;
-    bottom: calc(1.25rem + var(--round-control-size) + 0.75rem);
+    right: var(--toggle-gap);
+    bottom: calc(var(--control-bottom) + var(--round-control-size) + 0.75rem);
     z-index: 20; /* page < header(10) < theme-toggle(18) < back-to-top(20) < progressbar(30) */
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 0 1rem color-mix(in srgb, var(--color-accent) 20%, transparent);
     animation: back-to-top-in 0.3s var(--ease-out);
+}
+
+@media (max-width: 699px), (pointer: coarse) {
+    .btn-more.back-to-top {
+        inset: auto auto var(--control-bottom) var(--toggle-gap);
+    }
 }
 
 @keyframes back-to-top-in {

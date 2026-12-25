@@ -9,6 +9,7 @@ export { default as MarklhorActionButton } from "./components/MarklhorActionButt
 export { default as BackToTop } from "./components/BackToTop.vue";
 export { default as ProgressBar } from "./components/ProgressBar.vue";
 export { default as SiteFooter } from "./components/SiteFooter.vue";
+export { default as FooterDrawer } from "./components/FooterDrawer.vue";
 export { default as SiteHeader } from "./components/SiteHeader.vue";
 export { default as SiteIdentity } from "./components/SiteIdentity.vue";
 export { default as SiteMenu } from "./components/SiteMenu.vue";

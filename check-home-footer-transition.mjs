@@ -8,7 +8,7 @@ async function checkDrawerNavigation(page, touch) {
   const toggle = page.locator(".home-footer__toggle");
   const drawer = page.locator(".home-footer__drawer");
   const activate = locator => touch ? locator.tap() : locator.click();
-  for (const path of ["/a-propos", "/github", "/github", "/mentions-legales", "/mon-parcours", "/"]) {
+  for (const path of ["/a-propos", "/github", "/github", "/mentions-legales", "/cv", "/mon-parcours", "/"]) {
     const samePage = await page.evaluate(path => location.hash === "#" + path, path);
     if (await page.locator("main.parcours").count()) {
       await toggle.waitFor({ state: "hidden" });
@@ -29,13 +29,26 @@ async function checkDrawerNavigation(page, touch) {
       await toggle.waitFor({ state: "hidden" });
     }
     const start = await page.evaluate(() => {
-      const top = document.querySelector("main.parcours") ? document.documentElement.scrollHeight : 300;
+      const top = document.querySelector("main.parcours, main.cv") ? document.documentElement.scrollHeight : 300;
       window.scrollTo({ top, behavior: "instant" });
       return window.scrollY;
     });
+    await toggle.waitFor({ state: "visible" });
+    const masked = await page.evaluate(() => {
+      const spacer = document.querySelector(".footer-clearance");
+      return spacer && getComputedStyle(spacer, "::after").position === "fixed";
+    });
+    assert.ok(!masked, "Un calque fixe masque le bas de la page");
     await activate(toggle);
     await drawer.waitFor({ state: "visible" });
     await page.waitForFunction(() => !document.querySelector(".footer-drawer-enter-active"));
+    await page.waitForFunction(() => {
+      const root = document.querySelector(".home-footer");
+      const panel = getComputedStyle(root.querySelector(".home-footer__drawer")).backgroundColor;
+      const strip = getComputedStyle(root, "::before");
+      return getComputedStyle(root).backgroundColor === panel ||
+        (strip.content !== "none" && strip.opacity === "1" && strip.backgroundColor === panel);
+    }, null, { timeout: 2500 });
     await activate(drawer.locator(`a[href="#${path}"]`));
     await page.waitForURL(url => url.hash === "#" + path);
     await drawer.waitFor({ state: "hidden" });

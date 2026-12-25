@@ -27,14 +27,16 @@ const router = createRouter({
 });
 
 router.beforeEach((to) => {
-    if (to.path === "/a-propos" && to.query.section && to.query.section !== "contenu") {
+    if (to.path === "/a-propos" && to.query.section === "contenu") {
+        // The historical URL displays the parcours and inherits its layout.
+        Object.assign(to.meta, router.resolve("/mon-parcours").meta, { contentKey: "contenu" });
+    } else if (to.path === "/a-propos" && to.query.section) {
         return { path: "/mon-parcours", query: to.query, hash: to.hash, replace: true };
     }
 });
 
 router.afterEach((to) => {
-    const title = to.path === "/a-propos" && to.query.section === "contenu" ? "Mon parcours" : to.meta.title;
-    document.title = pageMetadata(title).title;
+    document.title = pageMetadata(to.meta.title).title;
 });
 
 export default router;

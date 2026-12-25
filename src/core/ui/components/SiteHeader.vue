@@ -18,7 +18,7 @@ defineProps({
 </script>
 
 <template>
-    <header class="site-header">
+    <header class="site-header" :class="{ 'site-header--bare': bare }">
         <nav class="nav" aria-label="Navigation principale">
             <SiteIdentity v-if="showIdentity" as="router-link" class="nav__identity">
                 <template #subtitle>

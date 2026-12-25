@@ -1,46 +1,39 @@
-import { cdaReports, nticoReport } from "../../../core/domain/site.content.js";
-
 export const siteAbout = {
     title: "À propos",
-    introduction: "Chez ARCESI, je pilote l’acquisition de moyens industriels pour l’aéronautique et je développe les outils de mon équipe.",
-    steps: [
-        { period: "1999 – 2007", title: "Renault", image: "car", text: "J’ai supervisé les essais de la sellerie du Kangoo.", summary: "Essais de la sellerie du Kangoo." },
-        { period: "2008 – 2017", title: "Smurfit Kappa", image: "carton", text: "Responsable méthodes, j’ai automatisé la préparation des dossiers de production.", summary: "Automatisation des dossiers de production." },
-        { period: "2022 – 2024", title: "2ISA et Ntico", image: "graduation", text: "J’ai obtenu le titre de concepteur développeur d’applications après un stage en développement web chez Ntico.", summary: "Formation de développeur d’applications et stage web." },
+    introduction: "Qu’est-ce que cet outil va simplifier pour la personne qui s’en sert ? Du dessin industriel au développement d’applications, cette question guide mon travail.",
+    principles: [
+        {
+            id: "ingenierie",
+            title: "Partir du terrain",
+            image: "bras-industriel",
+            text: "Chez ARCESI, je pense aux essais de réception dès la rédaction du cahier des charges. Je traduis les besoins exprimés par les équipes en critères que nous pourrons vérifier sur l’équipement.",
+        },
+        {
+            id: "methode",
+            title: "Tester et ajuster",
+            image: "requirements",
+            text: "Chez Ntico, un essai à l’écran pouvait m’amener à revoir une règle côté serveur, puis à adapter l’interface. Ces allers-retours suivent la logique du cycle PDCA. Je prépare, je réalise, je vérifie et j’ajuste.",
+        },
+        {
+            id: "qualite",
+            title: "Concevoir pour durer",
+            image: "code",
+            text: "Mon expérience dans l’industrie m’a appris à penser à la maintenance dès la conception. J’applique cette même logique au développement informatique. La qualité du code, sa lisibilité et son architecture comptent autant pour moi que le résultat visible. Je conçois mes applications pour qu’elles puissent évoluer et être comprises, maintenues et améliorées par d’autres développeurs.",
+        },
+        {
+            id: "transmission",
+            title: "Transmettre ce que j’apprends",
+            image: "books",
+            text: "Timmy Weatherhead, c’est le lecteur que j’imagine quand j’écris mes cours. En me mettant à sa place, je repère les étapes que j’ai sautées parce qu’elles me semblaient évidentes. Avec PhiMotion, j’explore aussi la façon dont le mouvement peut éclairer une idée.",
+        },
     ],
     signatureInfo: {
         title: "La signature Marklhor",
         text: "J’ai choisi Marklhor comme pseudonyme lors de mes premiers échanges en ligne. Aujourd’hui, je signe mes projets personnels de ce nom.",
     },
-    projectsTitle: "Mes réalisations",
-    projects: [
-        {
-            title: "Du signalement d’une panne à la gestion du parc",
-            text: "Pour mon projet fil rouge à 2ISA, j’ai créé un portail de suivi des incidents avec Laravel, puis une application Windows reliée à une API REST .NET pour gérer les équipements et les contrats de maintenance.",
-            reports: [cdaReports.laravel, cdaReports.winForms],
-        },
-        {
-            title: "Une application web chez Ntico",
-            text: "Pendant mon stage, j’ai fait évoluer ensemble l’interface Vue.js et l’API REST Java Spring Boot. Dans mon rapport, j’explique comment je passe du besoin aux tests, puis aux corrections, en suivant le cycle PDCA.",
-            reports: [nticoReport],
-        },
-        {
-            title: "Site de cours",
-            text: "J’ai créé ce site pour partager mes supports de cours et de révision. Timmy Weatherhead est le nom que j’ai donné au lecteur qui vient y chercher une explication.",
-            action: "Voir les cours",
-            href: "https://timmyweatherhead.github.io/site-cours/",
-        },
-        {
-            title: "PhiMotion",
-            text: "Avec PhiMotion, j’explore le mouvement des cubes et les compositions inspirées de la suite de Fibonacci. Sur l’accueil, vous pouvez manipuler les icônes et les voir se recomposer.",
-            action: "Voir le dépôt PhiMotion",
-            to: { path: "/github", query: { projet: "Marklhor/PhiMotion" } },
-        },
+    actions: [
+        { label: "Découvrir mon parcours", to: "/mon-parcours" },
+        { label: "Explorer mes projets", to: "/github" },
+        { label: "Lire mes cours", href: "https://timmyweatherhead.github.io/site-cours/" },
     ],
-    contactTitle: "Contact",
-    catalogueLabel: "Voir mes projets sur GitHub",
-    contactLabel: "Me retrouver sur LinkedIn",
-    contactHref: "https://www.linkedin.com/in/patricknardidev/",
-    journeyLabel: "Découvrir mon parcours",
-    cvLabel: "Consulter mon CV",
 };

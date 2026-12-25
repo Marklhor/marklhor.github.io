@@ -20,16 +20,17 @@ npm run build      # production dans dist/
 
 ## Architecture (DDD + Vue)
 
-- `src/shared/` = **shared kernel** : composants transverses
-  (`SiteHeader`, `ProgressBar`, `ThemeToggle`, `SiteFooter`, `SiteIdentity`),
+- `src/core/` regroupe les composants transverses
+  (`SiteHeader`, `ProgressBar`, `ThemeToggle`, `FooterDrawer`, `SiteFooter`, `SiteIdentity`),
   composables (`useTheme`, `useHeaderTucking`, `useReadingProgress`,
   `useReveal`) et styles (`00-tokens.css` … `04-components.css`, dual thème).
-- `src/contexts/home/` et `src/contexts/about/` = **bounded contexts** :
-  `views/` (page), `components/` (UI du contexte), `data/` (contenu domaine),
-  `*.css` (styles du contexte), `__tests__/` (tests du contexte).
-- `src/router/index.js` : une route par contexte, avec `meta` (`bare`,
-  `identity`, `title`) ; `App.vue` en dérive la variante de layout
-  (`.shell--home` / `.shell--about`).
+- Chaque contexte de `src/contexts/` expose ses routes et sépare le contenu
+  (`domain/`) de son affichage (`ui/`).
+- `src/app/router.js` assemble les routes. `App.vue` utilise leurs métadonnées
+  pour configurer les composants partagés sans sélecteur CSS lié à une page.
+- `FooterDrawer` gère les interactions et le fond du volet. `SiteFooter` fournit
+  son contenu. L’option `footerNearEnd` active les seuils de 220 et 300 px.
+  La scène animée fournit ses mesures par `footerLayout`.
 
 ## Gestion des éléments de page, version Vue
 
@@ -38,16 +39,16 @@ npm run build      # production dans dist/
 | `kernel.js` manipule le DOM (classes, styles) | composables réactifs (`ref`/`watch`/`computed`) |
 | menu hamburger = checkbox CSS + JS de synchro | `v-model="open"` sur le checkbox + `watch` pour `html.menu-open` |
 | cascade des icônes = JS pose `--i` | `v-for` + `:style="{ '--i': i }"` dans `TechIconList` |
-| contenu HTML en dur | données dans `data/*.content.js`, rendues par `v-for` |
+| contenu HTML en dur | données dans `domain/*.content.js`, rendues par `v-for` |
 | variantes home/about = classes `body.page-*` posées à la main | `route.meta` → `computed` → classe du shell |
 | reveal = JS observe le DOM après coup | `useReveal()` dans la page concernée |
 
-## Tests (`npm test` — 38 tests, 7 fichiers)
+## Tests
 
-- `shared/__tests__/useTheme.spec.js` — bascule dark/light, `data-theme`, persistance localStorage.
-- `shared/__tests__/useHeaderTucking.spec.js` — règles du site B : seuil = hauteur header, TREMBLE 6px, repli au scroll bas / retour au scroll haut, désactivé sur la home.
-- `shared/__tests__/SiteHeader.spec.js` — menu (4 entrées + slide), `aria-current`, burger ouvre/ferme (html.menu-open, aria-expanded), lien ferme le menu, Échap ferme, identité affichée seulement avec `showIdentity`.
-- `shared/__tests__/SiteIdentity.spec.js` — rendu h1/h2/router-link, slot subtitle, tags junior/RQTH.
-- `contexts/home/__tests__/HomePage.spec.js` — h1, bulle stage + lien, icônes (`--i`), pitch, CTA vers /a-propos.
-- `contexts/about/__tests__/AboutPage.spec.js` — chapitres, citations, timeline (types school/entreprise/rqth), `.reveal`, lazy loading, recommandations, contact LinkedIn.
-- `contexts/about/__tests__/about.content.spec.js` — cohérence domaine : toutes les images existent dans `public/`, liens en https, timeline valide.
+Lancer `npm test` pour la suite Vitest. Pour vérifier le volet dans Chrome,
+lancer `npm run build -- --outDir dist-phimotion` puis `npm run test:footer`.
+
+- `src/core/ui/__tests__/` couvre les composants partagés, le thème et le comportement de l’en-tête.
+- `src/app/__tests__/` vérifie la navigation et la compatibilité des anciennes adresses.
+- `src/contexts/*/__tests__/` regroupe les tests propres aux pages et à leur contenu.
+- `check-home-footer-transition.mjs` vérifie les interactions, les seuils de défilement, le fond du volet et la navigation entre les six pages.
