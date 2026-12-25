@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Bras robotisé industriel</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 20v9m-4 0-5 5 3 6m10-11 5 5-3 6" fill="none" stroke="#1174b9" stroke-width="4"/>
+    <path d="M43 25h14v5H43z" fill="#ff892f"/>
+    <path d="M23 47 11 11l39 7" fill="none" stroke="#bb4207" stroke-width="14"/>
+    <path d="M21 45 10 11l39 6" fill="none" stroke="#ff892f" stroke-width="10"/>
+    <path d="M12 9l-2 2 2 6m10-6 15 3" fill="none" stroke="#ffd19a" stroke-width="2"/>
+    <g fill="#105d9f" stroke="#84d6ff" stroke-width="2">
+      <circle cx="11" cy="11" r="9"/>
+      <circle cx="50" cy="18" r="7"/>
+      <circle cx="23" cy="47" r="10"/>
+    </g>
+    <g fill="#e1f4ff">
+      <circle cx="11" cy="11" r="3.5"/>
+      <circle cx="50" cy="18" r="2.5"/>
+      <circle cx="23" cy="47" r="4"/>
+    </g>
+    <path d="M7 59l4-7h24l4 7" fill="#ed650c"/>
+    <rect x="3" y="57" width="40" height="5" rx="2" fill="#1174b9"/>
+  </g>
+</svg>

@@ -1,12 +1,10 @@
 import phiMotion from "../../../../vendor/phimotion-course/manifest.json";
 
-/* Les informations d’identification restent à valider avant publication. */
 export const legal = {
     title: "Mentions légales",
     publisherTitle: "Édition du site",
     publisherName: "Marklhor",
-    publisherText: "Site personnel publié à titre non professionnel. Marklhor est le pseudonyme utilisé sur ce site.",
-    verification: "Les informations d’identification de l’éditeur restent à compléter ou à vérifier auprès de l’hébergeur avant publication.",
+    publisherText: "Je suis Patrick Nardi et je publie ce portfolio personnel sous le pseudonyme Marklhor. J’y présente mon parcours et mes projets.",
     hostTitle: "Hébergement",
     hostName: "GitHub, Inc.",
     hostAddress: "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis",

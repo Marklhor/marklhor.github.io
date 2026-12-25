@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
             :class="{ 'is-open': open }"
             aria-controls="nav-menu"
             :aria-expanded="open"
-            :aria-label="burgerLabel"
+            :aria-label="burgerLabel" :title="burgerLabel"
             @click="open = !open"
         >
             <span></span>

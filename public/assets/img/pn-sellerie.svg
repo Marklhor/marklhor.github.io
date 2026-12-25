@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="469" viewBox="0 0 600 469">
+  <defs>
+    <linearGradient id="navy" x2="1" y2="1"><stop stop-color="#213952"/><stop offset="1" stop-color="#0c1827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#88c9ee" stroke-opacity=".16" stroke-width="2"/></pattern>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e4f6ff"/><stop offset=".45" stop-color="#7ccafa"/><stop offset="1" stop-color="#226491"/></linearGradient>
+  </defs>
+  <path fill="url(#navy)" d="M0 0H600V469H0Z"/>
+  <path fill="url(#grid)" d="M0 0H600V469H0Z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none" stroke="#6bacca" stroke-width="2.5">
+      <path d="M66 401h460M124 50v350M99 62h51M99 383h51M104 72v300m-8-288 8-12 8 12m-16 277 8 12 8-12"/>
+      <path stroke-dasharray="7 9" d="M171 45 279 375m-97-55h348"/>
+    </g>
+    <path d="m209 91 19 53m25-60 17 45M275 362v25h171v-26" fill="none" stroke="#c6def2" stroke-width="12"/>
+    <path d="m188 59 59-15q16-4 22 12l8 26q4 13-9 17l-62 15q-15 4-20-10l-10-25q-5-16 12-20Z" fill="#32638a" stroke="#bce7ff" stroke-width="5"/>
+    <path d="M194 151q-4-16 19-22l54-12q34-4 39 35l12 92q4 41 33 49l90-17q50-9 55 31l-2 23q-4 28-37 29H283q-26-2-36-35Z" fill="#235074" stroke="#bce7ff" stroke-width="5"/>
+    <path d="M237 136q19 83 45 151 12 32 40 33l157-14" stroke="#ff903e" stroke-width="7" fill="none"/>
+    <path d="m251 179 49-9m-38 49 43-9m-30 47 35-7m65 41 9 23m34-30 8 27" stroke="#7abce2" stroke-width="4"/>
+    <circle cx="281" cy="331" r="15" fill="#0d1d2c" stroke="#f59b52" stroke-width="5"/>
+    <path d="M235 390h246" stroke="url(#steel)" stroke-width="14"/>
+  </g>
+</svg>

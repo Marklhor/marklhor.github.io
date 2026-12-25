@@ -9,8 +9,8 @@ import { verifyCourse } from "../course-source.js";
 test("the active PhiMotion release includes the pinned engine and contact sources", () => {
     const { manifest, sources } = verifyCourse();
     const release = JSON.parse(manifest);
-    expect(release.version).toBe("0.1.0-rc.1+git.2e2f083");
-    expect(release.commit).toBe("2e2f083fdbfb0023b9432922129d843889c8b72a");
+    expect(release.version).toBe("0.1.0-rc.2");
+    expect(release.commit).toBe("2eb980faf3a7d3694eda8fa72f783265dd97bf40");
     expect(sources.size).toBe(32);
     expect(sources.has("src/surfaces.js")).toBe(true);
     expect(sources.has("src/performance.js")).toBe(true);

@@ -53,7 +53,7 @@ import "../home.css";
             </div>
 
             <div class="home__cta">
-                <MarklhorActionButton to="/mon-parcours">
+                <MarklhorActionButton to="/mon-parcours" :title="homePresentation.action + ' ' + homePresentation.subject">
                     {{ homePresentation.action }} <em>{{ homePresentation.subject }}</em>
                 </MarklhorActionButton>
             </div>

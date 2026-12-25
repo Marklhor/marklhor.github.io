@@ -8,7 +8,7 @@ export const cv = {
     pdf: "/cv/Patrick-Nardi-CV.pdf",
     downloadLabel: "Télécharger le CV en PDF",
     profileTitle: "Profil",
-    profile: "Chef de projets industriels, je structure les besoins, pilote l’acquisition de moyens et digitalise les processus métier. Mon parcours associe méthodes de fabrication, conception mécanique et développement d’applications.",
+    profile: "Chef de projet chez ARCESI, je pilote l’acquisition de moyens industriels et je développe des outils de suivi pour mon équipe. Mon parcours associe méthodes de fabrication, conception mécanique et développement d’applications.",
     skillsTitle: "Compétences clés",
     skills: [
         { title: "Industrie et méthodes", items: ["Analyse du besoin", "CdCF", "Acquisition et réception de moyens", "Planification", "AMDEC", "Standardisation"] },
@@ -20,7 +20,7 @@ export const cv = {
             title: "Chef de projets — ARCESI · Mission d’acquisition et de digitalisation",
             period: "Depuis novembre 2024 · Marignane",
             details: [
-                "Structurer les besoins du groupe aéronautique, rédiger les CdCF et analyser les risques liés aux moyens industriels.",
+                "Traduire les besoins exprimés par les équipes en cahiers des charges fonctionnels et analyser les risques liés à chaque moyen industriel.",
                 "Comparer les offres, animer les échanges techniques et participer aux négociations fournisseurs.",
                 "Réceptionner plus de 20 moyens par an, participer aux essais, suivre les réserves et signer les réceptions par délégation.",
                 "Planifier les jalons et coordonner les échanges avec les achats, la maintenance, la métrologie, la SSE et la fabrication.",

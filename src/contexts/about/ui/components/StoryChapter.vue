@@ -1,4 +1,6 @@
 <script setup>
+import { ReportLink, useTheme } from "../../../../core/ui";
+const { theme } = useTheme();
 /* Un chapitre du parcours (Renault, Smurfit Kappa, reconversion).
    Les blocs viennent des données du domaine (data/about.content.js). */
 defineProps({
@@ -9,7 +11,9 @@ defineProps({
 <template>
     <section class="about__chapter reveal" :aria-labelledby="'chapter-' + chapter.id">
         <header class="about__chapter-head">
-            <img class="about__chapter-logo" :src="chapter.logo.src" :alt="chapter.logo.alt" :width="chapter.logo.width" :height="chapter.logo.height" loading="lazy" decoding="async">
+            <img class="about__chapter-logo" :src="chapter.logo.src"
+                :srcset="theme === 'light' ? chapter.logo.lightSrc : undefined"
+                :alt="chapter.logo.alt" :width="chapter.logo.width" :height="chapter.logo.height" loading="lazy" decoding="async">
             <h2 class="about__chapter-title" :id="'chapter-' + chapter.id" tabindex="-1">
                 {{ chapter.title }} <span>{{ chapter.span }}</span>
             </h2>
@@ -18,7 +22,12 @@ defineProps({
         <div class="about__chapter-body">
 
         <template v-for="(block, i) in chapter.blocks" :key="i">
-            <p v-if="block.type === 'p'">{{ block.text }}</p>
+            <p v-if="block.type === 'p'">
+                {{ block.text }}
+                <span v-if="block.reports" class="about__chapter-link">
+                    <ReportLink v-for="report in block.reports" :key="report.href" :report="report" />
+                </span>
+            </p>
 
             <blockquote v-else-if="block.type === 'citation'" class="citation">
                 <p>{{ block.text }}</p>

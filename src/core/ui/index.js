@@ -4,6 +4,7 @@
    ========================================================================== */
 
 /* Composants */
+export { default as ReportLink } from "./components/ReportLink.vue";
 export { default as MarklhorActionButton } from "./components/MarklhorActionButton.vue";
 export { default as BackToTop } from "./components/BackToTop.vue";
 export { default as ProgressBar } from "./components/ProgressBar.vue";

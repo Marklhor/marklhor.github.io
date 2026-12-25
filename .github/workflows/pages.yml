@@ -1,6 +1,8 @@
 name: Qualité et publication PN
 
 on:
+  schedule:
+    - cron: "17 6 * * 1"
   pull_request:
     branches: [main]
   push:
@@ -10,7 +12,24 @@ permissions:
   contents: read
 
 jobs:
+  audit:
+    name: Avis de sécurité npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm audit --package-lock-only --ignore-scripts --audit-level=high
+
   verify:
+    if: github.event_name != 'schedule'
     name: Vérifications et compilation
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -37,6 +56,8 @@ jobs:
         run: npm run test:motion
       - name: Compiler le site à publier
         run: npm run build
+      - name: Contrôler les documents, les pages et le catalogue distribués
+        run: node scripts/check-publication.mjs
       - name: Vérifier l’adresse Patrick Nardi
         run: cmp dist/index.html dist/patricknardi/index.html
       - name: Installer Firefox pour la recette du premier affichage
@@ -61,7 +82,7 @@ jobs:
   deploy:
     name: Déployer sur GitHub Pages
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: verify
+    needs: [audit, verify]
     runs-on: ubuntu-24.04
     permissions:
       pages: write

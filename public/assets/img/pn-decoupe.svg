@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="611" height="401" viewBox="0 0 611 401">
+  <defs>
+    <linearGradient id="navy" x2="1" y2="1"><stop stop-color="#213952"/><stop offset="1" stop-color="#0c1827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#88c9ee" stroke-opacity=".16" stroke-width="2"/></pattern>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e4f6ff"/><stop offset=".45" stop-color="#7ccafa"/><stop offset="1" stop-color="#226491"/></linearGradient>
+  </defs>
+  <path fill="url(#navy)" d="M0 0H611V401H0Z"/>
+  <path fill="url(#grid)" d="M0 0H611V401H0Z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="306" cy="349" rx="257" ry="16" fill="#0a1828"/>
+    <path d="m119 245 356-95 110 112-374 75Z" fill="#e1ae6f" stroke="#ffd99b" stroke-width="4"/>
+    <path d="m213 337 372-75v10l-371 76Z" fill="#a66432"/>
+    <g stroke="#ad6b3b" fill="none" stroke-width="3"><path d="m234 274 171-39 49 40-175 38Zm213-48 54-12 51 39-56 13Z"/><path d="m292 261 48 39m2-50 47 38" stroke-dasharray="5 6"/></g>
+    <path d="M148 110 434 48c103-15 144 153 67 180l-300 64Z" fill="url(#steel)" stroke="#d7efff" stroke-width="4"/>
+    <g stroke="#fc8534" fill="none" stroke-width="10">
+      <path d="M230 92c80 15 104 144 49 181M353 66c80 15 104 144 49 181M414 52c80 15 104 144 49 181"/>
+      <path d="m286 140 119-25m-102 84 120-26m-130 84 118-24"/>
+    </g>
+    <ellipse cx="170" cy="202" rx="78" ry="99" transform="rotate(-24 170 202)" fill="#1e4c69" stroke="#cceeff" stroke-width="5"/>
+    <ellipse cx="170" cy="202" rx="48" ry="68" transform="rotate(-24 170 202)" fill="#143047" stroke="#6ebce8" stroke-width="6"/>
+    <path d="M64 202 159 181q34-5 24 41L75 247Z" fill="url(#steel)"/><ellipse cx="69" cy="224" rx="18" ry="24" fill="#437693" stroke="#92daff" stroke-width="4"/>
+  </g>
+</svg>

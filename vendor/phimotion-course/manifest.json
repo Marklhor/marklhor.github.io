@@ -1,10 +1,10 @@
 {
   "name": "PhiMotion",
-  "version": "0.1.0-rc.1+git.2e2f083",
+  "version": "0.1.0-rc.2",
   "author": "Marklhor",
   "license": "MPL-2.0",
   "repository": "https://github.com/Marklhor/PhiMotion",
-  "commit": "2e2f083fdbfb0023b9432922129d843889c8b72a",
+  "commit": "2eb980faf3a7d3694eda8fa72f783265dd97bf40",
   "modified": [],
   "sha256": {
     "LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
@@ -39,5 +39,7 @@
     "src/render.js": "afc177deec03bafa9c81e054e7ecba7f22a841db3df401ceb9956bece82e9c00",
     "src/surfaces.js": "91861e926f88a1ad8660c3486bab165b4c8aa636863fe61433a2e6b493184f76",
     "src/texture.js": "a3d1cc15d0830c7ed220d643d1f2b3bd441c4b35d38f6da9b528042ce65607a1"
-  }
+  },
+  "releaseManifestSha256": "f18ea7fa401d482b807b429ceb7a40955f59be7d08c29959c2b7b70cf1eb58b1",
+  "releaseZipSha256": "e8d93db4a9c72204207b0904032e7a2d7a99d49410bb87e35b8aea712b758cb7"
 }

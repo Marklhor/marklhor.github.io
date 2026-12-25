@@ -14,7 +14,7 @@ const { showBackToTop, backToTop } = useBackToTop({ trackScroll: !props.inline }
 </script>
 
 <template>
-    <MarklhorActionButton v-if="inline" class="back-to-top-inline" direction="up" @click="backToTop">
+    <MarklhorActionButton v-if="inline" :title="site.backToTop.label" class="back-to-top-inline" direction="up" @click="backToTop">
         {{ site.backToTop.text }}
     </MarklhorActionButton>
     <MarklhorActionButton

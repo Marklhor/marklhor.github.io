@@ -312,60 +312,12 @@
     "language": null
   },
   {
-    "owner": "patrickNardiDev",
-    "name": "2isa2022_Projet_fil_rouge_Jalon1_Appli_Laravel",
-    "branch": "master",
-    "fork": true,
-    "archived": false,
-    "language": "PHP"
-  },
-  {
-    "owner": "patrickNardiDev",
-    "name": "2isa2022_Projet_fil_rouge_Jalon2_WinForms_APIREST",
-    "branch": "main",
-    "fork": true,
-    "archived": false,
-    "language": "C#"
-  },
-  {
-    "owner": "patrickNardiDev",
-    "name": "CiG_Death_First_Search_ep2_solution",
-    "branch": "master",
-    "fork": true,
-    "archived": false,
-    "language": null
-  },
-  {
-    "owner": "patrickNardiDev",
-    "name": "PN_portfolio",
-    "branch": "main",
-    "fork": true,
-    "archived": false,
-    "language": "HTML"
-  },
-  {
-    "owner": "patrickNardiDev",
-    "name": "RapportStage2024_Ntico_ClientVueJS_ServeurJavaSpringBoot",
-    "branch": "main",
-    "fork": false,
-    "archived": false,
-    "language": null
-  },
-  {
     "owner": "TimmyWeatherhead",
     "name": "Cours",
     "branch": "main",
     "fork": false,
     "archived": false,
     "language": "Python"
-  },
-  {
-    "owner": "TimmyWeatherhead",
-    "name": "jeu-biomecanique",
-    "branch": "main",
-    "fork": false,
-    "archived": false,
-    "language": null
   },
   {
     "owner": "TimmyWeatherhead",

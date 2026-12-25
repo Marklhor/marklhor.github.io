@@ -18,8 +18,10 @@ const router = createRouter({
     scrollBehavior: (to, from, savedPosition) => {
         // Do not animate the new page through the previous page's scroll offset.
         const instant = hasFooterDrawer(from) && hasFooterDrawer(to);
+        // Une section explicite prime sur la position mémorisée au rechargement.
+        if (to.path === "/mon-parcours" && to.query.section) return false;
         if (savedPosition) return instant ? { ...savedPosition, behavior: "instant" } : savedPosition;
-        if (to.path === from.path || (to.path === "/mon-parcours" && to.query.section)) return false;
+        if (to.path === from.path) return false;
         return instant ? { top: 0, behavior: "instant" } : { top: 0 };
     },
 });

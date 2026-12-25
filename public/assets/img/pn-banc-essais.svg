@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="759" viewBox="0 0 1350 759">
+  <defs>
+    <linearGradient id="navy" x2="1" y2="1"><stop stop-color="#213952"/><stop offset="1" stop-color="#0c1827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#88c9ee" stroke-opacity=".16" stroke-width="2"/></pattern>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e4f6ff"/><stop offset=".45" stop-color="#7ccafa"/><stop offset="1" stop-color="#226491"/></linearGradient>
+  </defs>
+  <path fill="url(#navy)" d="M0 0H1350V759H0Z"/>
+  <path fill="url(#grid)" d="M0 0H1350V759H0Z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#375978" stroke-width="9" d="M72 654h1208M80 685h1190"/>
+    <path d="M197 632V122h680v510" stroke="url(#steel)" fill="none" stroke-width="54"/>
+    <path d="M139 635h792" stroke="#b7e7ff" stroke-width="31"/>
+    <path d="M270 142v480M803 142v480" stroke="#5d9bbf" stroke-width="8" stroke-dasharray="18 20"/>
+    <path d="M387 527h296v89H387Z" fill="#3c6b8c" stroke="#a9d8f6" stroke-width="7"/>
+    <path d="M359 518v-38q25-41 80-23 96 24 181 0 62-16 94 23v38Z" fill="#ff8d38" stroke="#ffc384" stroke-width="8"/>
+    <path d="M436 538v70m193-70v70" stroke="#9cdcf1" stroke-width="8"/>
+    <path d="M536 220v143" stroke="#97c8e7" stroke-width="35"/>
+    <rect x="463" y="146" width="146" height="135" rx="14" fill="#176795" stroke="#a4d8ff" stroke-width="8"/>
+    <path d="M439 389q0-60 97-60t97 60Z" fill="url(#steel)"/>
+    <path d="M536 403v42m-16-16 16 16 16-16" fill="none" stroke="#ff8e3f" stroke-width="9"/>
+    <path d="M720 494h91v88h287V417M1098 435v190m-68 0h136" fill="none" stroke="#8eb7d5" stroke-width="12"/>
+    <rect x="953" y="222" width="292" height="215" rx="15" fill="#101e2b" stroke="#82b3cf" stroke-width="10"/>
+    <path d="M985 255v145h226" stroke="#6286a5" stroke-width="5" fill="none"/>
+    <path d="m989 377 36-4 29-34 25-63 25 86 37-28 37-45 26 18" fill="none" stroke="#ff923e" stroke-width="10"/>
+  </g>
+</svg>

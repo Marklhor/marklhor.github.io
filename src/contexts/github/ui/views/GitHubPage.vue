@@ -1,7 +1,8 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { filterRepositories, githubAccounts, githubDomains, githubPage as copy, repositories } from "../../domain/github.content.js";
+import { ReportLink } from "../../../../core/ui";
+import { catalogue, filterRepositories, githubAccounts, githubDomains, githubPage as copy, repositories } from "../../domain/github.content.js";
 
 const route = useRoute();
 const router = useRouter();
@@ -10,11 +11,20 @@ const account = ref("all");
 const search = ref("");
 const includeForks = ref(false);
 const limit = ref(12);
-const project = computed(() => typeof route.query.projet === "string" ? route.query.projet : "");
-const filtered = computed(() => filterRepositories(repositories, {
-    domain: domain.value, account: account.value, search: search.value,
+const project = computed(() => repositories.find(repo => repo.id === route.query.projet)?.id ?? "");
+const candidates = computed(() => filterRepositories(catalogue, {
+    account: account.value, search: search.value,
     includeForks: includeForks.value, project: project.value,
 }));
+const availableDomains = computed(() => {
+    const ids = new Set(candidates.value.map(repo => repo.domain));
+    return githubDomains.filter(item => ids.has(item.id));
+});
+watch(availableDomains, items => {
+    if (!items.some(item => item.id === domain.value)) domain.value = "all";
+});
+const filtered = computed(() => project.value || domain.value === "all"
+    ? candidates.value : candidates.value.filter(repo => repo.domain === domain.value));
 const visible = computed(() => filtered.value.slice(0, limit.value));
 const hasFilters = computed(() => domain.value !== "all" || account.value !== "all" || search.value.trim() || includeForks.value);
 
@@ -49,17 +59,17 @@ function domainLabel(id) {
 
         <section v-if="project" class="github-page__selection">
             <p>{{ copy.selectedLabel }} · {{ project }}</p>
-            <button type="button" class="github-page__control" @click="resetFilters">{{ copy.clearSelection }}</button>
+            <button type="button" class="github-page__control" @click="resetFilters" :title="copy.clearSelection">{{ copy.clearSelection }}</button>
         </section>
         <section v-else class="github-page__filters">
-            <fieldset>
+            <fieldset v-if="availableDomains.length">
                 <legend>{{ copy.domainLabel }}</legend>
                 <div class="github-page__domains">
-                    <button type="button" class="github-page__control" :aria-pressed="domain === 'all'" @click="domain = 'all'">
+                    <button type="button" class="github-page__control" :aria-pressed="domain === 'all'" :title="copy.allDomains" @click="domain = 'all'">
                         {{ copy.allDomains }}
                     </button>
-                    <button v-for="item in githubDomains" :key="item.id" type="button" class="github-page__control"
-                        :aria-pressed="domain === item.id" @click="domain = item.id">
+                    <button v-for="item in availableDomains" :key="item.id" type="button" class="github-page__control"
+                        :aria-pressed="domain === item.id" :title="'Filtrer par domaine · ' + item.label" @click="domain = item.id">
                         {{ item.label }}
                     </button>
                 </div>
@@ -79,7 +89,7 @@ function domainLabel(id) {
             </div>
             <div class="github-page__options">
                 <label class="github-page__checkbox"><input v-model="includeForks" type="checkbox"> {{ copy.forksLabel }}</label>
-                <button v-if="hasFilters" type="button" class="github-page__reset" @click="resetFilters">{{ copy.clearAction }}</button>
+                <button v-if="hasFilters" type="button" class="github-page__reset" :title="copy.clearAction" @click="resetFilters">{{ copy.clearAction }}</button>
             </div>
         </section>
 
@@ -88,30 +98,32 @@ function domainLabel(id) {
             <article v-for="repo in visible" :key="repo.id" class="github-page__card">
                 <div class="github-page__tags">
                     <span>{{ domainLabel(repo.domain) }}</span>
-                    <span>{{ repo.owner }}</span>
+                    <span v-if="repo.owner">{{ repo.owner }}</span>
                     <span v-if="repo.fork">{{ copy.forkBadge }}</span>
                     <span v-if="repo.archived">{{ copy.archivedBadge }}</span>
                 </div>
                 <h2>{{ repo.title }}</h2>
                 <p v-if="repo.description">{{ repo.description }}</p>
-                <p class="github-page__branch">{{ copy.branchLabel }} · {{ repo.branch }}</p>
-                <div class="github-page__actions">
-                    <a class="github-page__action github-page__action--primary" :href="repo.url" target="_blank" rel="noopener noreferrer"
+                <p v-if="repo.branch" class="github-page__branch">{{ copy.branchLabel }} · {{ repo.branch }}</p>
+                <div v-if="repo.report || repo.url" class="github-page__actions">
+                    <a v-if="repo.url" class="github-page__action github-page__action--primary" :href="repo.url" :title="copy.repositoryAction + ' · ' + repo.title" target="_blank" rel="noopener noreferrer"
                         :aria-label="copy.repositoryAction + ' · ' + repo.title + ' · ' + copy.externalLabel">
                         {{ copy.repositoryAction }} <span aria-hidden="true">↗</span>
                     </a>
-                    <a class="github-page__action" :href="repo.zipUrl" download>{{ copy.zipAction }}</a>
-                    <a v-if="repo.reportUrl" class="github-page__action" :href="repo.reportUrl" download>{{ copy.reportAction }}</a>
-                    <a v-if="repo.siteUrl" class="github-page__action" :href="repo.siteUrl" target="_blank" rel="noopener noreferrer"
+                    <a v-if="repo.zipUrl" class="github-page__action" :href="repo.zipUrl" :title="copy.zipAction + ' · ' + repo.title" download>{{ copy.zipAction }}</a>
+                    <a v-if="repo.siteUrl" class="github-page__action" :href="repo.siteUrl" :title="copy.siteAction + ' · ' + repo.title" target="_blank" rel="noopener noreferrer"
                         :aria-label="copy.siteAction + ' · ' + repo.title + ' · ' + copy.externalLabel">{{ copy.siteAction }}</a>
+                    <div v-if="repo.report" class="github-page__report">
+                        <ReportLink :report="repo.report" />
+                    </div>
                 </div>
             </article>
         </div>
         <p v-else class="github-page__empty">{{ copy.empty }}</p>
-        <button v-if="visible.length < filtered.length" type="button" class="github-page__more" @click="limit += 12">
+        <button v-if="visible.length < filtered.length" type="button" class="github-page__more" :title="copy.moreAction" @click="limit += 12">
             {{ copy.moreAction }}
         </button>
-        <p class="github-page__note">{{ copy.zipNote }} {{ copy.snapshotNote }}</p>
+        <p v-if="visible.some(item => item.zipUrl)" class="github-page__note">{{ copy.zipNote }} {{ copy.snapshotNote }}</p>
     </article>
 </template>
 
@@ -217,6 +229,12 @@ function domainLabel(id) {
 .github-page__card h2, .github-page__card p { margin: 0; overflow-wrap: anywhere; }
 .github-page__card h2 { font-size: 1.2rem; line-height: 1.3; }
 .github-page__actions { margin-top: auto; padding-top: 0.4rem; }
+.github-page__report {
+    flex-basis: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: min(100%, 20rem);
+}
 .github-page__more { margin-top: 1rem; }
 .github-page__note { margin-top: 1.25rem; }
 .github-page__empty { padding: 1rem; border: 1px solid var(--color-border); border-radius: 0.75rem; }

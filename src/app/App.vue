@@ -48,7 +48,7 @@ const shellClass = computed(() => (isBare.value ? "shell shell--home" : "shell s
             ref="footerRef"
             :key="isParcours ? 'parcours' : route.path"
             :overlay="!isHome"
-            :near-end-only="isParcours"
+            :near-end-only="isParcours || route.name === 'cv'"
         />
         <SiteFooter v-else />
         <ThemeToggle />

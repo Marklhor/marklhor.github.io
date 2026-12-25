@@ -13,9 +13,8 @@ export const motionControls = Object.freeze({
 });
 
 export const pitch =
-    "Chef de projet chez ARCESI, j’associe l’ingénierie industrielle au développement d’applications. " +
-    "Après un accident du travail, j’ai obtenu mon titre de " +
-    "Concepteur Développeur d’applications en 2024.";
+    "Chef de projet chez ARCESI, je pilote l’acquisition de moyens industriels pour l’aéronautique. " +
+    "Je développe aussi des outils pour automatiser les tâches répétitives de mon équipe.";
 
 /* Icônes de la rangée animée. */
 export const techIcons = [

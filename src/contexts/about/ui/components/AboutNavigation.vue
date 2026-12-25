@@ -49,13 +49,18 @@ function selectedEntry(value) {
     return props.data.entries.find((entry) => entry.id === value);
 }
 
-function visit(value) {
+async function visit(value, initial = false) {
     const entry = selectedEntry(value);
     const target = entry && heading(entry);
     if (!target) return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     target.focus({ preventScroll: true });
-    target.scrollIntoView?.({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    if (initial && document.fonts) {
+        // La mise en page de l’introduction change avec les polices du site.
+        await document.fonts.ready;
+        if (!target.isConnected || route.query.section !== value) return;
+    }
+    target.scrollIntoView?.({ behavior: initial || reduced ? "instant" : "smooth", block: "start" });
     current.value = entry.id;
 }
 
@@ -91,7 +96,7 @@ onMounted(async () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     await nextTick();
-    if (route.query.section) visit(route.query.section);
+    if (route.query.section) visit(route.query.section, true);
     else updateCurrent();
 });
 

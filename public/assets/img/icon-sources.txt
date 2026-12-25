@@ -10,3 +10,8 @@ SQL and UML pictograms drawn for this site. Brand marks belong to their respecti
 
 PN pictograms — 14 designs in dark and light variants from the MarklhorTheme V2 board for this site.
 Construction equipment (excavator, wheel loader, dump truck, road roller, mobile crane and forklift) — six original SVGs for both themes.
+
+Mon parcours / À propos — dessins SVG originaux créés pour le portfolio, sans images externes.
+Voiture : pn-car.svg et pn-car-light.svg. Carton : pictogramme PN existant.
+Illustrations techniques : pn-automobile.svg, pn-cartonnage.svg, pn-sellerie.svg,
+pn-banc-essais.svg, pn-decoupe.svg, pn-code.svg et pn-robot-ia.svg.

@@ -45,7 +45,7 @@ describe("contexts/home — HomePage", () => {
         expect(wrapper.findAll(".tech-icons__box a")).toHaveLength(0);
     });
 
-    it("affiche le pitch de reconversion", () => {
+    it("présente les missions actuelles chez ARCESI", () => {
         const wrapper = mountHome();
         expect(wrapper.find(".home__pitch-text").text()).toBe(pitch);
     });

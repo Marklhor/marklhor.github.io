@@ -5,6 +5,17 @@
    Fichier 100% données, sans aucune dépendance UI -> testable isolément.
    ========================================================================== */
 
+export const cdaReports = {
+    laravel: { href: "/rapports/2isa-jalon-1.pdf", title: "Projet fil rouge 2ISA", label: "Jalon 1 · Laravel (PDF)" },
+    winForms: { href: "/rapports/2isa-jalon-2.pdf", title: "Projet fil rouge 2ISA", label: "Jalon 2 · WinForms et API REST (PDF)" },
+};
+
+export const nticoReport = {
+    title: "Stage chez Ntico – 2024",
+    href: "/rapports/stage-ntico-2024-v3-1.pdf",
+    label: "Consulter le rapport anonymisé (PDF)",
+};
+
 export const site = {
     /* Identité publique commune au HTML statique et aux titres des routes. */
     title: "Patrick Nardi · Marklhor",

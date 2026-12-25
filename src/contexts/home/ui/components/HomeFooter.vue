@@ -26,7 +26,8 @@ const closing = ref(false);
 const settledOpen = ref(false);
 let cancelScrollWatch;
 const drawerPresented = computed(() => expanded.value || closing.value);
-const minimumDrawerHeight = 180;
+// Preview in the available space. Pinning a taller drawer still uses document flow.
+const minimumDrawerHeight = 96;
 const inFlow = computed(() => availableHeight.value !== null && availableHeight.value < minimumDrawerHeight);
 const useDocumentFlow = computed(() => drawerPresented.value && (inFlow.value || !fitsViewport.value || drawerInFlow.value));
 const lockPage = computed(() => !props.overlay && !drawerPresented.value && fitsViewport.value);
@@ -333,7 +334,7 @@ onBeforeUnmount(() => {
             class="home-footer__toggle"
             icon-only
             :class="{ 'home-footer__toggle--moving': closing || (expanded && !settledOpen) }"
-            :direction="settledOpen ? 'up' : 'down'"
+            :direction="settledOpen ? 'down' : 'up'"
             :aria-expanded="expanded"
             aria-controls="home-footer-content"
             :aria-label="expanded ? site.footer.hide : site.footer.show"
@@ -589,13 +590,35 @@ onBeforeUnmount(() => {
 }
 
 /* Stack the return control above the theme switch, including the safe area. */
-:global(main.parcours .btn-more.back-to-top) {
+:global(main:is(.parcours, .cv) .btn-more.back-to-top) {
     bottom: calc(var(--control-bottom) + var(--round-control-size) + 0.75rem);
 }
 
 @media (max-width: 699px), (pointer: coarse) {
+    /* A single control strip keeps the reading area clear, even when the
+       parcours toggle is inert. Reserve its full height after the last line. */
+    :global(main:is(.legal, .parcours) + .footer-clearance) {
+        --strip-height: calc(var(--round-control-size) + var(--control-bottom) + 0.75rem);
+        height: var(--strip-height);
+        flex-shrink: 0;
+    }
+
+    :global(main:is(.legal, .parcours) + .footer-clearance::after) {
+        content: "";
+        position: fixed;
+        inset: auto 0 0;
+        height: var(--strip-height);
+        background: var(--color-footer);
+        border-top: 1px solid var(--color-border);
+        z-index: 9;
+    }
+
+    :global(main.parcours .btn-more.back-to-top) {
+        inset: auto auto var(--control-bottom) 1.25rem;
+    }
+
     /* Leave room for both controls below the last carousel arrow. */
-    :global(main.parcours + .footer-clearance) {
+    :global(main.cv + .footer-clearance) {
         height: calc(2 * var(--round-control-size) + 0.75rem + var(--control-bottom));
     }
 

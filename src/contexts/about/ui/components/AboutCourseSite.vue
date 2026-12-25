@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
                 <div class="about__course-body">
                     <p v-for="paragraph in data.paragraphs" :key="paragraph">{{ paragraph }}</p>
                 </div>
-                <MarklhorActionButton class="about__course-link" data-pm-obstacle="course-link"
+                <MarklhorActionButton class="about__course-link" data-pm-obstacle="course-link" :title="data.link.label"
                     :href="data.link.href">{{ data.link.label }}</MarklhorActionButton>
             </section>
             <canvas aria-hidden="true"></canvas>
@@ -118,9 +118,9 @@ onBeforeUnmount(() => {
                 </svg>
             </button>
             <div v-show="open" :id="controlsId" role="group" :aria-label="controls.group" class="course-panel">
-                <MarklhorActionButton data-command="play" @click="play">{{ controls.play }}</MarklhorActionButton>
-                <MarklhorActionButton direction="left" :disabled="!active" @click="restore">{{ controls.restore }}</MarklhorActionButton>
-                <MarklhorActionButton :disabled="!active" :symbol="paused ? 'chevron' : 'pause'" @click="togglePause">{{ paused ? controls.resume : controls.pause }}</MarklhorActionButton>
+                <MarklhorActionButton data-command="play" :title="controls.play" @click="play">{{ controls.play }}</MarklhorActionButton>
+                <MarklhorActionButton direction="left" :disabled="!active" @click="restore" :title="controls.restore">{{ controls.restore }}</MarklhorActionButton>
+                <MarklhorActionButton :disabled="!active" :symbol="paused ? 'chevron' : 'pause'" @click="togglePause" :title="paused ? controls.resume : controls.pause">{{ paused ? controls.resume : controls.pause }}</MarklhorActionButton>
                 <label>{{ controls.speed }}
                     <input type="range" :min="controls.min" :max="controls.max" :step="controls.step" v-model.number="speed"
                         @input="changeSpeed" />

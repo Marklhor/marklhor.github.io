@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 const spaces = [
     { owner: "Marklhor", endpoint: "users/Marklhor" },
     { owner: "TimmyWeatherhead", endpoint: "users/TimmyWeatherhead" },
-    { owner: "patrickNardiDev", endpoint: "orgs/patrickNardiDev" },
 ];
 const destination = fileURLToPath(new URL("../src/contexts/github/domain/github.repositories.json", import.meta.url));
 const temporary = destination + ".tmp";
@@ -24,6 +23,9 @@ async function readSpace({ owner, endpoint }) {
             if (item.private || item.visibility !== "public") continue;
             // Seul le dépôt de référence Marklhor/PhiMotion a une fiche.
             if (owner !== "Marklhor" && /^PhiMotion$/i.test(item.name)) continue;
+            // Le rapport de stage reste hors du catalogue, même après synchronisation.
+            if (/^RapportStage2024_/i.test(item.name)) continue;
+            if (owner === "TimmyWeatherhead" && /^jeu-biomecanique$/i.test(item.name)) continue;
             if (!/^[A-Za-z0-9._-]+$/.test(item.name) || typeof item.default_branch !== "string"
                 || !item.default_branch || item.owner?.login?.toLowerCase() !== owner.toLowerCase()) {
                 throw new Error("Métadonnées de dépôt invalides pour " + owner);

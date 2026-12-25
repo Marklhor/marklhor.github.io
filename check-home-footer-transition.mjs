@@ -83,7 +83,7 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true });
   for (const viewport of [
     { width: 390, height: 844 }, { width: 1200, height: 640 },
-    { width: 1440, height: 900 }, { width: 1920, height: 600 },
+    { width: 1366, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 600 },
     { width: 3070, height: 382 },
   ]) {
     for (const theme of ["light", "dark"]) {
@@ -149,7 +149,7 @@ try {
                 `Déplacement de la commande à ${viewport.width}px`);
             }
             await drawer.waitFor({ state: "hidden" });
-            if (viewport.width === 1440) {
+            if ([1366, 1440].includes(viewport.width)) {
               await page.mouse.move(10, 10);
               for (let step = 0; step < 8; step++) {
                 const inside = step % 2 === 0;

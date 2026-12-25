@@ -22,6 +22,7 @@ describe("contexts/about — cohérence des données (domaine)", () => {
         for (const img of collectImages()) {
             expect(img.src.startsWith("/assets/img/"), img.src).toBe(true);
             expect(existsSync(path.join(publicDir, img.src)), img.src).toBe(true);
+            if (img.lightSrc) expect(existsSync(path.join(publicDir, img.lightSrc)), img.lightSrc).toBe(true);
         }
     });
 

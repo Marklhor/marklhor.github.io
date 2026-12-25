@@ -25,9 +25,11 @@ describe("Navigation des pages PN", () => {
         await router.push("/a-propos");
         expect(document.title).toBe("À propos · Patrick Nardi · Marklhor");
     });
-    it("affiche le pseudonyme choisi et signale les vérifications légales restantes", () => {
+    it("identifie l’éditeur du portfolio sans consigne de préparation", () => {
         expect(legal.publisherName).toBe("Marklhor");
-        expect(legal.verification).toBeTruthy();
+        expect(legal.publisherText).toContain(site.footer.owner);
+        expect(legal.publisherText).toContain(legal.publisherName);
+        expect(JSON.stringify(legal)).not.toMatch(/avant publication|à compléter/i);
         expect(legal.hostUrl).toMatch(/^https:\/\//);
     });
 });

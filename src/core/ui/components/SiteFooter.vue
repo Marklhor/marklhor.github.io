@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
                 <button
                     class="site-footer__cube"
                     type="button"
-                    :aria-label="site.footer.animateCube"
+                    :aria-label="site.footer.animateCube" :title="site.footer.animateCube"
                     @pointerenter="enter"
                     @pointerleave="leave"
                     @pointercancel="reset"

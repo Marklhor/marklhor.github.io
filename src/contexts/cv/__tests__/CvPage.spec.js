@@ -15,12 +15,14 @@ describe("CV public", () => {
     });
 
     it("présente les rubriques, expériences et le téléchargement sans courriel", () => {
-        const page = mount(CvPage, { global: { stubs: { MarklhorActionButton: true } } });
+        const page = mount(CvPage, { global: { stubs: { RouterLink: true } } });
         expect(page.get("h1").text()).toBe(cv.name);
         expect(page.findAll("section")).toHaveLength(4);
         expect(page.findAll(".cv-page__job")).toHaveLength(5);
         expect(page.findAll(".cv-page__education article")).toHaveLength(3);
         const download = page.get("a[download]");
+        expect(download.classes()).toContain("btn-more");
+        expect(download.attributes("data-direction")).toBe("down");
         expect(download.attributes("href")).toBe(cv.pdf);
         expect(download.attributes("download")).toBe("Patrick-Nardi-CV.pdf");
         expect(page.html()).not.toMatch(/mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);

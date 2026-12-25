@@ -73,7 +73,7 @@ onBeforeUnmount(clearTurnTimers);
     <component
         :is="to ? RouterLink : href ? 'a' : 'button'"
         v-bind="to ? { to, ariaCurrentValue: $attrs['aria-current'] || 'page' } : href ? { href } : { type }"
-        class="btn-more"
+        class="btn-more" :title="$attrs.title ?? $attrs['aria-label']"
         :class="{ 'btn-more--icon': iconOnly }"
         :data-direction="symbol === 'chevron' ? direction : undefined"
         :data-symbol="symbol"

@@ -28,10 +28,8 @@ describe("catalogue public GitHub", () => {
         expect(filterRepositories(repositories, { search: "un-depot-inexistant-zzzz" })).toEqual([]);
     });
 
-    it("fournit les archives de la bonne branche et les rapports associés uniquement", () => {
-        const report = repositories.find((repo) => repo.id === "patrickNardiDev/RapportStage2024_Ntico_ClientVueJS_ServeurJavaSpringBoot");
-        expect(report.reportUrl).toMatch(/\/raw\/refs\/heads\/main\/.+\.pdf$/);
-        expect(repositories.find((repo) => repo.id === "Marklhor/PhiMotion").reportUrl).toBeNull();
+    it("exclut le rapport de stage et fournit les archives de la bonne branche", () => {
+        expect(repositories.some(repo => /rapportstage2024/i.test(repo.name))).toBe(false);
         const example = makeRepository({ owner: "Marklhor", name: "nouveau", branch: "release/1", fork: false, archived: false });
         expect(example.domain).toBe("autres");
         expect(example.zipUrl).toBe("https://github.com/Marklhor/nouveau/archive/refs/heads/release/1.zip");

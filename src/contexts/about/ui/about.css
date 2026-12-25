@@ -206,8 +206,9 @@ html.js .about__chapter.reveal {
 
 /* --- en-tête de carte : logo + titre sur une ligne, filet dessous --- */
 .about__chapter-head {
+    container-type: inline-size;
     display: flex;
-    flex-wrap: wrap; /* très étroit : le titre passe sous le logo au lieu de déborder */
+    flex-wrap: nowrap;
     align-items: center;
     gap: 1rem;
     margin-bottom: 1.25rem;
@@ -217,21 +218,25 @@ html.js .about__chapter.reveal {
 
 .about__chapter-logo {
     flex: none;
-    width: calc(50px + 5vw);
-    height: auto;
-    border-radius: 8px;
-    border: 1px solid var(--color-border);
+    width: var(--profile-icon-size);
+    height: var(--profile-icon-size);
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
 }
 
 .about__chapter-title {
     min-width: 0; /* item flex : autorise le retour à la ligne (pas de débordement) */
     margin: 0;
+    padding: 0.3em 0 0.3em 0.6em;
+    overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.15vw;
+    letter-spacing: 0.05em;
     color: var(--color-orange);
-    font-size: calc(16px + 1vw);
+    /* Même corps pour les quatre titres, selon la place à droite de l’icône. */
+    font-size: clamp(1rem, (100cqi - var(--profile-icon-size) - 1rem) / 13.5, 1rem + 1vw);
 }
 
 .about__chapter-title span {
@@ -248,6 +253,14 @@ html.js .about__chapter.reveal {
     font-weight: 400;
     line-height: 1.6;
     word-spacing: normal;
+}
+
+.about__chapter-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 20rem);
+    gap: 0.6rem;
+    margin-top: 0.6rem;
 }
 
 .about__chapter-body > :last-child {
@@ -1240,10 +1253,26 @@ html.js .about__chapter.is-visible .about__chapter-body > * {
 
 .about__navigation-toggle:focus-visible,
 .about__navigation-list a:focus-visible,
-.about__chapter-title:focus-visible,
 .about__reco-title:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+}
+
+/* La cible doit rester fixe pendant le calcul du défilement vers le chapitre. */
+html.js .about__chapter.reveal:focus-within,
+html.js .about__chapter:focus-within .about__chapter-head {
+    transform: none;
+    transition-property: opacity;
+}
+
+.about__chapter-title:focus-visible {
+    outline: none;
+}
+
+/* Le filet existant indique le focus sans souligner le titre ni la période. */
+.about__chapter-head:has(.about__chapter-title:focus-visible) {
+    border-bottom-color: var(--color-accent);
+    box-shadow: 0 1px var(--color-accent);
 }
 
 .about__chapter-title,

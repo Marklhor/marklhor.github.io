@@ -4,7 +4,7 @@ import { advancePlay, advanceReturn } from "../../../../vendor/phimotion-course/
 import { compression } from "../../../../vendor/phimotion-course/examples/contact-charge/compression.js";
 import { advanceCharge, projectBlast } from "../../../../vendor/phimotion-course/examples/contact-charge/overload.js";
 import { integrateMotion, rescaleVelocity } from "../../../../vendor/phimotion-course/examples/contact-charge/integration.js";
-// PN host adaptation of PhiMotion 2e2f083.
+// PN host adaptation of PhiMotion 0.1.0-rc.2 (2eb980f).
 // The host owns semantic HTML, theme and accessible controls.
 import { faces, interact, releaseGrip } from "../../../../vendor/phimotion-course/examples/contact-charge/interaction.js";
 import { bindPointer } from "../../../../vendor/phimotion-course/examples/contact-charge/pointer.js";

@@ -30,6 +30,30 @@ describe("contexts/about — AboutPage", () => {
         expect(wrapper.findAll(".about__story .about__chapter")).toHaveLength(chapters.length);
     });
 
+    it("regroupe les deux rapports 2ISA sous la formation CDA, dans l’ordre des jalons", () => {
+        const wrapper = mountAbout();
+        const chapter = wrapper.get('[aria-labelledby="chapter-reconversion"]');
+        const formation = chapter.findAll("p").find(p => p.text().includes("RNCP 31678"));
+        const reports = formation.findAll("a.report-link");
+        expect(reports.map(a => a.attributes("href"))).toEqual([
+            "/rapports/2isa-jalon-1.pdf", "/rapports/2isa-jalon-2.pdf",
+        ]);
+        expect(reports[0].text()).toContain("Laravel");
+        expect(reports[1].text()).toContain("WinForms et API REST");
+        wrapper.unmount();
+    });
+
+    it("associe le rapport anonymisé au stage chez Ntico dans La reconversion", () => {
+        const wrapper = mountAbout();
+        const chapter = wrapper.get('[aria-labelledby="chapter-reconversion"]');
+        const report = chapter.get('a[href="/rapports/stage-ntico-2024-v3-1.pdf"]');
+        expect(report.element.closest("p").textContent).toContain("chez Ntico en 2024");
+        expect(report.text()).toContain("Consulter le rapport anonymisé (PDF)");
+        expect(report.attributes("target")).toBe("_blank");
+        expect(report.attributes("download")).toBeUndefined();
+        wrapper.unmount();
+    });
+
     it("rend chaque chapitre avec logo, titre et span de dates", () => {
         const wrapper = mountAbout();
         const first = wrapper.find(".about__chapter");
@@ -55,11 +79,12 @@ describe("contexts/about — AboutPage", () => {
         expect(wrapper.findAll(".timeline__img")).toHaveLength(withImg);
     });
 
-    it("les entrées school/entreprise/rqth ont la bonne classe de couleur", () => {
+    it("conserve la RQTH dans le texte sans la dater dans la frise", () => {
         const wrapper = mountAbout();
         expect(wrapper.findAll(".timeline__data .school").length).toBeGreaterThan(0);
         expect(wrapper.findAll(".timeline__data .entreprise").length).toBeGreaterThan(0);
-        expect(wrapper.findAll(".timeline__data .rqth").length).toBe(1);
+        expect(wrapper.find(".timeline__data .rqth").exists()).toBe(false);
+        expect(wrapper.text()).toContain("RQTH");
     });
 
     it("marque les blocs .reveal pour la révélation au scroll", () => {

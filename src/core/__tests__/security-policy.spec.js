@@ -12,7 +12,9 @@ describe("politique de sécurité du site statique", () => {
         expect(meta.attrs.content).toBe(contentSecurityPolicy);
         expect(contentSecurityPolicy).toContain("script-src 'self'");
         expect(contentSecurityPolicy).not.toContain("unsafe-eval");
-        expect(contentSecurityPolicy).not.toContain("script-src 'self' 'unsafe-inline'");
+        expect(contentSecurityPolicy).not.toContain("unsafe-inline");
+        expect(contentSecurityPolicy).toContain("style-src 'self'");
+        expect(contentSecurityPolicy).toContain("style-src-elem 'self'");
         expect(contentSecurityPolicy).toContain("object-src 'none'");
         expect(contentSecurityPolicy).not.toContain("frame-ancestors");
     });

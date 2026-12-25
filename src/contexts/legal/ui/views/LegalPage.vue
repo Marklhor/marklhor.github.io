@@ -9,7 +9,6 @@ import { legal } from "../../domain/legal.content.js";
             <h2 id="legal-publisher">{{ legal.publisherTitle }}</h2>
             <p><strong>{{ legal.publisherName }}</strong></p>
             <p>{{ legal.publisherText }}</p>
-            <p class="legal-page__notice">{{ legal.verification }}</p>
         </section>
         <section aria-labelledby="legal-host">
             <h2 id="legal-host">{{ legal.hostTitle }}</h2>
@@ -42,9 +41,4 @@ h1 { font: 400 clamp(1.8rem, 5vw, 3.2rem)/1.2 var(--font-display); }
 section { margin-top: 1.75rem; border-top: 1px solid var(--color-border); }
 h2 { font-size: 1.25rem; }
 a { text-underline-offset: 0.2em; }
-.legal-page__notice {
-    padding: 0.6rem 0.8rem;
-    border-inline-start: 2px solid var(--color-accent);
-    color: var(--color-muted);
-}
 </style>

@@ -1,9 +1,9 @@
 import snapshots from "./github.repositories.json";
+import { cdaReports, nticoReport } from "../../../core/domain/site.content.js";
 
 export const githubAccounts = [
     { id: "Marklhor", label: "Marklhor", url: "https://github.com/Marklhor?tab=repositories" },
     { id: "TimmyWeatherhead", label: "TimmyWeatherhead", url: "https://github.com/TimmyWeatherhead?tab=repositories" },
-    { id: "patrickNardiDev", label: "patrickNardiDev", url: "https://github.com/orgs/patrickNardiDev/repositories" },
 ];
 
 export const githubDomains = [
@@ -32,7 +32,6 @@ export const githubPage = {
     archivedBadge: "Archivé",
     repositoryAction: "Voir le dépôt",
     zipAction: "ZIP complet",
-    reportAction: "Télécharger le rapport",
     siteAction: "Voir le site",
     profileAction: "Voir cet espace",
     clearAction: "Effacer les filtres",
@@ -40,7 +39,7 @@ export const githubPage = {
     clearSelection: "Voir tous les dépôts",
     moreAction: "Afficher davantage",
     empty: "Aucun dépôt ne correspond à ces filtres.",
-    resultLabel: "Dépôts trouvés",
+    resultLabel: "Résultats",
     branchLabel: "Branche",
     zipNote: "Le ZIP contient les fichiers de la branche indiquée.",
     snapshotNote: "Catalogue des dépôts publics. Les informations sont actualisées lors de sa mise à jour.",
@@ -55,12 +54,20 @@ const editorial = {
     "site-cours": ["pedagogie", "Site de cours", "Ressources de révision organisées par matière."],
     "cours": ["pedagogie", "Cours", "Collection de cours et ressources pédagogiques."],
     "timmyweatherhead.github.io": ["web", "Site Timmy Weatherhead", "Site associé à l’identité Timmy Weatherhead."],
-    "jeu-biomecanique": ["applications", "Jeu biomécanique", "Projet de jeu web."],
-    "rapportstage2024_ntico_clientvuejs_serveurjavaspringboot": ["documentation", "Rapport de stage 2024", "Rapport de stage consacré à une application Vue.js et Spring Boot."],
-    "2isa2022_projet_fil_rouge_jalon1_appli_laravel": ["web", "Projet fil rouge · Laravel", "Application web réalisée pendant la formation."],
-    "2isa2022_projet_fil_rouge_jalon2_winforms_apirest": ["applications", "Projet fil rouge · WinForms et API REST", "Application de bureau et API REST."],
+    "2isa2022_projet_fil_rouge_jalon1_appli_laravel": [
+        "web", "Suivi des incidents avec Laravel — 2ISA · 2023",
+        "Pour le premier jalon du projet fil rouge à 2ISA, j’ai développé un portail en PHP avec Laravel. Les utilisateurs y signalent une panne et échangent avec le service informatique dans un même ticket jusqu’à sa clôture.",
+    ],
+    "2isa2022_projet_fil_rouge_jalon2_winforms_apirest": [
+        "applications", "Gestion du parc informatique avec WinForms et API REST — 2ISA · 2024",
+        "Pour le second jalon du projet fil rouge à 2ISA, j’ai développé en C# une application Windows reliée à une API REST .NET 8. Selon leurs droits, les agents du service informatique peuvent consulter le parc ou gérer les équipements et leurs contrats de maintenance.",
+    ],
     "cig_death_first_search_ep2_solution": ["applications", "Death First Search", "Solution C# d’un exercice de programmation."],
-    "simplon-powerbi-projet01": ["data", "Projet Power BI", "Projet de visualisation de données."],
+    "simplon-powerbi-projet01": [
+        "data",
+        "Régularité des TGV — Analyse de performance sous Power BI",
+        "Conception d’un tableau de bord interactif dédié à l’analyse de la ponctualité des TGV. Étude des annulations, des retards et de leurs causes à partir de données ferroviaires nationales et internationales couvrant la période 2018–2024.",
+    ],
     "2isa_correctionexosphpcda7": ["pedagogie", "Corrections PHP", "Corrections d’exercices PHP."],
     "2isa_css_sylvain": ["pedagogie", "Exercices CSS", "Exercices de mise en forme web."],
     "2isa_tpobjet_cours_cda7": ["pedagogie", "Travaux pratiques objet", "Cours et corrections de programmation orientée objet."],
@@ -95,23 +102,25 @@ const editorial = {
     "websecbiblio": ["securite", "Bibliographie WebSec", "Bibliographie sur la sécurité web."],
 };
 
-const reportPaths = {
-    "patrickNardiDev/RapportStage2024_Ntico_ClientVueJS_ServeurJavaSpringBoot":
-        "PATRICK_NARDI_StageNtico_ApplicationWebAPIREST_VueJsJavaSpringBoot.pdf",
-};
-
 const siteUrls = {
     "Marklhor/marklhor.github.io": "https://marklhor.github.io/",
     "TimmyWeatherhead/site-cours": "https://timmyweatherhead.github.io/site-cours/",
 };
 
+// Les deux jalons se suivent dans l’ordre de réalisation, quel que soit leur titre.
+const cdaProjects = new Map([
+    ["Marklhor/2isa2022_Projet_fil_rouge_Jalon1_Appli_Laravel", cdaReports.laravel.href],
+    ["Marklhor/2isa2022_Projet_fil_rouge_Jalon2_WinForms_APIREST", cdaReports.winForms.href],
+]);
+
 const featured = [
     "Marklhor/marklhor.github.io",
     "Marklhor/PhiMotion",
     "TimmyWeatherhead/site-cours",
-    "patrickNardiDev/RapportStage2024_Ntico_ClientVueJS_ServeurJavaSpringBoot",
 ];
 
+const priority = [...featured, ...cdaProjects.keys()];
+const rank = (id) => priority.includes(id) ? priority.indexOf(id) : priority.length;
 const encodePath = (path) => path.split("/").map(encodeURIComponent).join("/");
 
 export function makeRepository(snapshot) {
@@ -120,20 +129,31 @@ export function makeRepository(snapshot) {
     const [domain, title, description] = editorial[name.toLowerCase()]
         || ["autres", name, ""];
     const url = "https://github.com/" + encodeURIComponent(owner) + "/" + encodeURIComponent(name);
-    const reportPath = reportPaths[id];
     const branchPath = encodePath(branch);
     return {
         id, owner, name, branch, fork, archived, language, domain, title, description, url,
         zipUrl: url + "/archive/refs/heads/" + branchPath + ".zip",
-        reportUrl: reportPath ? url + "/raw/refs/heads/" + branchPath + "/" + encodePath(reportPath) : null,
         siteUrl: siteUrls[id] || null,
+        report: cdaProjects.has(id) ? { href: cdaProjects.get(id), title, label: "Consulter le rapport (PDF)" } : null,
     };
 }
 
 export const repositories = snapshots.map(makeRepository).sort((a, b) => {
-    const rank = (id) => featured.includes(id) ? featured.indexOf(id) : featured.length;
     return rank(a.id) - rank(b.id) || a.title.localeCompare(b.title, "fr") || a.owner.localeCompare(b.owner);
 });
+
+// Fiche éditoriale indépendante des dépôts et de leurs téléchargements.
+export const catalogue = [
+    ...repositories.filter(repo => featured.includes(repo.id)),
+    {
+        id: "stage-ntico-2024",
+        domain: "applications",
+        title: "Application web full-stack — Ntico · 2024",
+        report: nticoReport,
+        description: "Lors de mon stage de fin de formation CDA, j’ai conçu et développé une application web associant une interface Vue.js à une API REST Java Spring Boot, selon une démarche itérative d’amélioration continue.",
+    },
+    ...repositories.filter(repo => !featured.includes(repo.id)),
+];
 
 export function normalizeSearch(value) {
     return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();

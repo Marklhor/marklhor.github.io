@@ -149,7 +149,7 @@ onBeforeUnmount(cancelPending);
                         class="about__reco-toggle"
                         :aria-expanded="flipped === item.id"
                         :aria-controls="'reco-back-' + item.id"
-                        :aria-label="(flipped === item.id ? data.controls.close : data.controls.read) + ' — ' + item.name"
+                        :aria-label="(flipped === item.id ? data.controls.close : data.controls.read) + ' — ' + item.name" :title="(flipped === item.id ? data.controls.close : data.controls.read) + ' — ' + item.name"
                         @click="toggleFlip(item.id)"
                     >
                         {{ flipped === item.id ? data.controls.close : data.controls.read }}
@@ -167,7 +167,7 @@ onBeforeUnmount(cancelPending);
                     type="button"
                     class="about__reco-dot"
                     :class="{ 'is-active': i === active }"
-                    :aria-label="data.controls.recommendation + ' ' + item.name"
+                    :aria-label="data.controls.recommendation + ' ' + item.name" :title="data.controls.recommendation + ' ' + item.name"
                     :aria-pressed="i === active"
                     @click="goTo(i)"
                 ></button>
