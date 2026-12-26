@@ -1,4 +1,5 @@
 <script setup>
+import AboutSectionTitle from "./AboutSectionTitle.vue";
 import { onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { MarklhorActionButton } from "../../../../core/ui";
 import { useTheme } from "../../../../core/ui/composables/useTheme";
@@ -100,7 +101,7 @@ onBeforeUnmount(() => {
     <div ref="root" class="course-scene" data-pm-scene="course" @keydown.esc="close">
         <div data-pm-surface class="course-stage">
             <section class="about__course" aria-labelledby="chapter-cours" data-pm-card>
-                <h2 id="chapter-cours" class="about__course-title" tabindex="-1" @focus="read">{{ data.title }}</h2>
+                <AboutSectionTitle id="chapter-cours" class="about__course-title" @focus="read">{{ data.title }}</AboutSectionTitle>
                 <div class="about__course-body">
                     <p v-for="paragraph in data.paragraphs" :key="paragraph">{{ paragraph }}</p>
                 </div>

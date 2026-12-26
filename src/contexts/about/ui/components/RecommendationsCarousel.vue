@@ -1,4 +1,5 @@
 <script setup>
+import AboutSectionTitle from "./AboutSectionTitle.vue";
 import LinkSymbol from "./LinkSymbol.vue";
 import { onBeforeUnmount, ref } from "vue";
 import { MarklhorActionButton } from "../../../../core/ui";
@@ -92,7 +93,7 @@ onBeforeUnmount(cancelPending);
 <template>
     <section class="about__reco reveal" aria-labelledby="reco-title">
         <header class="about__reco-head">
-            <h2 id="reco-title" class="about__reco-title" tabindex="-1">{{ data.title }}</h2>
+            <AboutSectionTitle id="reco-title" class="about__reco-title">{{ data.title }}</AboutSectionTitle>
             <p class="about__reco-subtitle">{{ data.subtitle }}</p>
         </header>
 

@@ -239,7 +239,7 @@ html.js .about__chapter.reveal {
     font-size: clamp(1rem, (100cqi - var(--profile-icon-size) - 1rem) / 13.5, 1rem + 1vw);
 }
 
-.about__chapter-title span {
+.about__chapter-period {
     display: block;
     color: var(--color-blue);
     font-size: 0.7em;
@@ -1252,8 +1252,7 @@ html.js .about__chapter.is-visible .about__chapter-body > * {
 }
 
 .about__navigation-toggle:focus-visible,
-.about__navigation-list a:focus-visible,
-.about__reco-title:focus-visible {
+.about__navigation-list a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
@@ -1263,21 +1262,6 @@ html.js .about__chapter.reveal:focus-within,
 html.js .about__chapter:focus-within .about__chapter-head {
     transform: none;
     transition-property: opacity;
-}
-
-.about__chapter-title:focus-visible {
-    outline: none;
-}
-
-/* Le filet existant indique le focus sans souligner le titre ni la période. */
-.about__chapter-head:has(.about__chapter-title:focus-visible) {
-    border-bottom-color: var(--color-accent);
-    box-shadow: 0 1px var(--color-accent);
-}
-
-.about__chapter-title,
-.about__reco-title {
-    scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 
@@ -1312,12 +1296,6 @@ html.js .about__lead > .img-row--grid {
     font-size: clamp(1.4rem, 3vw, 2rem);
     font-weight: 500;
     line-height: 1.25;
-    scroll-margin-top: calc(var(--header-height) + 1rem);
-}
-
-.about__course-title:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
 }
 
 .about__course-body {

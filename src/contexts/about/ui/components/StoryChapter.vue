@@ -1,4 +1,5 @@
 <script setup>
+import AboutSectionTitle from "./AboutSectionTitle.vue";
 import { ReportLink, useTheme } from "../../../../core/ui";
 const { theme } = useTheme();
 /* Un chapitre du parcours (Renault, Smurfit Kappa, reconversion).
@@ -14,9 +15,10 @@ defineProps({
             <img class="about__chapter-logo" :src="chapter.logo.src"
                 :srcset="theme === 'light' ? chapter.logo.lightSrc : undefined"
                 :alt="chapter.logo.alt" :width="chapter.logo.width" :height="chapter.logo.height" loading="lazy" decoding="async">
-            <h2 class="about__chapter-title" :id="'chapter-' + chapter.id" tabindex="-1">
-                {{ chapter.title }} <span>{{ chapter.span }}</span>
-            </h2>
+            <AboutSectionTitle class="about__chapter-title" :id="'chapter-' + chapter.id">
+                {{ chapter.title }}
+                <template #period><span class="about__chapter-period">{{ chapter.span }}</span></template>
+            </AboutSectionTitle>
         </header>
 
         <div class="about__chapter-body">

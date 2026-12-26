@@ -146,6 +146,9 @@ describe("Sommaire du parcours", () => {
     it("prend en charge un lien direct et refuse les sections inconnues", async () => {
         await mountNavigation("/mon-parcours?section=" + aboutNavigation.entries[2].id);
         expect(document.activeElement).toBe(headings[2]);
+        expect(headings[2].hasAttribute("data-initial-focus")).toBe(true);
+        headings[2].blur();
+        expect(headings[2].hasAttribute("data-initial-focus")).toBe(false);
     });
 
     it("ne recherche pas une cible arbitraire dans le document", async () => {

@@ -54,6 +54,11 @@ async function visit(value, initial = false) {
     const target = entry && heading(entry);
     if (!target) return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // Un lien direct conserve le point de lecture sans simuler une navigation clavier.
+    if (initial) {
+        target.setAttribute("data-initial-focus", "");
+        target.addEventListener("blur", () => target.removeAttribute("data-initial-focus"), { once: true });
+    }
     target.focus({ preventScroll: true });
     if (initial && document.fonts) {
         // La mise en page de l’introduction change avec les polices du site.
