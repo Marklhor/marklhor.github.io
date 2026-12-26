@@ -424,6 +424,7 @@ html.js .about__contact.reveal {
 }
 
 .about__reco-face {
+    cursor: pointer;
     position: relative;
     grid-area: 1 / 1;
     min-width: 0;

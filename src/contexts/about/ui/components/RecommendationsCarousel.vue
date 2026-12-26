@@ -1,7 +1,8 @@
 <script setup>
 import AboutSectionTitle from "./AboutSectionTitle.vue";
 import LinkSymbol from "./LinkSymbol.vue";
-import { onBeforeUnmount, ref } from "vue";
+import RecommendationFlipButton from "./RecommendationFlipButton.vue";
+import { nextTick, ref } from "vue";
 import { MarklhorActionButton } from "../../../../core/ui";
 
 const props = defineProps({
@@ -11,15 +12,20 @@ const props = defineProps({
 const viewport = ref(null);
 const active = ref(0);
 const flipped = ref(null);
-let pending = null;
-let settleTimer;
+let navigating = false;
 
 function initials(name) {
     return name.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase();
 }
 
-function toggleFlip(id) {
+async function toggleFlip(id, event) {
+    const card = event.currentTarget;
+    const transferFocus = event.target === document.activeElement;
     flipped.value = flipped.value === id ? null : id;
+    if (transferFocus) {
+        await nextTick();
+        card.querySelector('.about__reco-face[aria-hidden="false"] .about__reco-toggle')?.focus({ preventScroll: true });
+    }
 }
 
 function position(index) {
@@ -30,9 +36,8 @@ function position(index) {
     return Math.max(0, Math.min(offset - 8, vp.scrollWidth - vp.clientWidth));
 }
 
-function cancelPending() {
-    pending = null;
-    clearTimeout(settleTimer);
+function resumeScrollTracking() {
+    navigating = false;
 }
 
 function goTo(index) {
@@ -40,22 +45,18 @@ function goTo(index) {
     if (!vp) return;
     const next = Math.max(0, Math.min(index, props.data.items.length - 1));
     active.value = next;
-    cancelPending();
     const left = position(next);
-    if (Math.abs(vp.scrollLeft - left) < 1) return;
-    pending = next;
+    if (!navigating && Math.abs(vp.scrollLeft - left) < 1) return;
+    // Plusieurs fiches peuvent partager la même butée. Garder la sélection
+    // explicite jusqu'à la fin du défilement, y compris le calage natif.
+    navigating = true;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     vp.scrollTo({ left, behavior: reduced ? "auto" : "smooth" });
-    settleTimer = setTimeout(cancelPending, 1000);
 }
 
 function onScroll() {
     const vp = viewport.value;
-    if (!vp) return;
-    if (pending !== null) {
-        if (Math.abs(vp.scrollLeft - position(pending)) < 2) cancelPending();
-        return;
-    }
+    if (!vp || navigating) return;
     const max = vp.scrollWidth - vp.clientWidth;
     if (max <= 0) return;
     if (vp.scrollLeft >= max - 2) {
@@ -87,7 +88,6 @@ function onKeydown(event) {
     goTo(destinations[event.key]);
 }
 
-onBeforeUnmount(cancelPending);
 </script>
 
 <template>
@@ -105,8 +105,9 @@ onBeforeUnmount(cancelPending);
             tabindex="0"
             @scroll.passive="onScroll"
             @keydown="onKeydown"
-            @pointerdown.passive="cancelPending"
-            @wheel.passive="cancelPending"
+            @scrollend="resumeScrollTracking"
+            @pointerdown.passive="resumeScrollTracking"
+            @wheel.passive="resumeScrollTracking"
         >
             <ul class="about__reco-track">
                 <li
@@ -115,13 +116,12 @@ onBeforeUnmount(cancelPending);
                     class="about__reco-card"
                     :class="{ 'is-active': i === active, 'is-flipped': flipped === item.id }"
                 >
-                    <div class="about__reco-card__inner">
+                    <div class="about__reco-card__inner" @click="toggleFlip(item.id, $event)">
                         <div
                             :id="'reco-front-' + item.id"
                             class="about__reco-face about__reco-face--front"
                             :aria-hidden="flipped === item.id"
                             :inert="flipped === item.id"
-                            @click="toggleFlip(item.id)"
                         >
                             <span class="about__reco-avatar" aria-hidden="true">{{ initials(item.name) }}</span>
                             <span class="about__reco-name">{{ item.name }}</span>
@@ -130,6 +130,12 @@ onBeforeUnmount(cancelPending);
                                 <span class="about__reco-date">{{ item.date }}</span>
                                 <span class="tag tag--rqth about__reco-relation">{{ item.relation }}</span>
                             </span>
+                            <RecommendationFlipButton
+                                :label="data.controls.read"
+                                :name="item.name"
+                                :expanded="flipped === item.id"
+                                :target-id="'reco-back-' + item.id"
+                            />
                         </div>
                         <div
                             :id="'reco-back-' + item.id"
@@ -141,21 +147,17 @@ onBeforeUnmount(cancelPending);
                             <div class="about__reco-excerpt">
                                 <blockquote>« {{ item.text }} »</blockquote>
                             </div>
-                            <a class="about__reco-link link--effect" :href="data.linkedin" target="_blank" rel="noopener noreferrer">
+                            <a class="about__reco-link link--effect" :href="data.linkedin" target="_blank" rel="noopener noreferrer" @click.stop>
                                 {{ data.controls.linkedin }} <LinkSymbol />
                             </a>
+                            <RecommendationFlipButton
+                                :label="data.controls.close"
+                                :name="item.name"
+                                :expanded="flipped === item.id"
+                                :target-id="'reco-back-' + item.id"
+                            />
                         </div>
                     </div>
-                    <button
-                        type="button"
-                        class="about__reco-toggle"
-                        :aria-expanded="flipped === item.id"
-                        :aria-controls="'reco-back-' + item.id"
-                        :aria-label="(flipped === item.id ? data.controls.close : data.controls.read) + ' — ' + item.name" :title="(flipped === item.id ? data.controls.close : data.controls.read) + ' — ' + item.name"
-                        @click="toggleFlip(item.id)"
-                    >
-                        {{ flipped === item.id ? data.controls.close : data.controls.read }}
-                    </button>
                 </li>
             </ul>
         </div>

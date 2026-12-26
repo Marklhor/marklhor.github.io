@@ -21,7 +21,7 @@ function mountCarousel() {
     viewport.scrollTo = vi.fn();
     viewport.getBoundingClientRect = () => ({ left: 0 });
     wrapper.findAll(".about__reco-card").forEach((card, index) => {
-        card.element.getBoundingClientRect = () => ({ left: 8 + index * 316 });
+        card.element.getBoundingClientRect = () => ({ left: 8 + index * 316 - viewport.scrollLeft });
     });
     return wrapper;
 }
@@ -41,14 +41,37 @@ describe("Recommandations accessibles", () => {
         expect(wrapper.find(".about__reco-avatar").text()).toBe("JC");
     });
 
+    it.each(recommendations.items.map((item, index) => [index, item.name]))(
+        "retourne la fiche %i de %s au clic sur chaque face, sauf sur le lien",
+        async index => {
+            const wrapper = mountCarousel();
+            const card = wrapper.findAll(".about__reco-card")[index];
+            const toggle = card.get(".about__reco-toggle");
+            await card.get(".about__reco-avatar").trigger("click");
+            expect(toggle.attributes("aria-expanded")).toBe("true");
+            await card.get(".about__reco-link").trigger("click");
+            expect(toggle.attributes("aria-expanded")).toBe("true");
+            await card.get("blockquote").trigger("click");
+            expect(toggle.attributes("aria-expanded")).toBe("false");
+        },
+    );
+
     it("retourne une carte avec une commande indépendante du lien", async () => {
         const wrapper = mountCarousel();
         const card = wrapper.find(".about__reco-card");
-        const toggle = card.find(".about__reco-toggle");
+        const front = card.get(".about__reco-face--front");
+        const toggle = front.get("button");
         const back = card.find(".about__reco-face--back");
+        const close = back.get("button");
+        expect(toggle.text()).toBe(recommendations.controls.read);
+        expect(close.text()).toBe(recommendations.controls.close);
         expect(toggle.attributes("aria-expanded")).toBe("false");
         expect(back.attributes("aria-hidden")).toBe("true");
+        toggle.element.focus();
         await toggle.trigger("click");
+        await wrapper.vm.$nextTick();
+        expect(document.activeElement).toBe(close.element);
+        expect(front.attributes("aria-hidden")).toBe("true");
         expect(card.classes()).toContain("is-flipped");
         expect(toggle.attributes("aria-expanded")).toBe("true");
         expect(back.attributes("aria-hidden")).toBe("false");
@@ -56,7 +79,9 @@ describe("Recommandations accessibles", () => {
         expect(back.find("a").attributes("href")).toBe(recommendations.linkedin);
         expect(back.find("a").attributes("rel")).toContain("noopener");
         expect(card.find("button a").exists()).toBe(false);
-        await toggle.trigger("click");
+        await close.trigger("click");
+        await wrapper.vm.$nextTick();
+        expect(document.activeElement).toBe(toggle.element);
         expect(toggle.attributes("aria-expanded")).toBe("false");
     });
 
@@ -74,6 +99,40 @@ describe("Recommandations accessibles", () => {
         expect(arrows[1].attributes("disabled")).toBeDefined();
         await wrapper.find(".about__reco-toggle").trigger("keydown", { key: "ArrowLeft" });
         expect(wrapper.findAll(".about__reco-dot")[3].attributes("aria-pressed")).toBe("true");
+    });
+
+    it("conserve le point choisi quand plusieurs fiches partagent la butée de droite", async () => {
+        const wrapper = mountCarousel();
+        const viewport = wrapper.get(".about__reco-viewport");
+        Object.defineProperty(viewport.element, "clientWidth", { value: 1049 });
+        const dots = wrapper.findAll(".about__reco-dot");
+        const cards = wrapper.findAll(".about__reco-card");
+
+        for (const index of [1, 2, 3]) {
+            await dots[index].trigger("click");
+            for (const left of [180, 250, 251]) {
+                viewport.element.scrollLeft = left;
+                await viewport.trigger("scroll");
+            }
+            await viewport.trigger("scrollend");
+            expect(dots[index].attributes("aria-pressed")).toBe("true");
+            expect(cards[index].classes()).toContain("is-active");
+
+            viewport.element.scrollLeft = 0;
+            await viewport.trigger("scroll");
+            expect(dots[0].attributes("aria-pressed")).toBe("true");
+        }
+    });
+
+    it.each(["wheel", "pointerdown"])("rend la main au défilement manuel sur %s", async event => {
+        const wrapper = mountCarousel();
+        const viewport = wrapper.get(".about__reco-viewport");
+        const dots = wrapper.findAll(".about__reco-dot");
+        await dots[3].trigger("click");
+        await viewport.trigger(event);
+        viewport.element.scrollLeft = 316;
+        await viewport.trigger("scroll");
+        expect(dots[1].attributes("aria-pressed")).toBe("true");
     });
 
     it("utilise un défilement immédiat quand le mouvement est réduit", async () => {
