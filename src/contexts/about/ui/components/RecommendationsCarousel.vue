@@ -1,4 +1,5 @@
 <script setup>
+import LinkSymbol from "./LinkSymbol.vue";
 import { onBeforeUnmount, ref } from "vue";
 import { MarklhorActionButton } from "../../../../core/ui";
 
@@ -140,7 +141,7 @@ onBeforeUnmount(cancelPending);
                                 <blockquote>« {{ item.text }} »</blockquote>
                             </div>
                             <a class="about__reco-link link--effect" :href="data.linkedin" target="_blank" rel="noopener noreferrer">
-                                {{ data.controls.linkedin }}<span class="link-symbol" aria-hidden="true">&#x1F517;</span>
+                                {{ data.controls.linkedin }} <LinkSymbol />
                             </a>
                         </div>
                     </div>

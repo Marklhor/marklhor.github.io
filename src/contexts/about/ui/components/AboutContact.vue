@@ -1,4 +1,5 @@
 <script setup>
+import LinkSymbol from "./LinkSymbol.vue";
 defineProps({
     data: { type: Object, required: true },
 });
@@ -7,7 +8,7 @@ defineProps({
 <template>
     <p class="about__contact reveal">
         <a class="link--effect" :href="data.href" target="_blank" rel="noopener noreferrer">
-            {{ data.text }}<span class="link-symbol" aria-hidden="true">&#x1F517;</span>
+            {{ data.text }} <LinkSymbol />
         </a>
     </p>
 </template>

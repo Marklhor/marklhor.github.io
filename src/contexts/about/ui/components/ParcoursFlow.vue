@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 import StoryChapter from "./StoryChapter.vue";
+import LinkSymbol from "./LinkSymbol.vue";
 import { arcLengthAtY, buildFlowGeometry, firstLineCenter, markerCenterOutsideCard } from "../composables/flowGeometry";
 
 /* ==========================================================================
@@ -185,7 +186,7 @@ onBeforeUnmount(() => {
                     </h3>
                     <p v-for="(line, li) in item.data.lines" :key="li" class="flow__milestone-line">
                         <a v-if="item.data.rncpHref && line.includes('RNCP')" class="link--effect" :href="item.data.rncpHref" target="_blank" rel="noopener noreferrer">
-                            {{ line }} <span class="link-symbol" aria-hidden="true">&#x1F517;</span>
+                            {{ line }} <LinkSymbol />
                         </a>
                         <template v-else>{{ line }}</template>
                     </p>

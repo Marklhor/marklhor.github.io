@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue";
+import LinkSymbol from "./LinkSymbol.vue";
 import { useTimelineProgress } from "../composables/useTimelineProgress";
 
 /* Timeline verticale du parcours (aside de la page à propos).
@@ -22,13 +23,13 @@ useTimelineProgress(timelineRef);
             <div class="timeline__data">
                 <p :class="item.type">
                     <a v-if="item.href" class="link--effect" :href="item.href" target="_blank" rel="noopener">
-                        {{ item.title }} <span class="link-symbol">&#x1F517;</span>
+                        {{ item.title }} <LinkSymbol />
                     </a>
                     <template v-else>{{ item.title }}</template>
                 </p>
                 <p v-for="(line, j) in item.lines" :key="j" :class="{ italic: /^\d{4}/.test(line) || /\d{4}-\d{4}/.test(line) }">
                     <a v-if="item.rncpHref && line.includes('RNCP')" class="link--effect" :href="item.rncpHref" target="_blank" rel="noopener">
-                        {{ line }} <span class="link-symbol">&#x1F517;</span>
+                        {{ line }} <LinkSymbol />
                     </a>
                     <template v-else>{{ line }}</template>
                 </p>
