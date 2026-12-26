@@ -55,6 +55,15 @@ try {
                     ]);
                 });
                 const rest = await read();
+                if (route === "/") {
+                    await page.waitForFunction(() => {
+                        const [action, footer, theme] = [".home__cta .btn-more", ".home-footer__toggle", ".theme-toggle"]
+                            .map(selector => document.querySelector(selector).getBoundingClientRect());
+                        return action.right <= footer.left && footer.right <= theme.left
+                            && [action, footer].every(box => Math.abs(box.top - theme.top) <= 1
+                                && Math.abs(box.bottom - theme.bottom) <= 1);
+                    }, null, { timeout: 5000 });
+                }
                 if (route === "/mon-parcours") {
                     const layout = await button.evaluate(element => {
                         const label = element.querySelector(".about__navigation-label");

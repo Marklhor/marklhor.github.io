@@ -286,6 +286,16 @@
     font-style: normal;
 }
 
+/* Les commandes flottantes dessinent elles-mêmes leur état d’appui. */
+@media (max-width: 699px), (pointer: coarse) {
+    .theme-toggle,
+    .back-to-top,
+    .home-footer__toggle {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
 .btn-more--icon {
     justify-content: center;
     width: var(--round-control-size);

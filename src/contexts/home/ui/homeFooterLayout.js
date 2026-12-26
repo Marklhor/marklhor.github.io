@@ -13,12 +13,15 @@ function measure({ root, toggle, expanded }) {
     const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const pitch = document.querySelector(".home__pitch");
     const action = document.querySelector(".home__cta");
+    const article = document.querySelector(".home__article");
+    const bottomInset = article ? parseFloat(getComputedStyle(article).paddingBottom) || 0 : 0;
+    const actionLimit = window.innerHeight - bottomInset;
     const normalBottom = Math.max(...[pitch, action].filter(Boolean).map(
         (element) => element.getBoundingClientRect().bottom + window.scrollY,
     ));
     // On wide, low screens, keep the scene in place and use the space beneath it.
     const compactLayout = document.documentElement.clientWidth >= 1200 && window.innerHeight <= 700
-        && normalBottom > window.innerHeight + 1 && stageBottom <= window.innerHeight - 4.25 * rootSize
+        && normalBottom > actionLimit + 1 && stageBottom <= window.innerHeight - 4.25 * rootSize
         && (window.visualViewport?.scale ?? 1) <= 1.01;
     const content = [...document.querySelectorAll(compactLayout
         ? ".home__identity, .home__hero .skills-stage"
@@ -33,17 +36,17 @@ function measure({ root, toggle, expanded }) {
     })();
     const fitsViewport = (window.visualViewport?.scale ?? 1) <= 1.01 && compactFits && content.every((element) => {
         const bounds = element.getBoundingClientRect();
-        return bounds.top + window.scrollY >= -1 && bounds.bottom + window.scrollY <= window.innerHeight + 1;
+        const limit = element === compactAction ? actionLimit : window.innerHeight;
+        return bounds.top + window.scrollY >= -1 && bounds.bottom + window.scrollY <= limit + 1;
     });
     let placeAtSide = false;
     if (compactAction) {
         const bounds = compactAction.getBoundingClientRect();
         const button = toggle.getBoundingClientRect();
         const left = (document.documentElement.clientWidth - button.width) / 2;
-        const top = window.innerHeight - safeBottom - rootSize * 1.25 - button.height;
+        // Le lien rejoint la rangée au bas du document, même si la page défile.
         placeAtSide = !compactLayout && document.documentElement.clientWidth < 900
-            && bounds.left < left + button.width && bounds.right > left
-            && bounds.top + window.scrollY < top + button.height && bounds.bottom + window.scrollY > top;
+            && bounds.left < left + button.width && bounds.right + 0.5 * rootSize > left;
     }
     return { availableHeight: Math.max(0, Math.floor(room)), compactLayout, fitsViewport, placeAtSide };
 }

@@ -544,11 +544,6 @@ onBeforeUnmount(() => {
     .home-footer:has(.home-footer__toggle[aria-expanded="true"])::before {
         opacity: 1;
     }
-
-    .home-footer__toggle {
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-    }
 }
 
 /* Slide a fully laid-out panel, clipping its lower edge above the controls. */
