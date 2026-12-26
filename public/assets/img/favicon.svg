@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Marklhor — Cube en orbite</title>
+  <style>
+    @media (max-width: 24px) {
+      #satellite { display: none }
+      #orbit { stroke-width: 4 }
+      #gap { stroke-width: 8 }
+    }
+  </style>
+  <rect width="64" height="64" rx="15" fill="#14161a"/>
+  <path d="M32 10 50 20 32 30 14 20Z" fill="#ff9a50"/>
+  <path d="M13 22 31 32V54L13 43Z" fill="#f77118"/>
+  <path d="M51 22 33 32V54L51 43Z" fill="#4dc3fa"/>
+  <defs>
+    <path id="arc" d="M9 38C-5 60 35 45 52 29Q56 25 57 22"/>
+  </defs>
+  <g stroke-linecap="round">
+    <use href="#arc" id="gap" stroke="#14161a" stroke-width="6.5"/>
+    <use href="#arc" id="orbit" stroke="#f3f8ff" stroke-width="3"/>
+  </g>
+  <circle id="satellite" cx="54" cy="12" r="3.5" fill="#4dc3fa"/>
+</svg>
