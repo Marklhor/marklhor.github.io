@@ -1,5 +1,5 @@
 <script setup>
-import { BackToTop, MarklhorActionButton, useReveal } from "../../../../core/ui";
+import { BackToTop, MarklhorActionButton, useReveal, vFirstScreen } from "../../../../core/ui";
 import { cv } from "../../domain/cv.content.js";
 import CvMotionMark from "../components/CvMotionMark.vue";
 
@@ -7,31 +7,30 @@ useReveal(".cv-page .reveal");
 </script>
 
 <template>
-    <article class="cv-page" aria-labelledby="cv-title">
+    <article v-first-screen class="cv-page" aria-labelledby="cv-title">
         <header class="cv-page__header">
             <div class="cv-page__intro">
-                <p class="cv-page__eyebrow">CV professionnel</p>
-                <h1 id="cv-title">{{ cv.name }}</h1>
-                <p class="cv-page__role">{{ cv.role }}</p>
-                <p class="cv-page__contact">
+                <h1 id="cv-title">{{ cv.title }}</h1>
+                <p data-keep-whole class="cv-page__role">{{ cv.role }}</p>
+                <p data-keep-whole class="cv-page__contact">
                     <span>{{ cv.location }}</span>
                     <a :href="cv.linkedin">{{ cv.linkedinLabel }}</a>
                 </p>
-                <div class="cv-page__actions">
+                <div data-keep-whole class="cv-page__actions">
                     <MarklhorActionButton :href="cv.pdf" :title="cv.downloadLabel" download="Patrick-Nardi-CV.pdf" direction="down">{{ cv.downloadLabel }}</MarklhorActionButton>
                     <MarklhorActionButton to="/mon-parcours" title="Découvrir mon parcours">Découvrir mon parcours</MarklhorActionButton>
                 </div>
             </div>
-            <CvMotionMark :data="cv.motion" />
+            <CvMotionMark data-keep-whole :data="cv.motion" />
         </header>
 
-        <section class="cv-page__section reveal" aria-labelledby="cv-profile">
+        <section data-keep-whole class="cv-page__section reveal" aria-labelledby="cv-profile">
             <h2 id="cv-profile">{{ cv.profileTitle }}</h2>
             <p>{{ cv.profile }}</p>
         </section>
         <section class="cv-page__section" aria-labelledby="cv-skills">
-            <h2 id="cv-skills">{{ cv.skillsTitle }}</h2>
-            <div class="cv-page__skills">
+            <h2 data-keep-whole id="cv-skills">{{ cv.skillsTitle }}</h2>
+            <div data-keep-rows class="cv-page__skills">
                 <article v-for="group in cv.skills" :key="group.title" class="cv-page__skill-group reveal">
                     <h3>{{ group.title }}</h3>
                     <ul class="cv-page__tags">
@@ -41,8 +40,8 @@ useReveal(".cv-page .reveal");
             </div>
         </section>
         <section class="cv-page__section" aria-labelledby="cv-experience">
-            <h2 id="cv-experience">{{ cv.experienceTitle }}</h2>
-            <div class="cv-page__history">
+            <h2 data-keep-whole id="cv-experience">{{ cv.experienceTitle }}</h2>
+            <div data-keep-rows class="cv-page__history">
                 <article v-for="job in cv.experiences" :key="job.title" class="cv-page__job reveal">
                     <p class="cv-page__period">{{ job.period }}</p>
                     <h3>{{ job.title }}</h3>
@@ -53,8 +52,8 @@ useReveal(".cv-page .reveal");
             </div>
         </section>
         <section class="cv-page__section" aria-labelledby="cv-education">
-            <h2 id="cv-education">{{ cv.educationTitle }}</h2>
-            <div class="cv-page__education">
+            <h2 data-keep-whole id="cv-education">{{ cv.educationTitle }}</h2>
+            <div data-keep-rows class="cv-page__education">
                 <article v-for="item in cv.education" :key="item.period" class="reveal">
                     <p class="cv-page__period">{{ item.period }}</p>
                     <h3>{{ item.title }}</h3>
@@ -83,9 +82,7 @@ useReveal(".cv-page .reveal");
     border-bottom: 1px solid var(--color-border);
 }
 .cv-page__intro { min-width: 0; }
-.cv-page__eyebrow, .cv-page__period { color: var(--color-accent-2); font-family: var(--font-code); }
-.cv-page__eyebrow { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.cv-page__eyebrow::before { content: "/// "; color: var(--color-accent); }
+.cv-page__period { color: var(--color-accent-2); font-family: var(--font-code); }
 .cv-page :where(h1, h2, h3, p) { margin: 0; }
 .cv-page :where(p) { font-size: inherit; font-weight: inherit; }
 .cv-page h1 {
@@ -161,7 +158,10 @@ html.js .cv-page .reveal.is-visible { transform: none; }
 .cv-page__job li + li { margin-top: 0.2rem; }
 .cv-page__education h3 { margin-top: 0.3rem; }
 @media (min-width: 48rem) {
-    .cv-page__header { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr); }
+    .cv-page__header {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+        align-items: start;
+    }
     .cv-page__skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cv-page__education { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

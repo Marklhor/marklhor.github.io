@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { ReportLink } from "../../../../core/ui";
+import { ReportLink, vFirstScreen } from "../../../../core/ui";
 import { catalogue, filterRepositories, githubAccounts, githubDomains, githubPage as copy, repositories } from "../../domain/github.content.js";
 
 const route = useRoute();
@@ -44,24 +44,24 @@ function domainLabel(id) {
 </script>
 
 <template>
-    <article class="github-page" aria-labelledby="github-title">
+    <article v-first-screen class="github-page" aria-labelledby="github-title">
         <header class="github-page__header">
             <h1 id="github-title">{{ copy.title }}</h1>
-            <p>{{ copy.introduction }}</p>
+            <p data-keep-whole>{{ copy.introduction }}</p>
         </header>
 
-        <nav class="github-page__spaces" :aria-label="copy.accountLabel">
+        <nav data-keep-whole class="github-page__spaces" :aria-label="copy.accountLabel">
             <a v-for="space in githubAccounts" :key="space.id" :href="space.url"
                 target="_blank" rel="noopener noreferrer" :aria-label="copy.profileAction + ' ' + space.label + ' · ' + copy.externalLabel">
                 {{ space.label }} <span aria-hidden="true">↗</span>
             </a>
         </nav>
 
-        <section v-if="project" class="github-page__selection">
+        <section v-if="project" data-keep-whole class="github-page__selection">
             <p>{{ copy.selectedLabel }} · {{ project }}</p>
             <button type="button" class="github-page__control" @click="resetFilters" :title="copy.clearSelection">{{ copy.clearSelection }}</button>
         </section>
-        <section v-else class="github-page__filters">
+        <section v-else data-keep-whole class="github-page__filters">
             <fieldset v-if="availableDomains.length">
                 <legend>{{ copy.domainLabel }}</legend>
                 <div class="github-page__domains">
@@ -93,8 +93,8 @@ function domainLabel(id) {
             </div>
         </section>
 
-        <p class="github-page__count" role="status">{{ copy.resultLabel }} · {{ filtered.length }}</p>
-        <div v-if="visible.length" class="github-page__grid">
+        <p data-keep-whole class="github-page__count" role="status">{{ copy.resultLabel }} · {{ filtered.length }}</p>
+        <div v-if="visible.length" data-keep-rows class="github-page__grid">
             <article v-for="repo in visible" :key="repo.id" class="github-page__card">
                 <div class="github-page__tags">
                     <span>{{ domainLabel(repo.domain) }}</span>

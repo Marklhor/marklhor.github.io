@@ -3,6 +3,8 @@
    composants transverses + composables réutilisables par tous les contextes.
    ========================================================================== */
 
+export { vFirstScreen } from "./directives/firstScreen";
+
 /* Composants */
 export { default as ReportLink } from "./components/ReportLink.vue";
 export { default as MarklhorActionButton } from "./components/MarklhorActionButton.vue";

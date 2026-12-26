@@ -16,7 +16,8 @@ describe("CV public", () => {
 
     it("présente les rubriques, expériences et le téléchargement sans courriel", () => {
         const page = mount(CvPage, { global: { stubs: { RouterLink: true } } });
-        expect(page.get("h1").text()).toBe(cv.name);
+        expect(page.get("h1").text()).toBe("CV professionnel");
+        expect(page.text()).not.toContain("Patrick Nardi");
         expect(page.findAll("section")).toHaveLength(4);
         expect(page.findAll(".cv-page__job")).toHaveLength(5);
         expect(page.findAll(".cv-page__education article")).toHaveLength(3);

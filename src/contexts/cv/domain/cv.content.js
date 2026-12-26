@@ -1,6 +1,6 @@
 // Public CV content. Keep private contact details out of the web bundle and PDF.
 export const cv = {
-    name: "Patrick Nardi",
+    title: "CV professionnel",
     role: "Chef de projets industriels · Acquisition, méthodes et digitalisation",
     location: "Marseille",
     linkedin: "https://www.linkedin.com/in/patricknardidev/",

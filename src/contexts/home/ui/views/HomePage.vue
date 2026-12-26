@@ -3,7 +3,7 @@
 const homePlayback = { state: "playing" };
 </script>
 <script setup>
-import { MarklhorActionButton, SiteIdentity } from "../../../../core/ui";
+import { MarklhorActionButton, SiteIdentity, vFirstScreen } from "../../../../core/ui";
 import { site } from "../../../../core/domain";
 import TechIconList from "../components/TechIconList.vue";
 import CompetencyMark from "../components/CompetencyMark.vue";
@@ -13,7 +13,7 @@ import "../home.css";
 </script>
 
 <template>
-    <section class="home__hero">
+    <section v-first-screen class="home__hero">
         <article class="home__article">
 
             <!-- Identité et sous-titre propres à Home. -->
@@ -45,14 +45,14 @@ import "../home.css";
                 </template>
             </SiteIdentity>
 
-            <TechIconList :icons="techIcons" :preference="homePlayback" />
+            <TechIconList data-keep-whole :icons="techIcons" :preference="homePlayback" />
 
-            <div class="bubble bubble--orange home__pitch">
+            <div data-keep-whole class="bubble bubble--orange home__pitch">
                 <p class="home__pitch-text">{{ pitch }}</p>
                 <p class="home__pitch-text home__pitch-reserve" aria-hidden="true">{{ pitch }}</p>
             </div>
 
-            <div class="home__cta">
+            <div data-keep-whole data-control-row class="home__cta">
                 <MarklhorActionButton to="/mon-parcours" :title="homePresentation.action + ' ' + homePresentation.subject">
                     {{ homePresentation.action }} <em>{{ homePresentation.subject }}</em>
                 </MarklhorActionButton>

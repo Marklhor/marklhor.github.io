@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, watch } from "vue";
-import { BackToTop, useMediaQuery, useReveal } from "../../../../core/ui";
+import { BackToTop, useMediaQuery, useReveal, vFirstScreen } from "../../../../core/ui";
 import AboutNavigation from "../components/AboutNavigation.vue";
 import AboutContact from "../components/AboutContact.vue";
 import AboutCourseSite from "../components/AboutCourseSite.vue";
@@ -39,7 +39,7 @@ const parcoursFlow = mergeParcoursByDate(chapters, timeline);
 </script>
 
 <template>
-    <div class="about">
+    <div v-first-screen class="about">
         <!-- Introduction -->
         <section class="about__intro" aria-labelledby="about-title">
             <header class="about__intro-header">
@@ -47,7 +47,7 @@ const parcoursFlow = mergeParcoursByDate(chapters, timeline);
                 <FibonacciMark :data="fibonacciIdentity" />
             </header>
 
-            <div class="about__lead">
+            <div data-keep-rows class="about__lead">
                 <p class="about__lead-intro">{{ intro.paragraphs[0] }}</p>
 
                 <div class="img-row img-row--grid">

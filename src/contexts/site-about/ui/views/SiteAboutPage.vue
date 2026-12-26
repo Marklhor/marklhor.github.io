@@ -1,16 +1,16 @@
 <script setup>
-import { MarklhorActionButton } from "../../../../core/ui";
+import { MarklhorActionButton, vFirstScreen } from "../../../../core/ui";
 import { siteAbout } from "../../domain/about.content.js";
 </script>
 
 <template>
-    <article class="site-about" aria-labelledby="site-about-title">
+    <article v-first-screen class="site-about" aria-labelledby="site-about-title">
         <header class="site-about__header">
             <h1 id="site-about-title">{{ siteAbout.title }}</h1>
-            <p class="site-about__lead">{{ siteAbout.introduction }}</p>
+            <p data-keep-whole class="site-about__lead">{{ siteAbout.introduction }}</p>
         </header>
 
-        <div class="site-about__principles">
+        <div data-keep-rows class="site-about__principles">
             <section v-for="principle in siteAbout.principles" :key="principle.id"
                 class="site-about__principle" :aria-labelledby="'about-' + principle.id">
                 <h2 :id="'about-' + principle.id">
@@ -21,12 +21,12 @@ import { siteAbout } from "../../domain/about.content.js";
             </section>
         </div>
 
-        <section class="site-about__signature" aria-labelledby="site-about-signature">
+        <section data-keep-whole class="site-about__signature" aria-labelledby="site-about-signature">
             <h2 id="site-about-signature">{{ siteAbout.signatureInfo.title }}</h2>
             <p>{{ siteAbout.signatureInfo.text }}</p>
         </section>
 
-        <div class="site-about__actions">
+        <div data-keep-whole class="site-about__actions">
             <MarklhorActionButton v-for="action in siteAbout.actions" :key="action.label"
                 :to="action.to" :href="action.href" :title="action.label">
                 {{ action.label }}
