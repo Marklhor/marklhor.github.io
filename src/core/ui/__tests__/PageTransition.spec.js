@@ -10,16 +10,22 @@ function mountTransition(reduced = false) {
     }));
     wrapper = mount(PageTransition);
     const layer = document.querySelector(".page-transition");
-    const fade = Promise.withResolvers();
-    const motion = {
-        finished: fade.promise, playbackRate: 1, play: vi.fn(),
-        cancel: () => fade.reject(new DOMException("Cancelled", "AbortError")),
-    };
-    layer.animate = vi.fn(() => motion);
+    const motion = { currentTime: 0, cancel: vi.fn() };
+    const markers = [];
+    layer.animate = vi.fn(frames => {
+        if (frames.length) return motion;
+        const gate = Promise.withResolvers();
+        const marker = {
+            finished: gate.promise, resolve: gate.resolve,
+            cancel: () => gate.reject(new DOMException("Cancelled", "AbortError")),
+        };
+        markers.push(marker);
+        return marker;
+    });
     for (const part of layer.querySelectorAll("[data-start]")) {
-        part.animate = () => ({ ...motion, play: vi.fn() });
+        part.animate = () => ({ ...motion });
     }
-    return { layer, motion, fade };
+    return { layer, motion, markers };
 }
 
 afterEach(() => {
@@ -34,15 +40,31 @@ describe("Transition entre pages", () => {
         expect(layer.animate).not.toHaveBeenCalled();
     });
 
-    it("ne disperse les cubes qu’une fois pour deux navigations simultanées", async () => {
-        const { layer, motion, fade } = mountTransition();
+    it("conserve un seul fondu continu de 987 ms pendant la bascule de page", async () => {
+        const { layer, motion, markers } = mountTransition();
         const first = wrapper.vm.cover();
         const second = wrapper.vm.cover();
-        expect(layer.animate).toHaveBeenCalledTimes(1);
-        expect(layer.animate.mock.calls[0][1].duration * 2).toBe(987);
-        fade.resolve();
+        expect(second).toBe(first);
+        expect(layer.animate.mock.calls[0][1]).toMatchObject({
+            duration: 493.5, iterations: 2, direction: "alternate",
+        });
+        expect(markers).toHaveLength(1);
+        markers[0].resolve();
         await Promise.all([first, second]);
-        expect(motion.playbackRate).toBe(-1);
-        expect(motion.play).toHaveBeenCalledTimes(1);
+        expect(layer.animate.mock.calls.filter(([frames]) => frames.length)).toHaveLength(1);
+        expect(motion.cancel).not.toHaveBeenCalled();
+    });
+
+    it("reprend au point symétrique si la navigation interrompt la dispersion", async () => {
+        const { motion, markers } = mountTransition();
+        const first = wrapper.vm.cover();
+        markers[0].resolve();
+        await first;
+        motion.currentTime = 700;
+        const next = wrapper.vm.cover();
+        expect(motion.currentTime).toBe(287);
+        expect(markers[1].currentTime).toBe(287);
+        markers[1].resolve();
+        await next;
     });
 });

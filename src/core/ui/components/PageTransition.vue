@@ -21,10 +21,11 @@ const satellites = [
     { x: 78, y: 70, scale: 0.25 },
 ];
 let motions = [];
-let pendingCover = null;
+let midpoint = null;
 
 function stop() {
-    pendingCover = null;
+    midpoint?.marker.cancel();
+    midpoint = null;
     for (const motion of motions) motion.cancel();
     motions = [];
 }
@@ -34,7 +35,8 @@ onBeforeUnmount(stop);
 
 function createMotions() {
     const easing = globalThis.CSS?.supports?.("animation-timing-function", rhythm) ? rhythm : "ease-in-out";
-    const options = { duration: halfDuration, easing, fill: "both" };
+    // Un seul mouvement aller-retour : aucune relance du calque au changement de page.
+    const options = { duration: halfDuration, easing, iterations: 2, direction: "alternate", fill: "both" };
     const root = layer.value;
     // Le palier opaque masque le changement de page et la restauration du défilement.
     const fade = root.animate([{ opacity: 0 }, { opacity: 1, offset: 0.82 }, { opacity: 1 }], options);
@@ -50,31 +52,30 @@ function createMotions() {
 function cover() {
     if (reducedMotion.value || document.hidden || !layer.value?.animate) return;
     // Plusieurs gardes peuvent attendre le même point de bascule.
-    if (pendingCover) return pendingCover;
+    if (midpoint) return midpoint.ready;
     if (!motions.length) {
         motions = createMotions();
-    } else {
-        // Repartir de la position courante si les cubes se dispersent encore.
-        for (const motion of motions) {
-            motion.playbackRate = 1;
-            motion.play();
-        }
-    }
-    const [fade] = motions;
-    pendingCover = fade.finished.then(() => {
-        if (fade !== motions[0]) return;
-        pendingCover = null;
-        for (const motion of motions) {
-            motion.playbackRate = -1;
-            motion.play();
-        }
+        const [fade] = motions;
         fade.onfinish = () => {
-            if (fade === motions[0] && !pendingCover && fade.currentTime === 0) stop();
+            if (motions[0] === fade && fade.playState === "finished") stop();
         };
-    }).catch(error => {
-        if (error.name !== "AbortError") throw error;
+    } else {
+        // Revenir au point symétrique sans saut si une navigation interrompt la dispersion.
+        const elapsed = Math.max(0, 2 * halfDuration - motions[0].currentTime);
+        for (const motion of motions) motion.currentTime = elapsed;
+    }
+    // Ce repère suit l'horloge du navigateur sans modifier l'opacité ni le SVG.
+    const marker = layer.value.animate([], { duration: halfDuration });
+    if (motions[0].currentTime > 0) marker.currentTime = motions[0].currentTime;
+    const ready = marker.finished.catch(ignoreCancellation).finally(() => {
+        if (midpoint?.marker === marker) midpoint = null;
     });
-    return pendingCover;
+    midpoint = { marker, ready };
+    return ready;
+}
+
+function ignoreCancellation(error) {
+    if (error.name !== "AbortError") throw error;
 }
 
 defineExpose({ cover });
@@ -125,7 +126,18 @@ defineExpose({ cover });
     overflow: visible;
 }
 
+/* La barre d'adresse mobile peut revenir pendant la restauration du défilement. */
+@media (pointer: coarse) {
+    .page-transition svg {
+        position: absolute;
+        bottom: 50svh;
+        translate: 0 50%;
+        width: 42svmin;
+    }
+}
+
 .page-transition [data-start] {
-    transform-origin: center;
+    /* Le viewBox est centré sur l'origine du dessin. */
+    transform-origin: 0 0;
 }
 </style>
