@@ -32,6 +32,17 @@ try {
                 await button.waitFor({ state: "visible" });
                 await button.scrollIntoViewIfNeeded();
 
+                if (engine === "chrome" && route === "/mon-parcours" && width < 700) {
+                    for (const selector of [".theme-toggle", ".back-to-top", ".home-footer__toggle"]) {
+                        const control = page.locator(selector);
+                        await control.waitFor({ state: "attached" });
+                        const highlights = await control.evaluate(element =>
+                            [element, element.querySelector("svg")].map(node => getComputedStyle(node).webkitTapHighlightColor));
+                        assert.deepEqual(highlights, ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"],
+                            `Unexpected tap highlight on ${selector} at ${width}px`);
+                    }
+                }
+
                 const read = () => button.evaluate(element => {
                     const box = element.getBoundingClientRect();
                     const text = element.querySelector(".btn-more__text").getBoundingClientRect();
