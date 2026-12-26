@@ -40,6 +40,18 @@ describe("MarklhorActionButton partagé", () => {
         pause.unmount();
     });
 
+    it("réserve la barre au chevron qui la demande et conserve le contour partagé", async () => {
+        const wrapper = mount(MarklhorActionButton, { props: { direction: "up" } });
+        expect(wrapper.find(".btn-more__end-bar").exists()).toBe(false);
+        await wrapper.setProps({ endBar: true });
+        expect(wrapper.get(".btn-more__end-bar").attributes("d")).toBe(actionButtonGeometry.endBar);
+        expect(wrapper.get(".btn-more__arrow").attributes("d")).toBe(actionButtonGeometry.chevronBeforeBar);
+        expect(wrapper.get(".btn-more__contour").attributes("d")).toBe(actionButtonGeometry.restContour);
+        await wrapper.setProps({ symbol: "pause" });
+        expect(wrapper.find(".btn-more__end-bar").exists()).toBe(false);
+        wrapper.unmount();
+    });
+
     it("centre le chevron au repos sur son axe", () => {
         const points = actionButtonGeometry.chevron.match(/\d+(?:\.\d+)?/g).map(Number);
         const [startX, startY, tipX, tipY, endX, endY] = points;

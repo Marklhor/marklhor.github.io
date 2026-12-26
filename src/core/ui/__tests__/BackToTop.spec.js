@@ -108,6 +108,7 @@ describe("core/ui/components/BackToTop — repris du site B", () => {
         expect(btn.attributes("aria-label")).toBe(site.backToTop.label);
         expect(btn.attributes("title")).toBe(site.backToTop.label);
         expect(btn.attributes("data-direction")).toBe("up");
+        expect(btn.find(".btn-more__end-bar").exists()).toBe(true);
         expect(btn.classes()).toContain("btn-more--icon");
         expect(btn.get(".btn-more__circle").attributes("aria-hidden")).toBe("true");
         wrapper.unmount();

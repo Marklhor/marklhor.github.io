@@ -226,15 +226,23 @@
     display: none;
 }
 
-.btn-more[data-symbol="chevron"] .btn-more__arrow {
-    opacity: var(--action-inner-opacity);
-    transform: translateX(var(--action-inner-shift));
+.btn-more[data-symbol="chevron"] :is(.btn-more__arrow, .btn-more__end-bar) {
     transition: transform var(--action-contour-duration, var(--action-motion-duration)) var(--action-motion-easing),
         opacity var(--action-contour-duration, var(--action-motion-duration)) var(--action-motion-easing),
         stroke-width var(--action-motion-duration) var(--action-motion-easing);
 }
 
-.btn-more .btn-more__circle[data-turning="true"] .btn-more__arrow {
+.btn-more[data-symbol="chevron"] .btn-more__arrow {
+    opacity: var(--action-inner-opacity);
+    transform: translateX(var(--action-inner-shift));
+}
+
+/* La barre suit le chevron sur 1 px et reste visible dans la goutte. */
+.btn-more .btn-more__end-bar {
+    transform: translateX(calc(var(--action-inner-shift) / 5));
+}
+
+.btn-more .btn-more__circle[data-turning="true"] :is(.btn-more__arrow, .btn-more__end-bar) {
     opacity: 1;
     transform: translateX(0);
 }
@@ -344,7 +352,7 @@
     .btn-more,
     .btn-more::before,
     .btn-more .btn-more__circle,
-    .btn-more .btn-more__graphic :is(.btn-more__contour, .btn-more__arrow) { transition: none; }
+    .btn-more .btn-more__graphic :is(.btn-more__contour, .btn-more__arrow, .btn-more__end-bar) { transition: none; }
 }
 
 @media (forced-colors: active) {

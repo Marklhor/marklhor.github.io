@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 import { actionButtonGeometry, actionButtonDirectionAngle, actionButtonRotationDelta } from "../actionButtonGeometry.js";
 
@@ -20,10 +20,15 @@ const props = defineProps({
     },
     animated: { type: Boolean, default: true },
     extended: { type: Boolean, default: false },
+    endBar: { type: Boolean, default: false },
     iconOnly: { type: Boolean, default: false },
     type: { type: String, default: "button" },
 });
 
+const hasEndBar = computed(() => props.symbol === "chevron" && props.endBar);
+const innerPath = computed(() => hasEndBar.value
+    ? actionButtonGeometry.chevronBeforeBar
+    : actionButtonGeometry[props.symbol]);
 const rotation = ref(actionButtonDirectionAngle(props.direction));
 const turning = ref(false);
 // Touch browsers can defer :active until release. Track contact without
@@ -120,10 +125,8 @@ onBeforeUnmount(clearTurnTimers);
                     class="btn-more__contour-fallback"
                     :d="actionButtonGeometry.openContour"
                 />
-                <path
-                    class="btn-more__arrow"
-                    :d="symbol === 'pause' ? actionButtonGeometry.pause : actionButtonGeometry.chevron"
-                />
+                <path class="btn-more__arrow" :d="innerPath" />
+                <path v-if="hasEndBar" class="btn-more__end-bar" :d="actionButtonGeometry.endBar" />
             </svg>
         </span>
         <span v-if="!iconOnly" class="btn-more__text"><slot /></span>

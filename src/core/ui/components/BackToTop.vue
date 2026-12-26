@@ -1,6 +1,4 @@
 <script setup>
-/* Bouton « remonter en haut de la page » (visuel + comportement repris du
-   site B). Monté uniquement par la page à propos. */
 import { useBackToTop } from "../composables/useBackToTop";
 
 import { site } from "../../domain";
@@ -14,13 +12,14 @@ const { showBackToTop, backToTop } = useBackToTop({ trackScroll: !props.inline }
 </script>
 
 <template>
-    <MarklhorActionButton v-if="inline" :title="site.backToTop.label" class="back-to-top-inline" direction="up" @click="backToTop">
+    <MarklhorActionButton v-if="inline" :title="site.backToTop.label" class="back-to-top-inline" direction="up" end-bar @click="backToTop">
         {{ site.backToTop.text }}
     </MarklhorActionButton>
     <MarklhorActionButton
         v-else-if="showBackToTop"
         class="back-to-top"
         direction="up"
+        end-bar
         icon-only
         :aria-label="site.backToTop.label"
         :title="site.backToTop.label"

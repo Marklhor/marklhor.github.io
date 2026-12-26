@@ -59,5 +59,7 @@ export const actionButtonGeometry = Object.freeze({
     restContourCss: cssPath(restContour),
     openContourCss: cssPath(openContour),
     chevron: "M 12 12 L 20 16 L 12 20",
+    chevronBeforeBar: "M 12 12 L 19 16 L 12 20",
+    endBar: "M 22 12.5 V 19.5",
     pause: "M 13 12 V 20 M 19 12 V 20",
 });
