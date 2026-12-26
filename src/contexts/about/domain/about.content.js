@@ -237,7 +237,7 @@ export const recommendations = {
             name: "Davy Blavette",
             role: "Architecte informatique",
             date: "11 avril 2021",
-            relation: "manager direct de Patrick",
+            relation: "formateur de Patrick à 2ISA",
             text: "Patrick est très professionnel et n’hésite pas à approfondir les concepts. Curieux, réfléchi et persévérant, il a su démontrer de bonnes qualités d’analyse pour mener à bien des projets informatiques.",
         },
     ],
