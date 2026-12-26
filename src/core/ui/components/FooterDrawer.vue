@@ -288,7 +288,7 @@ onBeforeUnmount(() => {
             ref="toggleButton"
             class="home-footer__toggle"
             icon-only
-            :class="{ 'home-footer__toggle--moving': closing || (expanded && !settledOpen) }"
+            :extended="closing || (expanded && !settledOpen)"
             :direction="settledOpen ? 'down' : 'up'"
             :aria-expanded="expanded"
             aria-controls="home-footer-content"
@@ -468,15 +468,6 @@ onBeforeUnmount(() => {
     pointer-events: auto;
 }
 
-/* Keep the tip extended even when the pointer has left the button. */
-.home-footer__toggle--moving :deep(.btn-more__graphic) {
-    --action-contour-current: var(--action-contour-open);
-    --action-inner-opacity: 0;
-    --action-inner-shift: 5px;
-    --action-contour-rest-display: none;
-    --action-contour-open-display: inline;
-}
-
 .home-footer--flow {
     position: relative;
     inset: auto;
@@ -557,12 +548,6 @@ onBeforeUnmount(() => {
     .home-footer__toggle {
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
-    }
-}
-
-@media (hover: none) {
-    .home-footer .home-footer__toggle:hover:not(:active, :focus-visible) {
-        --action-border-color: var(--color-border);
     }
 }
 

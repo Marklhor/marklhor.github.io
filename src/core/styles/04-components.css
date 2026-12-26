@@ -209,7 +209,7 @@
     height: 160%;
     background: none;
     fill: none;
-    stroke: var(--color-accent);
+    stroke: var(--action-ink, var(--color-accent));
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: none;
@@ -265,7 +265,7 @@
     min-width: 0;
     overflow-wrap: anywhere;
     hyphens: auto;
-    color: var(--color-text);
+    color: var(--action-ink, var(--color-text));
     font-family: var(--font-body);
     font-size: 0.95rem;
     font-weight: 600;
@@ -296,10 +296,9 @@
     outline-offset: 3px;
 }
 
-.btn-more:focus-visible,
-.btn-more:active:not(:disabled),
-.btn-more:not(:disabled):hover {
+.btn-more:is(:focus-visible, :active, [data-touching]):not(:disabled) {
     --action-border-color: var(--color-accent);
+    --action-stroke: min(0.125rem, 2px);
 }
 
 .btn-more:disabled {
@@ -307,9 +306,8 @@
     cursor: default;
 }
 
-.btn-more:is(:focus-visible, :active):not(:disabled) { --action-stroke: min(0.125rem, 2px); }
-/* One state drives the outline and inner chevron in every direction. */
-.btn-more[data-symbol="chevron"]:not([data-animated="false"]):is(:focus-visible, :active):not(:disabled) .btn-more__graphic {
+/* The drawer can hold the tip out while it moves, independently of contact. */
+.btn-more[data-symbol="chevron"]:not([data-animated="false"], :disabled):is(:focus-visible, :active, [data-touching], [data-extended]) .btn-more__graphic {
     --action-contour-current: var(--action-contour-open);
     --action-inner-opacity: 0;
     --action-inner-shift: 5px;
@@ -318,7 +316,10 @@
 }
 
 @media (hover: hover) {
-    .btn-more:not(:disabled):hover { --action-stroke: min(0.125rem, 2px); }
+    .btn-more:not(:disabled):hover {
+        --action-stroke: min(0.125rem, 2px);
+        --action-border-color: var(--color-accent);
+    }
     .btn-more[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled):hover .btn-more__graphic {
         --action-contour-current: var(--action-contour-open);
         --action-inner-opacity: 0;
@@ -328,14 +329,10 @@
     }
 }
 
-@media (hover: none) {
-    .btn-more--icon[data-symbol="chevron"]:not([data-animated="false"]):not(:disabled) .btn-more__graphic {
-        --action-contour-current: var(--action-contour-open);
-        --action-inner-opacity: 0;
-        --action-inner-shift: 5px;
-        --action-contour-rest-display: none;
-        --action-contour-open-display: inline;
-    }
+/* Switch foreground and background together, even for a very short press. */
+.btn-more[data-symbol="chevron"]:is(:active, [data-touching]):not(:disabled) {
+    --action-ink: var(--color-background);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
 }
 
 .btn-more[data-animated="false"],

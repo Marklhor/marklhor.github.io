@@ -104,18 +104,18 @@ describe("volet de pied de page partagé", () => {
         expect(wrapper.get(".home-footer").classes()).not.toContain("home-footer--locked");
         expect(toggle.attributes("aria-expanded")).toBe("true");
         expect(toggle.attributes("data-direction")).toBe("up");
-        expect(toggle.classes()).toContain("home-footer__toggle--moving");
+        expect(toggle.attributes("data-extended")).toBe("true");
         wrapper.getComponent({ name: "transition" }).vm.$emit("after-enter");
         await nextTick();
         expect(toggle.attributes("data-direction")).toBe("down");
         expect(toggle.attributes("aria-controls")).toBe("home-footer-content");
         await toggle.trigger("click");
         expect(toggle.attributes("aria-expanded")).toBe("false");
-        expect(toggle.classes()).toContain("home-footer__toggle--moving");
+        expect(toggle.attributes("data-extended")).toBe("true");
         expect(toggle.attributes("data-direction")).toBe("down");
         wrapper.getComponent({ name: "transition" }).vm.$emit("after-leave");
         await nextTick();
-        expect(toggle.classes()).not.toContain("home-footer__toggle--moving");
+        expect(toggle.attributes("data-extended")).toBeUndefined();
         expect(toggle.attributes("data-direction")).toBe("up");
     });
 

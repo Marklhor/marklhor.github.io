@@ -124,6 +124,58 @@ try {
         }
     }
 
+    // Isolate sustained contact from a click, which advances the carousel.
+    for (const touch of [false, true]) {
+        if (touch && engine !== "chrome") continue; // Touch hold uses CDP.
+        const page = await browser.newPage({
+            viewport: { width: touch ? 390 : 1366, height: 844 },
+            hasTouch: touch, isMobile: touch, reducedMotion: "reduce",
+        });
+        try {
+            await page.goto(base + "#/mon-parcours");
+            const next = page.locator('.about__reco-arrow[data-direction="right"]');
+            await next.scrollIntoViewIfNeeded();
+            const appearance = () => next.evaluate(async element => {
+                // The reduced-motion reset still allows sub-frame transitions.
+                await Promise.all(element.getAnimations({ subtree: true }).map(animation => animation.finished));
+                return {
+                    opacity: getComputedStyle(element.querySelector(".btn-more__arrow")).opacity,
+                    background: getComputedStyle(element).backgroundImage,
+                    stroke: getComputedStyle(element.querySelector(".btn-more__graphic")).stroke,
+                };
+            });
+            const rest = await appearance();
+            assert.equal(rest.opacity, "1");
+            const box = await next.boundingBox();
+            const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+            const session = touch && await page.context().newCDPSession(page);
+            if (touch) {
+                await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+                await page.locator(".about__reco-arrow[data-touching]").waitFor();
+            } else {
+                await next.hover();
+                const hover = await appearance();
+                assert.equal(hover.opacity, "0");
+                assert.equal(hover.background, rest.background);
+                await page.mouse.down();
+            }
+            const pressed = await appearance();
+            assert.notEqual(pressed.background, rest.background);
+            assert.notEqual(pressed.stroke, rest.stroke);
+            assert.deepEqual(await next.boundingBox(), box);
+            if (touch) {
+                await session.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+                await page.locator(".about__reco-arrow[data-touching]").waitFor({ state: "detached" });
+            } else {
+                await page.mouse.move(0, 0);
+                await page.mouse.up();
+            }
+            assert.deepEqual(await appearance(), rest);
+        } finally {
+            await page.close();
+        }
+    }
+
     // The deployed tip must retract before the direction changes.
     const rotation = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     try {

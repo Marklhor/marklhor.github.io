@@ -19,12 +19,21 @@ const props = defineProps({
         validator: (value) => ["chevron", "pause"].includes(value),
     },
     animated: { type: Boolean, default: true },
+    extended: { type: Boolean, default: false },
     iconOnly: { type: Boolean, default: false },
     type: { type: String, default: "button" },
 });
 
 const rotation = ref(actionButtonDirectionAngle(props.direction));
 const turning = ref(false);
+// Touch browsers can defer :active until release. Track contact without
+// intercepting native clicks, scrolling or pointer capture.
+const touching = ref(false);
+function trackContact(event) {
+    if (event.isPrimary && event.pointerType !== "mouse") {
+        touching.value = event.type === "pointerdown";
+    }
+}
 const turnRetractionMs = 140;
 const turnRotationMs = 360;
 let targetRotation = rotation.value;
@@ -77,7 +86,14 @@ onBeforeUnmount(clearTurnTimers);
         :class="{ 'btn-more--icon': iconOnly }"
         :data-direction="symbol === 'chevron' ? direction : undefined"
         :data-symbol="symbol"
+        :data-extended="extended || undefined"
+        :data-touching="touching || undefined"
         :data-animated="animated ? undefined : 'false'"
+        @pointerdown="trackContact"
+        @pointerup="trackContact"
+        @pointercancel="trackContact"
+        @lostpointercapture="trackContact"
+        @pointerleave="trackContact"
     >
         <span
             class="btn-more__circle"
