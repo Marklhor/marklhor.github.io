@@ -45,6 +45,26 @@ try {
                 assert.equal(await page.locator("main").getByText("Patrick Nardi", { exact: true }).count(), 0);
                 await page.locator(".cv-motion__toggle").waitFor();
             }
+            const readFlow = () => page.evaluate(() => {
+                const blocks = document.querySelectorAll("[data-keep-whole], [data-keep-rows] > *");
+                return [...blocks].map(block => block.offsetTop);
+            });
+            const initial = await readFlow();
+            await page.evaluate(() => window.scrollTo({ top: 80, behavior: "instant" }));
+            if (await page.evaluate(() => scrollY > 0)) {
+                await page.waitForFunction(() => !document.querySelector("[data-first-screen-pending]"));
+                assert.deepEqual(await readFlow(), initial, `Déplacement au défilement /${route}`);
+            }
+            if (route === "a-propos") {
+                const gaps = await page.evaluate(() => {
+                    const grid = document.querySelector(".site-about__principles");
+                    const rows = new Map([...grid.children].map(card => [card.offsetTop, card.offsetHeight]));
+                    const positions = [...rows.keys()];
+                    return positions.slice(1).map((top, index) =>
+                        top - positions[index] - rows.get(positions[index]) - parseFloat(getComputedStyle(grid).rowGap));
+                });
+                assert.ok(gaps.every(delta => Math.abs(delta) <= 1), "Espacement irrégulier entre les cartes");
+            }
         }
         assert.deepEqual(errors, []);
         console.log(`${width}×${height} · 6 pages OK`);

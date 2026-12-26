@@ -5,64 +5,70 @@ function layoutTop(element) {
     return top;
 }
 
+// Ne jamais décaler les blocs : seul leur affichage initial peut être différé.
 function protectFirstScreen(root) {
-    const margins = new Map();
-    function restore() {
-        for (const [block, margin] of margins) block.style.marginBlockStart = margin;
-        margins.clear();
-    }
+    const pending = new Set();
+    let frame;
+    const observer = new ResizeObserver(schedule);
 
     function measure() {
-        restore();
-        const height = document.documentElement.clientHeight;
+        if (window.scrollY > 0) return release();
+        const viewport = document.documentElement;
+        const height = viewport.clientHeight;
         const control = document.querySelector(".theme-toggle");
-        const limit = control ? control.getBoundingClientRect().top - 8 : height - 8;
-        const rows = new Map();
-        for (const block of root.querySelectorAll("[data-keep-whole], [data-keep-rows] > *")) {
-            if (!block.offsetHeight) continue;
-            const top = layoutTop(block);
-            if (top >= height) continue;
-            if (!rows.has(top)) rows.set(top, []);
-            rows.get(top).push(block);
-        }
-        for (const [top, row] of rows) {
-            const bottom = top + Math.max(...row.map(block => block.offsetHeight));
-            const edge = row.some(block => block.hasAttribute("data-control-row")) ? height : limit;
-            if (bottom <= edge || top < 1) continue;
-            // Une rangée de grille doit avancer en entier, sans changer ses colonnes.
-            const starts = row.map(block => parseFloat(getComputedStyle(block).marginBlockStart) || 0);
-            for (const block of row) {
-                margins.set(block, block.style.marginBlockStart);
+        const limit = (control?.getBoundingClientRect().top ?? height) - 8;
+        const next = new Set();
+        if (viewport.scrollHeight > height && getComputedStyle(viewport).overflowY !== "hidden") {
+            const rows = new Map();
+            for (const block of root.querySelectorAll("[data-keep-whole], [data-keep-rows] > *")) {
+                const top = layoutTop(block);
+                if (top <= 0 || top >= height || !block.offsetHeight) continue;
+                if (!rows.has(top)) rows.set(top, []);
+                rows.get(top).push(block);
             }
-            const shift = distance => row.forEach((block, index) => {
-                block.style.marginBlockStart = `${starts[index] + distance}px`;
-            });
-            const distance = height - top + 8;
-            shift(distance);
-            // Deux marges verticales adjacentes peuvent fusionner.
-            const missing = height + 8 - layoutTop(row[0]);
-            if (missing > 0) shift(distance + missing);
-            break;
+            for (const [top, row] of rows) {
+                const crossesEdge = row.some(block =>
+                    top + block.offsetHeight > (block.hasAttribute("data-control-row") ? height : limit));
+                if (crossesEdge) row.forEach(block => next.add(block));
+            }
+        }
+        for (const block of pending) {
+            if (!next.has(block)) block.removeAttribute("data-first-screen-pending");
+        }
+        pending.clear();
+        for (const block of next) {
+            block.setAttribute("data-first-screen-pending", "");
+            pending.add(block);
         }
     }
 
-    let frame;
     function schedule() {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(measure);
     }
-    const observer = new ResizeObserver(schedule);
-    observer.observe(root);
-    window.addEventListener("resize", schedule);
-    document.fonts?.addEventListener("loadingdone", schedule);
-    schedule();
-    return () => {
+
+    function release() {
         observer.disconnect();
         cancelAnimationFrame(frame);
         window.removeEventListener("resize", schedule);
+        window.removeEventListener("scroll", onScroll);
+        root.removeEventListener("focusin", release);
         document.fonts?.removeEventListener("loadingdone", schedule);
-        restore();
-    };
+        for (const block of pending) block.removeAttribute("data-first-screen-pending");
+        pending.clear();
+    }
+
+    function onScroll() {
+        if (window.scrollY > 0) release();
+    }
+
+    observer.observe(root);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    root.addEventListener("focusin", release);
+    document.fonts?.addEventListener("loadingdone", schedule);
+    schedule();
+    return release;
 }
 
 const cleanup = new WeakMap();
