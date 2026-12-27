@@ -23,6 +23,29 @@ afterEach(() => {
 });
 
 describe("Ateliers Vue", () => {
+    it.each([
+        ["simple", "solution"],
+        ["solution", "tests"],
+        ["solution", "challenge"],
+        ["tests", "challenge"],
+    ])("ouvre le corrigé %s puis suit son raccourci vers %s", async (from, to) => {
+        const dialog = page.get("#lesson").element;
+        dialog.showModal = () => { dialog.open = true; };
+        dialog.close = () => { dialog.open = false; };
+        const tab = key => page.get(`#lesson nav [data-view="${key}"]`);
+        for (const lab of page.findAll("#cases button")) {
+            await lab.trigger("click");
+            await page.get("#overview").trigger("click");
+            await tab(from).trigger("click");
+            const body = page.get("#lessonBody");
+            const previous = body.text();
+            await body.get(`button[data-view="${to}"]`).trigger("click");
+            expect(tab(to).attributes("aria-pressed")).toBe("true");
+            expect(body.text()).not.toBe(previous);
+            expect(dialog.open).toBe(true);
+            await page.get("#lesson [data-close]").trigger("click");
+        }
+    });
     it("ouvre le cube de démonstration sans accéder à la sauvegarde du visiteur", async () => {
         page.unmount();
         const storage = { getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn() };

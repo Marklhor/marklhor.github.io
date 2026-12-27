@@ -1,6 +1,15 @@
 import { lessonViewsCopy as copy } from "../../domain/lessonViews.content";
 import { h } from "vue";
-export function renderLesson(session, key, side) {
+export function renderLesson(session, key, side, { openLesson, selectSide }) {
+    function guideButton(target, label) {
+        return h("button", {
+            type: "button",
+            class: "linkGuide",
+            "data-view": target,
+            onClick: () => openLesson(target),
+        }, label);
+    }
+
     const letter = (i) => "ABCD"[i];
 
     function compareDiagram() {
@@ -21,6 +30,7 @@ export function renderLesson(session, key, side) {
                             "button",
                             {
                                 "data-side": v,
+                                onClick: () => selectSide(v),
                                 "aria-pressed": side === v,
                             },
                             v === "before" ? copy.before : copy.after,
@@ -70,14 +80,7 @@ export function renderLesson(session, key, side) {
                 },
                 [h("small", null, [copy.feedback]), h("p", null, [session.d.ux[1]])],
             ),
-            h(
-                "button",
-                {
-                    class: "linkGuide",
-                    "data-view": "solution",
-                },
-                [copy.understand],
-            ),
+            guideButton("solution", copy.understand),
         ];
     }
 
@@ -203,14 +206,7 @@ export function renderLesson(session, key, side) {
             ),
             h("h3", null, [copy.check]),
             h("p", null, [copy.using, letter(g.best), copy.results]),
-            h(
-                "button",
-                {
-                    class: "linkGuide",
-                    "data-view": "tests",
-                },
-                [copy.inspect],
-            ),
+            guideButton("tests", copy.inspect),
             h("h3", null, [copy.adjust]),
             h("p", null, [
                 h("strong", null, [copy.explanation, letter(session.d.why), " · "]),
@@ -225,14 +221,7 @@ export function renderLesson(session, key, side) {
                 [h("small", null, [copy.example]), h("p", null, [session.d.ux[1]])],
             ),
             h("p", null, [session.d.next]),
-            h(
-                "button",
-                {
-                    class: "linkGuide",
-                    "data-view": "challenge",
-                },
-                [copy.understandChallenge],
-            ),
+            guideButton("challenge", copy.understandChallenge),
         ];
     }
 
@@ -307,14 +296,7 @@ export function renderLesson(session, key, side) {
                     ],
                 );
             }),
-            h(
-                "button",
-                {
-                    "data-view": "challenge",
-                    class: "linkGuide",
-                },
-                [copy.ninth],
-            ),
+            guideButton("challenge", copy.ninth),
         ];
     }
 

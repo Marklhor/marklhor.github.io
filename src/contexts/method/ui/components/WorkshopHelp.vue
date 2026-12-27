@@ -12,7 +12,10 @@ const lesson = ref(null),
 const view = ref("start"),
     side = ref("before");
 const views = copy.views;
-const Content = () => renderLesson(w, view.value, side.value);
+function selectSide(value) {
+    side.value = value;
+}
+const Content = () => renderLesson(w, view.value, side.value, { openLesson, selectSide });
 function openLesson(key) {
     if (key !== "start" && !unlocked.value) return;
     if (key !== "start") w.markHelp();
@@ -83,7 +86,6 @@ defineExpose({ openWords, openLesson });
             id="lessonBody"
             tabindex="0"
             :aria-label="copy.explanations"
-            @click="side = $event.target.dataset.side || side"
         >
             <Content />
         </section>
