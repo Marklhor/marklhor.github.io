@@ -138,7 +138,13 @@ export function makeRepository(snapshot) {
     };
 }
 
-export const repositories = snapshots.map(makeRepository).sort((a, b) => {
+// Les fiches masquées restent exclues après une synchronisation du catalogue.
+const hiddenRepositories = new Set(["marklhor/simplon-powerbi-projet01"]);
+const visibleSnapshots = snapshots.filter(({ owner, name }) =>
+    !hiddenRepositories.has((owner + "/" + name).toLowerCase())
+);
+
+export const repositories = visibleSnapshots.map(makeRepository).sort((a, b) => {
     return rank(a.id) - rank(b.id) || a.title.localeCompare(b.title, "fr") || a.owner.localeCompare(b.owner);
 });
 
