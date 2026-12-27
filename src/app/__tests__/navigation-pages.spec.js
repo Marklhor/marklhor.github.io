@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import { flushPromises } from "@vue/test-utils";
 import router from "../router.js";
 import { site } from "../../core/domain/site.content.js";
 import { legal } from "../../contexts/legal/domain/legal.content.js";
@@ -19,7 +20,14 @@ describe("Navigation des pages PN", () => {
         expect(document.title).toBe("Mon parcours · Patrick Nardi · Marklhor");
     });
     it("conserve l’accès historique au contenu du parcours", async () => {
-        await router.push("/a-propos?section=contenu");
+        const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+        try {
+            await router.push("/a-propos?section=contenu");
+            await flushPromises();
+            expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+        } finally {
+            scroll.mockRestore();
+        }
         expect(router.currentRoute.value.path).toBe("/a-propos");
         expect(router.currentRoute.value.meta.footerNearEnd).toBe(true);
         expect(document.title).toBe("Mon parcours · Patrick Nardi · Marklhor");

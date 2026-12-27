@@ -5,6 +5,20 @@ import { legal } from "../domain/legal.content.js";
 import LegalPage from "../ui/views/LegalPage.vue";
 
 describe("Mentions légales", () => {
+    it("associe chaque police hébergée à son crédit et à sa licence locale", () => {
+        const page = mount(LegalPage);
+        const entries = page.findAll('[aria-labelledby="legal-fonts"] li');
+        expect(entries).toHaveLength(4);
+        for (const [i, entry] of entries.entries()) {
+            const font = legal.fonts[i];
+            expect(entry.text()).toContain(font.credit);
+            expect(entry.get("a").text()).toContain(font.name);
+            expect(entry.get("a").text()).toContain(font.license);
+            expect(entry.get("a").attributes("href")).toBe(font.url);
+        }
+        page.unmount();
+    });
+
     it("affiche la version de PhiMotion embarquée et le lien vers ses sources", () => {
         const page = mount(LegalPage);
         const rights = page.get('[aria-labelledby="legal-rights"]');

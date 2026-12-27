@@ -12,7 +12,7 @@ import { site } from "../../domain";
 
 const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: "/", name: "home", component: { template: "<div/>" } }],
+    routes: site.menu.items.filter(item => item.to).map(item => ({ path: item.to, component: { template: "<div/>" } })),
 });
 
 describe("core/ui/components/SiteIdentity", () => {
@@ -30,7 +30,7 @@ describe("core/ui/components/SiteIdentity", () => {
     });
 
     it("sous-titre en 3 lignes : rôle, 'Chef de projet en acquisition…', RQTH", () => {
-        const wrapper = mount(SiteIdentity, { props: { as: "h1" } });
+        const wrapper = mount(SiteIdentity, { props: { as: "h1" }, global: { plugins: [router] } });
         const lines = wrapper.findAll(".identity__line");
         expect(lines.length).toBe(3);
         expect(lines[0].text()).toContain("Concepteur Développeur");

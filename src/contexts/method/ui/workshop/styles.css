@@ -1,0 +1,4354 @@
+:where(.method-host) * {
+    box-sizing: border-box
+}
+
+.method-host {
+    display: block;
+    --ink: var(--color-text);
+    --dim: var(--color-text);
+    --blue: var(--color-accent-2);
+    --orange: var(--color-accent);
+    --line: var(--color-border);
+    --green: #73e0b0;
+    --dark: var(--surface-15191f, #15191f)
+}
+
+:where(.method-host) .workshop :is(h3, h4, summary, button) {
+    text-wrap: balance;
+}
+
+:where(.method-host) .workshop {
+    color: var(--ink);
+    font: 16px/1.53 var(--font-body)
+}
+
+:where(.method-host) button,
+:where(.method-host) input {
+    font: inherit;
+    color: inherit
+}
+
+:where(.method-host) button {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 15px;
+    background: var(--surface-232933, #232933);
+    transition: background .18s, border-color .18s
+}
+
+:where(.method-host) button:hover {
+    border-color: var(--blue);
+    background: var(--surface-283849, #283849)
+}
+
+:where(.method-host) button:focus-visible,
+:where(.method-host) input:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px
+}
+
+:where(.method-host) button:active {
+    transform: translateY(1px)
+}
+
+:where(.method-host) button:disabled {
+    opacity: .42;
+    cursor: default
+}
+
+:where(.method-host) .wrap {
+    width: min(1200px, 92%);
+    margin: auto
+}
+
+:where(.method-host) header,
+:where(.method-host) .row,
+:where(.method-host) .foot,
+:where(.method-host) .top,
+:where(.method-host) .buttons,
+:where(.method-host) .metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px
+}
+
+:where(.method-host) header {
+    height: 74px;
+    border-bottom: 1px solid var(--line)
+}
+
+:where(.method-host) .brand {
+    font-size: 19px;
+    letter-spacing: .21em;
+    font-weight: 550;
+    display: flex;
+    align-items: center;
+    gap: 13px
+}
+
+:where(.method-host) .brand svg {
+    width: 32px
+}
+
+:where(.method-host) .brand span {
+    background: linear-gradient(90deg, #ff903e, #efc5a6, #84d9ff);
+    color: transparent;
+    background-clip: text
+}
+
+:where(.method-host) .mono,
+:where(.method-host) small,
+:where(.method-host) .kicker,
+:where(.method-host) .tag,
+:where(.method-host) .step b,
+:where(.method-host) .num,
+:where(.method-host) output {
+    font: 13px/1.5 var(--font-code);
+    letter-spacing: .05em
+}
+
+:where(.method-host) .kicker,
+:where(.method-host) .tag,
+:where(.method-host) small {
+    text-transform: uppercase
+}
+
+:where(.method-host) .kicker,
+:where(.method-host) .orange {
+    color: var(--orange)
+}
+
+:where(.method-host) .blue,
+:where(.method-host) .num {
+    color: var(--blue)
+}
+
+:where(.method-host) .good {
+    color: var(--green)
+}
+
+:where(.method-host) .muted,
+:where(.method-host) small,
+:where(.method-host) p {
+    color: var(--dim)
+}
+
+:where(.method-host) .ghost {
+    background: transparent;
+    font-size: 14px
+}
+
+:where(.method-host) .ghost span {
+    font-size: 18px;
+    margin-right: 6px;
+    color: var(--orange)
+}
+
+:where(.method-host) .top {
+    margin: 30px 0 24px;
+    align-items: end
+}
+
+:where(.method-host) h1,
+:where(.method-host) h2,
+:where(.method-host) h3,
+:where(.method-host) p {
+    margin: 0
+}
+
+:where(.method-host) h1 {
+    font-size: clamp(34px, 4.3vw, 60px);
+    font-weight: 550;
+    line-height: 1.13;
+    letter-spacing: -.05em;
+    margin: 8px 0 10px
+}
+
+:where(.method-host) h1 em {
+    font-style: normal;
+    color: var(--blue)
+}
+
+:where(.method-host) .top p {
+    font-size: 16px;
+    max-width: 780px;
+    text-wrap: pretty
+}
+
+:where(.method-host) .tag {
+    border: 1px solid var(--surface-455264, #455264);
+    border-radius: 20px;
+    padding: 7px 13px;
+    color: var(--dim);
+    font-size: 11px;
+    white-space: nowrap
+}
+
+:where(.method-host) .workspace {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    gap: 22px;
+    align-items: start
+}
+
+:where(.method-host) .board,
+:where(.method-host) .panel {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px #0002
+}
+
+:where(.method-host) .board {
+    background: radial-gradient(circle at center, #20364a25, transparent 66%), var(--dark);
+    position: sticky;
+    top: 15px
+}
+
+:where(.method-host) .board>.row {
+    padding: 18px 22px 0
+}
+
+:where(.method-host) .panel {
+    background: var(--surface-1e232b, #1e232b);
+    position: relative;
+    padding: clamp(20px, 2.4vw, 34px);
+    display: flex;
+    flex-direction: column;
+    min-height: 540px
+}
+
+:where(.method-host) .panel:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, #ff7c1d, #ffb36b, #60c9ff)
+}
+
+:where(.method-host) .dial {
+    --step-inset: 12px;
+    box-sizing: content-box;
+    padding-block: calc(var(--step-inset) + 1.25rem);
+    background: #15191f;
+    border-radius: 12px;
+    width: 100%;
+    aspect-ratio: 1.18;
+    position: relative;
+    max-height: 465px
+}
+
+:where(.method-host) .art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible
+}
+
+:where(.method-host) .step {
+    position: absolute;
+    background: var(--surface-1f2630, #1f2630);
+    display: grid;
+    line-height: 1.3;
+    justify-items: center;
+    gap: 2px;
+    min-width: 106px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 550;
+    box-shadow: 0 4px 16px #0003
+}
+
+:where(.method-host) .step b {
+    font-size: 11px;
+    color: var(--blue)
+}
+
+:where(.method-host) .step[aria-current=step] {
+    border-color: var(--orange);
+    background: var(--surface-34271f, #34271f);
+    box-shadow: 0 0 22px #ff7b1926
+}
+
+:where(.method-host) .step[aria-current=step] b {
+    color: var(--orange)
+}
+
+:where(.method-host) .step:nth-of-type(1) {
+    top: var(--step-inset);
+    left: 50%;
+    translate: -50% 0
+}
+
+:where(.method-host) .step:nth-of-type(2) {
+    right: 4%;
+    top: 50%;
+    translate: 0 -50%
+}
+
+:where(.method-host) .step:nth-of-type(3) {
+    bottom: var(--step-inset);
+    left: 50%;
+    translate: -50% 0
+}
+
+:where(.method-host) .step:nth-of-type(4) {
+    left: 4%;
+    top: 50%;
+    translate: 0 -50%
+}
+
+:where(.method-host) .metrics {
+    border-top: 1px solid var(--line);
+    padding: 16px 21px;
+    background: var(--surface-1b212a, #1b212a)
+}
+
+:where(.method-host) .metrics div {
+    display: grid;
+    gap: 4px
+}
+
+:where(.method-host) .metrics strong {
+    font: 500 19px var(--font-code)
+}
+
+:where(.method-host) .metrics small {
+    font-size: 11px
+}
+
+:where(.method-host) .track {
+    display: flex;
+    gap: 5px
+}
+
+:where(.method-host) .track i {
+    display: block;
+    width: 24px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--surface-3b424d, #3b424d)
+}
+
+:where(.method-host) .track .on {
+    background: var(--orange)
+}
+
+:where(.method-host) h2 {
+    font-size: clamp(25px, 2.1vw, 33px);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    margin: 12px 0 9px;
+    line-height: 1.2
+}
+
+:where(.method-host) h3 {
+    font-size: 16px;
+    margin: 17px 0 8px
+}
+
+:where(.method-host) p {
+    font-size: 15px
+}
+
+:where(.method-host) .note,
+:where(.method-host) .sample,
+:where(.method-host) .option,
+:where(.method-host) .report,
+:where(.method-host) .decision {
+    background: var(--dark);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px
+}
+
+:where(.method-host) .note {
+    border-left: 3px solid var(--orange);
+    background: linear-gradient(105deg, #ff8a2811, #78cbff09);
+    padding: 14px 18px;
+    font-size: 16px
+}
+
+:where(.method-host) .note small {
+    display: block;
+    font-size: 11px;
+    color: var(--orange);
+    margin-bottom: 5px
+}
+
+:where(.method-host) .sample {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+:where(.method-host) .sample input {
+    background: var(--surface-222934, #222934);
+    border: 1px solid var(--surface-49515b, #49515b);
+    border-radius: 8px;
+    width: 98px;
+    padding: 9px 10px;
+    font: 18px var(--font-code)
+}
+
+:where(.method-host) .sample input:focus {
+    border-color: var(--blue)
+}
+
+:where(.method-host) output {
+    letter-spacing: 0;
+    font-size: 13px
+}
+
+:where(.method-host) .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0
+}
+
+:where(.method-host) .chips button {
+    font: 13px var(--font-code);
+    padding: 8px 12px
+}
+
+:where(.method-host) .chips button[aria-pressed=true] {
+    color: var(--blue);
+    border-color: var(--blue);
+    background: var(--surface-223341, #223341)
+}
+
+:where(.method-host) .option {
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+    align-items: center;
+    margin-top: 9px;
+    padding: 13px
+}
+
+:where(.method-host) .option:has(:checked) {
+    background: var(--surface-1a2b36, #1a2b36);
+    border-color: #487693
+}
+
+:where(.method-host) .option input[type=checkbox] {
+    appearance: none;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    border-radius: 12px;
+    background: var(--surface-535b65, #535b65);
+    margin: 0;
+    cursor: pointer
+}
+
+:where(.method-host) .option input[type=checkbox]:before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    background: #fff;
+    margin: 3px;
+    transition: transform .18s
+}
+
+:where(.method-host) .option input[type=checkbox]:checked {
+    background: #1782af
+}
+
+:where(.method-host) .option input[type=checkbox]:checked:before {
+    transform: translateX(16px)
+}
+
+:where(.method-host) .option span {
+    font-size: 15px
+}
+
+:where(.method-host) .option small {
+    display: block;
+    text-transform: none;
+    font: 400 .875rem/1.5 var(--font-body);
+    letter-spacing: 0;
+    margin-top: 3px
+}
+
+:where(.method-host) .buttons {
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+    margin-top: auto
+}
+
+:where(.method-host) .buttons button {
+    font-weight: 550;
+    font-size: 14px
+}
+
+:where(.method-host) .primary {
+    background: #ff933f;
+    color: var(--surface-17191d, #17191d);
+    border-color: #ff933f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px
+}
+
+:where(.method-host) .primary:hover {
+    background: #ffad6f;
+    border-color: #ffad6f
+}
+
+:where(.method-host) .primary b {
+    font-size: 20px;
+    line-height: 1
+}
+
+:where(.method-host) .content {
+    padding-bottom: 20px
+}
+
+:where(.method-host) .foot {
+    padding: 18px 1px 28px;
+    color: var(--dim);
+    font-size: 13px
+}
+
+:where(.method-host) .foot b {
+    font-weight: 500;
+    color: var(--ink)
+}
+
+:where(.method-host) .report {
+    padding: 6px 14px
+}
+
+:where(.method-host) .result {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--surface-323a44, #323a44)
+}
+
+:where(.method-host) .result:last-child {
+    border: 0
+}
+
+:where(.method-host) .result span:last-child {
+    text-align: right
+}
+
+:where(.method-host) .result small {
+    font-size: 10px
+}
+
+:where(.method-host) .result b {
+    font-weight: 550
+}
+
+:where(.method-host) .decision strong {
+    display: block;
+    margin: 4px 0
+}
+
+:where(.method-host) .decision p {
+    font-size: 14px
+}
+
+:where(.method-host) .hint {
+    font-size: 13px;
+    margin-top: 10px
+}
+
+:where(.method-host) .pointer {
+    animation: method-scan 3.5s ease-in-out infinite alternate
+}
+
+@keyframes method-scan {
+    to {
+        transform: translateY(46px)
+    }
+}
+
+:where(.method-host) .orbit {
+    animation: method-orbit 26s linear infinite;
+    transform-origin: 250px 210px
+}
+
+@keyframes method-orbit {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+:where(.method-host) #pause {
+    font-size: 13px;
+    min-width: 39px;
+    padding: 7px 10px;
+    color: var(--orange);
+    border-radius: 10px
+}
+
+:where(.method-host) .panel:focus {
+    outline: none
+}
+
+@media(min-width:901px) and (max-height:810px) {
+    :where(.method-host) header {
+        height: 58px
+    }
+
+    :where(.method-host) .top {
+        margin: 16px 0
+    }
+
+    :where(.method-host) h1 {
+        font-size: 40px;
+        margin: 4px 0
+    }
+
+    :where(.method-host) .panel {
+        min-height: 490px;
+        padding: 22px 26px
+    }
+
+    :where(.method-host) .dial {
+        max-height: 360px
+    }
+
+    :where(.method-host) .board>.row {
+        padding-top: 12px
+    }
+
+    :where(.method-host) .metrics {
+        padding: 12px 20px
+    }
+
+    :where(.method-host) .foot {
+        padding: 12px 0
+    }
+
+    :where(.method-host) .content {
+        padding-bottom: 15px
+    }
+
+    :where(.method-host) .note {
+        margin-top: 11px
+    }
+}
+
+@media(max-width:900px) {
+    :where(.method-host) .workspace {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    :where(.method-host) .wrap {
+        max-width: 650px
+    }
+
+    :where(.method-host) .board {
+        position: static
+    }
+
+    :where(.method-host) .dial {
+        max-height: 335px
+    }
+
+    :where(.method-host) .step:nth-of-type(2) {
+        right: 10%
+    }
+
+    :where(.method-host) .step:nth-of-type(4) {
+        left: 10%
+    }
+
+    :where(.method-host) .panel {
+        min-height: 0
+    }
+
+    :where(.method-host) .tag {
+        display: none
+    }
+
+    :where(.method-host) .top {
+        margin: 20px 0
+    }
+
+    :where(.method-host) .foot {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px
+    }
+}
+
+@media(max-width:540px) {
+    :where(.method-host) .brand {
+        font-size: 14px;
+        letter-spacing: .14em;
+        gap: 8px
+    }
+
+    :where(.method-host) .brand svg {
+        width: 25px
+    }
+
+    :where(.method-host) header {
+        height: 60px
+    }
+
+    :where(.method-host) .ghost {
+        padding: 7px 9px;
+        font-size: 12px
+    }
+
+    :where(.method-host) .step {
+        min-width: 76px;
+        padding: 6px;
+        font-size: 12px
+    }
+
+    :where(.method-host) .step b {
+        font-size: 9px
+    }
+
+    :where(.method-host) .step:nth-of-type(2) {
+        right: 2%
+    }
+
+    :where(.method-host) .step:nth-of-type(4) {
+        left: 2%
+    }
+
+    :where(.method-host) .metrics {
+        padding: 12px
+    }
+
+    :where(.method-host) .metrics small {
+        font-size: 9px
+    }
+
+    :where(.method-host) .metrics strong {
+        font-size: 15px
+    }
+
+    :where(.method-host) .board>.row {
+        padding: 10px 14px 0
+    }
+
+    :where(.method-host) .panel {
+        padding: 17px
+    }
+
+    :where(.method-host) .buttons {
+        gap: 7px
+    }
+
+    :where(.method-host) .buttons button {
+        font-size: 13px;
+        padding: 10px
+    }
+
+    :where(.method-host) .track i {
+        width: 14px
+    }
+
+    :where(.method-host) .sample {
+        flex-wrap: wrap
+    }
+
+    :where(.method-host) .result {
+        font-size: 12px
+    }
+
+    :where(.method-host) .kicker {
+        font-size: 11px
+    }
+
+    :where(.method-host) .top p {
+        font-size: 14px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    :where(.method-host) * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+:where(.method-host) .paused * {
+    animation-play-state: paused !important
+}
+
+:where(.method-host) #cases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 18px
+}
+
+:where(.method-host) .case {
+    font-size: 14px;
+    text-align: left;
+    background: var(--surface-191e26, #191e26);
+    padding: 12px
+}
+
+:where(.method-host) .case .num {
+    padding-right: 7px
+}
+
+:where(.method-host) .case[aria-pressed=true] {
+    border-color: #ff923f;
+    background: var(--surface-35291f, #35291f)
+}
+
+:where(.method-host) .case[aria-pressed=true] .num {
+    color: var(--orange)
+}
+
+:where(.method-host) .top {
+    margin: 18px 0
+}
+
+:where(.method-host) .sample small {
+    font-size: 11px
+}
+
+:where(.method-host) .option input[type=radio] {
+    accent-color: var(--orange);
+    width: 18px;
+    height: 18px;
+    flex: none
+}
+
+:where(.method-host) .result {
+    grid-template-columns: 1.2fr 1fr 1fr
+}
+
+:where(.method-host) .chips button {
+    font: 13px var(--font-body)
+}
+
+:where(.method-host) .top p {
+    max-width: 820px
+}
+
+:where(.method-host) #panel {
+    scroll-margin: 10px
+}
+
+:where(.method-host) #live {
+    margin-top: 8px
+}
+
+:where(.method-host) .metrics strong {
+    font-size: clamp(14px, 1.35vw, 18px)
+}
+
+@media(max-width:980px) {
+    :where(.method-host) #cases {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    :where(.method-host) .case {
+        font-size: 13px;
+        padding: 8px
+    }
+
+    :where(.method-host) .case .num {
+        display: none
+    }
+}
+
+@media(max-width:450px) {
+    :where(.method-host) .case {
+        text-align: center
+    }
+
+    :where(.method-host) .result {
+        font-size: 11px;
+        overflow-wrap: anywhere
+    }
+
+    :where(.method-host) .result small {
+        font-size: 9px
+    }
+
+    :where(.method-host) .metrics {
+        gap: 4px
+    }
+
+    :where(.method-host) .metrics strong {
+        font-size: 12px
+    }
+
+    :where(.method-host) .metrics small {
+        font-size: 9px
+    }
+}
+
+:where(.method-host) .campaign {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    gap: 8px;
+    background: var(--surface-1a222d, #1a222d);
+    border-top: 1px solid var(--surface-394451, #394451)
+}
+
+:where(.method-host) .campaign strong,
+:where(.method-host) .campaign small {
+    display: block;
+    font-size: 13px
+}
+
+:where(.method-host) .campaign small {
+    font-size: 10px
+}
+
+:where(.method-host) .campaign div:last-child {
+    text-align: right
+}
+
+:where(.method-host) .tokens {
+    display: flex;
+    gap: 7px
+}
+
+:where(.method-host) .tokens button {
+    border-radius: 50%;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    font: 12px var(--font-code)
+}
+
+:where(.method-host) .tokens button[aria-current=true] {
+    border-color: var(--orange);
+    color: var(--orange)
+}
+
+:where(.method-host) .tokens .earned,
+:where(.method-host) .tokens .earned[aria-current=true],
+:where(.method-host) .case.earned .num {
+    color: var(--green);
+    background: var(--surface-173932, #173932)
+}
+
+:where(.method-host) .case.earned {
+    border-color: var(--green)
+}
+
+:where(.method-host) #goal {
+    padding: 10px 18px;
+    font-size: 13px;
+    color: var(--blue)
+}
+
+:where(.method-host) .prize {
+    border-radius: 18px;
+    border: 1px solid #427e72;
+    text-align: center;
+    padding: 18px;
+    background: radial-gradient(ellipse at 50% 0%, var(--surface-20504a, #20504a), var(--surface-19262d, #19262d))
+}
+
+:where(.method-host) .medal {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 10px;
+    width: 62px;
+    height: 62px;
+    font-size: 32px;
+    font-weight: bold;
+    background: #66dcb4;
+    color: var(--surface-142827, #142827);
+    clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    animation: method-pop .45s ease-out
+}
+
+:where(.method-host) .prize small {
+    color: var(--green)
+}
+
+@keyframes method-pop {
+    from {
+        transform: scale(.5) rotate(-35deg)
+    }
+
+    to {
+        transform: none
+    }
+}
+
+:where(.method-host) .board:has(.earned) .art .orbit circle {
+    fill: #73e0b0
+}
+
+:where(.method-host) .board {
+    top: 5px
+}
+
+:where(.method-host) .board .metrics {
+    padding: 10px 18px
+}
+
+:where(.method-host) .board .row {
+    padding-top: 10px
+}
+
+:where(.method-host) .board .dial {
+    max-height: clamp(265px, 47vh, 425px)
+}
+
+:where(.method-host) .board .campaign {
+    padding: 10px 15px
+}
+
+:where(.method-host) .board #goal {
+    font-size: 12px
+}
+
+:where(.method-host) .top .tag {
+    color: var(--blue)
+}
+
+:where(.method-host) .case.earned:after {
+    content: " ✓";
+    color: var(--green)
+}
+
+@media(max-width:540px) {
+    :where(.method-host) .board .dial {
+        max-height: 226px
+    }
+
+    :where(.method-host) .board .campaign {
+        padding: 8px
+    }
+
+    :where(.method-host) .tokens {
+        gap: 4px
+    }
+
+    :where(.method-host) .tokens button {
+        width: 29px;
+        height: 29px
+    }
+
+    :where(.method-host) .campaign strong {
+        font-size: 11px
+    }
+
+    :where(.method-host) .campaign small {
+        font-size: 9px
+    }
+
+    :where(.method-host) .board #goal {
+        padding: 8px 11px
+    }
+
+    :where(.method-host) .board .metrics {
+        padding: 8px 12px
+    }
+
+    :where(.method-host) .board .row {
+        padding-top: 6px
+    }
+
+    :where(.method-host) .step {
+        min-width: 66px
+    }
+}
+
+@media(min-width:981px) {
+    :where(.method-host) #cases {
+        grid-template-columns: repeat(5, 1fr)
+    }
+
+    :where(.method-host) .case {
+        font-size: 13px;
+        padding: 10px 6px
+    }
+}
+
+@media(max-width:980px) {
+    :where(.method-host) #cases .case:last-child {
+        grid-column: 1/-1
+    }
+}
+
+:where(.method-host) .evidence {
+    border: 1px solid var(--surface-495363, #495363);
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: var(--surface-161d25, #161d25)
+}
+
+:where(.method-host) .evidence summary {
+    display: block;
+    color: var(--blue);
+    font-size: 14px;
+    padding: 0;
+    border: 0
+}
+
+:where(.method-host) .evidence summary:before {
+    content: '＋ '
+}
+
+:where(.method-host) .evidence[open] summary:before {
+    content: '− '
+}
+
+:where(.method-host) .evidence p {
+    padding: 9px 0 0
+}
+
+:where(.method-host) .evidence b {
+    color: var(--ink);
+    font-weight: 550
+}
+
+:where(.method-host) .sim label {
+    width: 100%;
+    font-size: 13px
+}
+
+:where(.method-host) .sim label b {
+    float: right;
+    color: var(--blue)
+}
+
+:where(.method-host) .sim input {
+    display: block;
+    width: 100%;
+    accent-color: #ff923f;
+    padding: 0
+}
+
+:where(.method-host) .board .campaign {
+    gap: 4px
+}
+
+:where(.method-host) .tokens {
+    gap: 4px
+}
+
+:where(.method-host) .tokens button {
+    width: 30px;
+    height: 30px;
+    font-size: 11px
+}
+
+@media(max-width:410px) {
+    :where(.method-host) .board .campaign {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+    }
+
+    :where(.method-host) .tokens {
+        grid-area: 2/1/3/3;
+        justify-content: center
+    }
+
+    :where(.method-host) .tokens button {
+        width: 34px;
+        height: 34px
+    }
+}
+
+:where(.method-host) .explanation {
+    padding: 10px 16px 13px;
+    background: var(--surface-1b212a, #1b212a);
+    border-top: 1px solid var(--surface-323a44, #323a44)
+}
+
+:where(.method-host) .explanation p {
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 9px
+}
+
+:where(.method-host) .explanation>div {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap
+}
+
+:where(.method-host) .explanation button,
+:where(.method-host) .explain,
+:where(.method-host) .linkGuide {
+    font-size: 13px;
+    font-weight: 550;
+    padding: 9px 10px;
+    color: var(--blue)
+}
+
+:where(.method-host) .explanation button {
+    flex: auto
+}
+
+:where(.method-host) .explanation #explain,
+:where(.method-host) .explain {
+    color: var(--orange);
+    border-color: #956039
+}
+
+:where(.method-host) .board .metrics {
+    padding-bottom: 10px
+}
+
+:where(.method-host) .board .dial {
+    max-height: min(39vh, 415px)
+}
+
+:where(.method-host) .board .campaign {
+    padding-block: 8px
+}
+
+:where(.method-host) .board .metrics small {
+    font-size: 10px
+}
+
+:where(.method-host) .board .metrics strong {
+    font-size: 16px
+}
+
+:where(.method-host) .board .metrics div:last-child {
+    text-align: right
+}
+
+:where(.method-host) #lesson {
+    width: min(745px, 95vw);
+    max-width: 95vw;
+    max-height: 92dvh;
+    background: var(--surface-1e242d, #1e242d);
+    color: var(--ink);
+    border: 1px solid #546170;
+    border-radius: 20px;
+    box-shadow: 0 40px 120px #000a;
+    padding: 0
+}
+
+:where(.method-host) #lesson[open] {
+    display: flex;
+    flex-direction: column
+}
+
+:where(.method-host) #lesson::backdrop {
+    background: #090c12c9;
+    backdrop-filter: blur(4px)
+}
+
+:where(.method-host) .workshop:has(#lesson[open]) {
+    overflow: hidden
+}
+
+:where(.method-host) .lessonHead,
+:where(.method-host) .lessonFoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    gap: 14px
+}
+
+:where(.method-host) .lessonHead h2 {
+    margin: 4px 0 0;
+    font-size: 26px
+}
+
+:where(.method-host) .lessonHead small {
+    color: var(--orange);
+    font-size: 11px
+}
+
+:where(.method-host) .lessonFoot {
+    padding-block: 12px;
+    justify-content: flex-end;
+    border-top: 1px solid var(--line)
+}
+
+:where(.method-host) .lessonFoot button {
+    font-size: 14px
+}
+
+:where(.method-host) #lesson nav {
+    padding: 0 24px 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    border-bottom: 1px solid var(--line)
+}
+
+:where(.method-host) #lesson nav button {
+    padding: 9px 4px;
+    font-size: 13px
+}
+
+:where(.method-host) #lesson nav [aria-pressed=true] {
+    color: var(--orange);
+    border-color: var(--orange);
+    background: var(--surface-34271f, #34271f)
+}
+
+:where(.method-host) #lessonBody {
+    padding: 18px 24px 22px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #506279 transparent;
+    outline-offset: -3px
+}
+
+:where(.method-host) #lessonBody:focus-visible {
+    outline: 1px solid #7392ac
+}
+
+:where(.method-host) #lessonBody p {
+    margin: 6px 0 12px;
+    line-height: 1.55;
+    color: var(--ink)
+}
+
+:where(.method-host) #lessonBody strong {
+    color: var(--ink)
+}
+
+:where(.method-host) #lessonBody h3 {
+    margin: 22px 0 9px;
+    color: var(--blue);
+    font-size: 19px
+}
+
+:where(.method-host) #lessonBody h3:first-child {
+    margin-top: 0
+}
+
+:where(.method-host) #lessonBody small {
+    display: block;
+    color: var(--blue);
+    font-size: 11px;
+    margin: 6px 0
+}
+
+:where(.method-host) #lessonBody .answerRow,
+:where(.method-host) #lessonBody .reviewbox {
+    margin: 12px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-161c23, #161c23)
+}
+
+:where(.method-host) #lessonBody .right {
+    border-left: 3px solid var(--green)
+}
+
+:where(.method-host) #lessonBody .reviewbox {
+    border-left: 3px solid var(--orange)
+}
+
+:where(.method-host) #lessonBody .answerRow p:last-child,
+:where(.method-host) #lessonBody .reviewbox p:last-child {
+    margin-bottom: 0
+}
+
+:where(.method-host) .values,
+:where(.method-host) .numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 10px 0;
+    font-size: 14px
+}
+
+:where(.method-host) .values span {
+    display: grid;
+    font-size: 13px;
+    color: var(--dim)
+}
+
+:where(.method-host) .values span b {
+    font-size: 15px
+}
+
+:where(.method-host) .numbers b:first-child {
+    color: var(--green)
+}
+
+:where(.method-host) .numbers b:last-child {
+    color: var(--orange)
+}
+
+:where(.method-host) .initialRow {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1.2fr;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    gap: 7px;
+    font-size: 14px
+}
+
+:where(.method-host) #lessonBody .initialRow small {
+    font: 13px var(--font-body);
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink)
+}
+
+:where(.method-host) #lessonBody .warning {
+    border-left: 2px solid var(--orange);
+    padding-left: 12px
+}
+
+@media(max-height:770px) and (min-width:901px) {
+    :where(.method-host) .board {
+        position: static
+    }
+
+    :where(.method-host) .board .dial {
+        max-height: 302px
+    }
+}
+
+@media(max-width:700px) {
+    :where(.method-host) #lesson nav {
+        grid-template-columns: 1fr 1fr;
+        padding: 0 12px 9px
+    }
+
+    :where(.method-host) .lessonHead,
+    :where(.method-host) .lessonFoot {
+        padding: 11px 14px
+    }
+
+    :where(.method-host) .lessonHead h2 {
+        font-size: 20px
+    }
+
+    :where(.method-host) .lessonHead small {
+        font-size: 9px
+    }
+
+    :where(.method-host) .lessonFoot button {
+        width: 100%
+    }
+
+    :where(.method-host) #lessonBody {
+        padding: 14px
+    }
+
+    :where(.method-host) #lessonBody .answerRow,
+    :where(.method-host) #lessonBody .reviewbox {
+        padding: 12px
+    }
+
+    :where(.method-host) .initialRow {
+        grid-template-columns: 1fr 1fr
+    }
+
+    :where(.method-host) .initialRow small {
+        grid-column: 1/-1
+    }
+
+    :where(.method-host) .board .metrics small {
+        font-size: 9px
+    }
+
+    :where(.method-host) .board .metrics strong {
+        font-size: 13px
+    }
+
+    :where(.method-host) .board .dial {
+        max-height: 223px
+    }
+
+    :where(.method-host) .explanation {
+        padding: 10px
+    }
+
+    :where(.method-host) .explanation button {
+        font-size: 12px;
+        padding: 8px 6px
+    }
+
+    :where(.method-host) .explanation p {
+        font-size: 13px
+    }
+}
+
+@media(max-height:500px) {
+    :where(.method-host) #lesson nav {
+        grid-template-columns: repeat(4, 1fr)
+    }
+
+    :where(.method-host) .lessonHead small,
+    :where(.method-host) .lessonFoot {
+        display: none
+    }
+
+    :where(.method-host) .lessonHead {
+        padding: 6px 14px
+    }
+
+    :where(.method-host) .lessonHead h2 {
+        font-size: 17px
+    }
+}
+
+:where(.method-host) .workshop {
+    background-color: transparent
+}
+
+:where(.method-host) .wrap {
+    width: min(1260px, 94%)
+}
+
+:where(.method-host) header {
+    height: 61px
+}
+
+:where(.method-host) .top {
+    align-items: center;
+    margin: 20px 0
+}
+
+:where(.method-host) .top h1 {
+    font-size: clamp(34px, 3.8vw, 54px);
+    margin: 6px 0
+}
+
+:where(.method-host) .top p {
+    font-size: 15px
+}
+
+:where(.method-host) .top .kicker {
+    font-size: 12px
+}
+
+:where(.method-host) .modeArea {
+    max-width: 378px;
+    display: grid;
+    gap: 6px
+}
+
+:where(.method-host) .modeArea #modeCopy {
+    font-size: 12px;
+    line-height: 1.45;
+    max-width: 365px
+}
+
+:where(.method-host) #modes,
+:where(.method-host) .switcher {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--surface-47515d, #47515d);
+    background: var(--surface-13181e, #13181e);
+    border-radius: 13px
+}
+
+:where(.method-host) #modes button,
+:where(.method-host) .switcher button {
+    flex: 1;
+    background: transparent;
+    border-color: transparent;
+    padding: 7px;
+    color: var(--dim);
+    font-size: 14px
+}
+
+:where(.method-host) #modes button[aria-pressed=true],
+:where(.method-host) .switcher button[aria-pressed=true] {
+    color: var(--orange);
+    background: var(--surface-38271e, #38271e);
+    border-color: #cc783a
+}
+
+:where(.method-host) #cases {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 16px
+}
+
+:where(.method-host) .case {
+    padding: 10px 6px;
+    font-size: 13px
+}
+
+:where(.method-host) .case:last-child {
+    grid-column: auto !important
+}
+
+:where(.method-host) .board {
+    top: 8px;
+    position: static
+}
+
+:where(.method-host) .board .metrics {
+    padding: 10px 16px
+}
+
+:where(.method-host) .board .metrics strong {
+    font-size: 14px
+}
+
+:where(.method-host) .board .metrics small {
+    font-size: 10px
+}
+
+:where(.method-host) .board .dial {
+    max-height: clamp(265px, 36vh, 380px)
+}
+
+:where(.method-host) .board .step {
+    min-width: 94px
+}
+
+:where(.method-host) .step:nth-of-type(2) {
+    right: 8%
+}
+
+:where(.method-host) .step:nth-of-type(4) {
+    left: 8%
+}
+
+:where(.method-host) .board .row {
+    padding: 9px 16px 0
+}
+
+:where(.method-host) .board .campaign {
+    padding: 9px 16px
+}
+
+:where(.method-host) .panel {
+    padding: 24px
+}
+
+:where(.method-host) .panel .note {
+    padding: 11px 16px
+}
+
+:where(.method-host) .panel .choice {
+    padding: 9px 11px
+}
+
+:where(.method-host) .body {
+    gap: 11px
+}
+
+:where(.method-host) .panel h2 {
+    margin-top: 11px;
+    font-size: clamp(23px, 2.1vw, 30px)
+}
+
+:where(.method-host) .body .buttons {
+    margin-top: 4px
+}
+
+:where(.method-host) .board #goal {
+    padding: 8px 16px
+}
+
+:where(.method-host) .board .explanation {
+    padding: 8px 16px 12px
+}
+
+:where(.method-host) .board #meaning {
+    font-size: 13px
+}
+
+:where(.method-host) .board #meaning b {
+    color: var(--ink);
+    margin-right: 4px
+}
+
+:where(.method-host) .board .explanation>div#dots {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin: 3px 0 6px
+}
+
+:where(.method-host) #dots span {
+    flex: 1;
+    text-align: center;
+    border-radius: 5px;
+    line-height: 21px;
+    font-size: 14px;
+    font-weight: bold
+}
+
+:where(.method-host) #dots .pass {
+    background: var(--surface-173932, #173932);
+    color: var(--green)
+}
+
+:where(.method-host) #dots .miss {
+    color: var(--orange);
+    background: repeating-linear-gradient(130deg, var(--surface-402c21, #402c21) 0 6px, var(--surface-4c3220, #4c3220) 6px 10px)
+}
+
+:where(.method-host) .tools6 {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 11px
+}
+
+:where(.method-host) .tools6 button {
+    flex: auto;
+    font-size: 13px;
+    padding: 7px 10px;
+    color: var(--blue)
+}
+
+:where(.method-host) #hintText {
+    border-left: 2px solid var(--orange);
+    padding-left: 12px;
+    color: var(--orange);
+    font-size: 14px;
+    margin-bottom: 12px
+}
+
+:where(.method-host) #words {
+    background: var(--surface-1e242d, #1e242d);
+    color: var(--ink);
+    border: 1px solid #546170;
+    border-radius: 18px;
+    width: min(560px, 94vw);
+    padding: 0;
+    max-height: 85dvh
+}
+
+:where(.method-host) #words[open] {
+    display: flex;
+    flex-direction: column
+}
+
+:where(.method-host) #words::backdrop {
+    background: #090c12d9
+}
+
+:where(.method-host) #definitions {
+    overflow: auto;
+    padding: 0 24px;
+    margin: 0 0 20px
+}
+
+:where(.method-host) dt {
+    font-weight: 600;
+    color: var(--blue)
+}
+
+:where(.method-host) dd {
+    margin: 3px 0 15px;
+    color: var(--ink);
+    font-size: 15px
+}
+
+:where(.method-host) #lesson nav {
+    grid-template-columns: repeat(5, 1fr)
+}
+
+:where(.method-host) #lesson nav button {
+    font-size: 12px
+}
+
+:where(.method-host) #lockinfo {
+    color: var(--orange);
+    padding: 10px 20px;
+    font-size: 13px
+}
+
+:where(.method-host) .diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 14px 0
+}
+
+:where(.method-host) .diagram b {
+    font: 500 14px/1.35 var(--font-body);
+    text-align: center;
+    flex: 1;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    min-height: 78px;
+    background: var(--surface-141d27, #141d27);
+    border: 1px solid var(--surface-405a74, #405a74);
+    border-radius: 12px;
+    padding: 10px;
+    animation: method-appear6 .2s ease-out
+}
+
+:where(.method-host) .diagram[data-side=before] b:last-child {
+    border-color: var(--orange);
+    color: var(--orange)
+}
+
+:where(.method-host) .diagram[data-side=after] b:last-child {
+    color: var(--green);
+    border-color: #54b790
+}
+
+:where(.method-host) .diagram span {
+    color: var(--blue)
+}
+
+@keyframes method-appear6 {
+    from {
+        opacity: .5;
+        translate: 0 4px
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0
+    }
+}
+
+:where(.method-host) .explanation button:disabled {
+    color: var(--dim) !important;
+    border-color: var(--line) !important
+}
+
+:where(.method-host) .foot {
+    font-size: 12px
+}
+
+:where(.method-host) .tokens {
+    gap: 3px
+}
+
+@media(min-width:901px) and (max-height:820px) {
+    :where(.method-host) header {
+        height: 54px
+    }
+
+    :where(.method-host) .top {
+        margin: 13px 0
+    }
+
+    :where(.method-host) .top h1 {
+        font-size: 37px
+    }
+
+    :where(.method-host) .top p {
+        font-size: 14px
+    }
+
+    :where(.method-host) .board .dial {
+        max-height: 246px
+    }
+
+    :where(.method-host) .board .step {
+        font-size: 12px;
+        min-width: 81px;
+        padding: 6px
+    }
+
+    :where(.method-host) .step:nth-of-type(2) {
+        right: 14%
+    }
+
+    :where(.method-host) .step:nth-of-type(4) {
+        left: 14%
+    }
+
+    :where(.method-host) .panel {
+        padding: 16px 20px
+    }
+
+    :where(.method-host) .panel h2 {
+        font-size: 23px;
+        margin: 7px 0 10px
+    }
+
+    :where(.method-host) .panel .body {
+        gap: 8px
+    }
+
+    :where(.method-host) .panel p,
+    :where(.method-host) .panel .note {
+        font-size: 14px
+    }
+
+    :where(.method-host) .choice {
+        font-size: 13px
+    }
+
+    :where(.method-host) .board .campaign {
+        padding: 7px 14px
+    }
+
+    :where(.method-host) .board #goal {
+        font-size: 11px
+    }
+
+    :where(.method-host) .board .metrics {
+        padding: 6px 16px
+    }
+
+    :where(.method-host) .board .row {
+        padding-top: 6px
+    }
+
+    :where(.method-host) .panel .choice {
+        padding: 7px 10px
+    }
+
+    :where(.method-host) .body .buttons {
+        padding-top: 9px
+    }
+
+    :where(.method-host) .board .explanation {
+        padding: 6px 14px 9px
+    }
+}
+
+@media(max-width:1150px) {
+    :where(.method-host) #cases {
+        grid-template-columns: repeat(3, 1fr)
+    }
+
+    :where(.method-host) .case {
+        text-align: center
+    }
+
+    :where(.method-host) .board .campaign {
+        gap: 6px
+    }
+
+    :where(.method-host) .tokens button {
+        width: 26px;
+        height: 26px
+    }
+
+    :where(.method-host) .top {
+        gap: 10px
+    }
+
+    :where(.method-host) .modeArea {
+        max-width: 300px
+    }
+}
+
+@media(max-width:900px) {
+    :where(.method-host) .top {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    :where(.method-host) .modeArea,
+    :where(.method-host) .modeArea #modeCopy {
+        max-width: none
+    }
+
+    :where(.method-host) .case {
+        padding: 8px 5px
+    }
+
+    :where(.method-host) .board .dial {
+        max-height: 265px
+    }
+
+    :where(.method-host) .step:nth-of-type(2) {
+        right: 12%
+    }
+
+    :where(.method-host) .step:nth-of-type(4) {
+        left: 12%
+    }
+
+    :where(.method-host) .board .step {
+        min-width: 80px
+    }
+}
+
+@media(max-width:580px) {
+    :where(.method-host) #cases {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+        margin-bottom: 9px
+    }
+
+    :where(.method-host) .top {
+        margin: 10px 0
+    }
+
+    :where(.method-host) .top h1 {
+        font-size: 30px
+    }
+
+    :where(.method-host) .top .kicker {
+        font-size: 10px
+    }
+
+    :where(.method-host) .top p {
+        font-size: 13px
+    }
+
+    :where(.method-host) .case {
+        font-size: 12px;
+        padding: 7px 4px
+    }
+
+    :where(.method-host) .board .dial {
+        max-height: 212px;
+        min-height: 200px
+    }
+
+    :where(.method-host) .board .step {
+        min-width: 66px
+    }
+
+    :where(.method-host) .board .step:nth-of-type(2) {
+        right: max(var(--step-inset), 4%)
+    }
+
+    :where(.method-host) .board .step:nth-of-type(4) {
+        left: max(var(--step-inset), 4%)
+    }
+
+    :where(.method-host) .board .metrics strong {
+        font-size: 12px
+    }
+
+    :where(.method-host) .board .metrics small {
+        font-size: 9px
+    }
+
+    :where(.method-host) .board .metrics {
+        padding: 8px 10px
+    }
+
+    :where(.method-host) .board .explanation {
+        padding: 6px 10px 9px
+    }
+
+    :where(.method-host) .board .explanation button {
+        font-size: 12px;
+        padding: 7px 5px
+    }
+
+    :where(.method-host) .board .campaign {
+        padding: 8px 10px
+    }
+
+    :where(.method-host) .board #goal {
+        font-size: 12px
+    }
+
+    :where(.method-host) .panel {
+        padding: 14px
+    }
+
+    :where(.method-host) .diagram {
+        flex-direction: column;
+        gap: 2px
+    }
+
+    :where(.method-host) .diagram span {
+        rotate: 90deg
+    }
+
+    :where(.method-host) .diagram b {
+        min-height: 41px;
+        padding: 8px
+    }
+
+    :where(.method-host) #lesson nav {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px
+    }
+
+    :where(.method-host) #lesson nav button {
+        font-size: 11px;
+        padding: 7px 2px
+    }
+
+    :where(.method-host) .panel .choice {
+        padding: 8px
+    }
+
+    :where(.method-host) .tokens button {
+        width: 29px;
+        height: 29px
+    }
+
+    :where(.method-host) .tools6 button {
+        padding: 8px 5px
+    }
+
+    :where(.method-host) .top .modeArea {
+        gap: 4px
+    }
+
+    :where(.method-host) #modeCopy {
+        min-height: 32px
+    }
+
+    :where(.method-host) .brand {
+        font-size: 13px
+    }
+
+    :where(.method-host) header {
+        height: 50px
+    }
+
+    :where(.method-host) .board .row {
+        padding-top: 6px
+    }
+}
+
+:where(.method-host) .work {
+    border-radius: 16px;
+    border: 1px solid var(--surface-35495e, #35495e);
+    background: linear-gradient(125deg, var(--surface-15283b, #15283b), var(--surface-131a23, #131a23));
+    padding: 15px;
+    margin: 14px 0;
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) .work>small,
+:where(.method-host) .person7 {
+    font: 600 12px/1.5 var(--font-code);
+    letter-spacing: .065em;
+    color: var(--blue);
+    text-transform: uppercase
+}
+
+:where(.method-host) .person7 {
+    margin: 14px 0 4px;
+    color: var(--orange)
+}
+
+:where(.method-host) .switch7,
+:where(.method-host) .compact7,
+:where(.method-host) .flow7 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+:where(.method-host) .switch7 {
+    margin: 10px 0
+}
+
+:where(.method-host) .switch7 button,
+:where(.method-host) .compact7 button {
+    flex: auto;
+    border: 1px solid var(--surface-485766, #485766);
+    border-radius: 10px;
+    background: var(--surface-1f2935, #1f2935);
+    padding: 10px 8px;
+    color: var(--ink);
+    font-size: 14px;
+    min-height: 42px
+}
+
+:where(.method-host) .switch7 button[aria-pressed=true],
+:where(.method-host) .switch7 button:hover,
+:where(.method-host) .compact7 button:hover {
+    border-color: #ff994c;
+    color: var(--orange);
+    background: var(--surface-352821, #352821)
+}
+
+:where(.method-host) .work output,
+:where(.method-host) #tablet7,
+:where(.method-host) .work [role=status] {
+    display: block;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.55
+}
+
+:where(.method-host) .flow7 {
+    flex-wrap: nowrap;
+    margin: 10px 0
+}
+
+:where(.method-host) .flow7 b {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-0e1621, #0e1621);
+    border-radius: 10px;
+    padding: 12px 4px;
+    text-align: center;
+    font-size: 14px
+}
+
+:where(.method-host) .flow7 span {
+    color: var(--blue);
+    font-size: 21px
+}
+
+:where(.method-host) .flow7 em {
+    display: block;
+    font: 12px/1.6 var(--font-code);
+    color: var(--ink)
+}
+
+:where(.method-host) .compact7 {
+    display: none
+}
+
+@media(max-width:900px) {
+    :where(.method-host) #panel {
+        order: -1;
+        grid-row: 1;
+        width: 100%;
+        min-width: 0
+    }
+
+    :where(.method-host) .board {
+        order: 2;
+        grid-row: 2
+    }
+
+    :where(.method-host) .compact7 {
+        display: flex;
+        font: 12px var(--font-code);
+        color: var(--blue);
+        justify-content: space-between;
+        margin-top: 6px
+    }
+
+    :where(.method-host) .compact7 button {
+        flex: none;
+        padding: 6px;
+        font-size: 12px;
+        min-height: 36px
+    }
+
+    :where(.method-host) .top p:not(#modeCopy) {
+        display: none
+    }
+
+    :where(.method-host) .work {
+        padding: 10px
+    }
+
+    :where(.method-host) .switch7 button {
+        font-size: 13px
+    }
+
+    :where(.method-host) .flow7 b {
+        font-size: 12px
+    }
+
+    :where(.method-host) .flow7 span {
+        font-size: 14px
+    }
+
+    :where(.method-host) .flow7 {
+        gap: 3px
+    }
+
+    :where(.method-host) #panel .body p {
+        font-size: 15px
+    }
+
+    :where(.method-host) .top .modeArea #modeCopy {
+        min-height: 0
+    }
+
+    :where(.method-host) .case {
+        min-height: 36px
+    }
+}
+
+
+:where(.method-host) #cubeBtn,
+:where(.method-host) #trophy8 button,
+:where(.method-host) #trophy8 a {
+    background: var(--surface-1d2634, #1d2634);
+    border: 1px solid var(--surface-405369, #405369);
+    padding: 9px 12px;
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 14px;
+    cursor: pointer
+}
+
+:where(.method-host) #cubeBtn {
+    margin-left: auto;
+    margin-right: 10px;
+    color: var(--blue);
+    border-color: #48708d
+}
+
+:where(.method-host) #trophy8 button:hover,
+:where(.method-host) #trophy8 a:hover,
+:where(.method-host) #trophy8 button[aria-pressed=true],
+:where(.method-host) #cubeBtn:hover {
+    color: var(--orange);
+    border-color: #ff9844
+}
+
+:where(.method-host) #visual8 {
+    margin: 12px 0
+}
+
+:where(.method-host) .ends8,
+:where(.method-host) .plans8,
+:where(.method-host) .week8,
+:where(.method-host) .devices8,
+:where(.method-host) .receipts8,
+:where(.method-host) .top8,
+:where(.method-host) .nav8,
+:where(.method-host) .export8 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+:where(.method-host) .ends8,
+:where(.method-host) .week8,
+:where(.method-host) .devices8,
+:where(.method-host) .receipts8 {
+    font: 12px/1.5 var(--font-code);
+    color: var(--blue)
+}
+
+:where(.method-host) .rule8,
+:where(.method-host) .timing8 {
+    height: 11px;
+    background: var(--surface-394056, #394056);
+    border-radius: 8px;
+    position: relative;
+    margin: 20px 2px 6px
+}
+
+:where(.method-host) .rule8 {
+    background: linear-gradient(90deg, #964e36 20%, #409a82 20% 80%, #964e36 80%)
+}
+
+:where(.method-host) .rule8+.ends8 {
+    padding: 0 16%
+}
+
+:where(.method-host) .rule8 i,
+:where(.method-host) .timing8:after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 3px;
+    height: 23px;
+    background: white
+}
+
+:where(.method-host) .timing8 i {
+    display: block;
+    height: 100%;
+    border-radius: 8px
+}
+
+:where(.method-host) .timing8:after {
+    left: 92.31%
+}
+
+:where(.method-host) .plans8>div,
+:where(.method-host) .week8 b,
+:where(.method-host) .receipts8 span,
+:where(.method-host) .devices8 span {
+    flex: 1;
+    background: var(--surface-0d1825, #0d1825);
+    border: 1px solid var(--surface-34516d, #34516d);
+    padding: 7px;
+    border-radius: 8px
+}
+
+:where(.method-host) .plans8>div {
+    color: var(--blue);
+    text-align: center;
+    font-size: 12px
+}
+
+:where(.method-host) .plans8 .open8 {
+    border-color: orange;
+    color: var(--orange)
+}
+
+:where(.method-host) .plans8 svg {
+    display: block;
+    width: 100%
+}
+
+:where(.method-host) .week8 b {
+    text-align: center;
+    min-width: 57px
+}
+
+:where(.method-host) .week8 em {
+    display: block;
+    font-style: normal
+}
+
+:where(.method-host) .week8 b:nth-child(2),
+:where(.method-host) .week8 b:nth-child(3) {
+    color: var(--orange)
+}
+
+:where(.method-host) .receipts8 span,
+:where(.method-host) .devices8 span {
+    flex: auto
+}
+
+:where(.method-host) #gate8 {
+    color: var(--blue);
+    margin-bottom: 0
+}
+
+:where(.method-host) .draft8 {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0
+}
+
+:where(.method-host) .draft8 textarea,
+:where(.method-host) #name8 {
+    display: block;
+    border: 1px solid #52687d;
+    border-radius: 10px;
+    background: var(--surface-101924, #101924);
+    color: var(--ink);
+    font: 16px/1.5 var(--font-body);
+    padding: 9px;
+    width: 100%;
+    margin: 6px 0
+}
+
+:where(.method-host) .draft8 textarea {
+    resize: vertical
+}
+
+:where(.method-host) .draft8 small {
+    font-weight: 400
+}
+
+:where(.method-host) #panel .work {
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) #panel .work p {
+    white-space: pre-line
+}
+
+:where(.method-host) #trophy8 {
+    width: min(870px, 96vw);
+    /* Les trois onglets partagent le même cadre, même si un seul défile. */
+    height: min(48rem, 94dvh);
+    scrollbar-gutter: stable;
+    padding: clamp(14px, 3vw, 30px);
+    color: var(--ink);
+    border: 1px solid var(--surface-465468, #465468);
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 12% 25%, var(--surface-21344c, #21344c), transparent 55%), var(--surface-121821, #121821);
+    overflow: auto;
+    overscroll-behavior: contain
+}
+
+:where(.method-host) #trophy8::backdrop {
+    background: #06090fd9;
+    backdrop-filter: blur(8px)
+}
+
+:where(.method-host) #trophy8 h2 {
+    font-size: clamp(22px, 4vw, 36px);
+    margin: 7px 0;
+    color: #fff
+}
+
+:where(.method-host) #trophy8 p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 9px 0 15px;
+    color: var(--ink)
+}
+
+:where(.method-host) #trophy8 small {
+    font: 12px/1.5 var(--font-code);
+    color: var(--blue)
+}
+
+:where(.method-host) .top8 {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    pointer-events: none
+}
+
+:where(.method-host) .top8 button {
+    pointer-events: auto
+}
+
+:where(.method-host) .top8 small {
+    background: var(--surface-162331, #162331);
+    padding: 2px 6px;
+    border-radius: 4px
+}
+
+:where(.method-host) .columns8 {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    align-items: center;
+    gap: 22px
+}
+
+:where(.method-host) .columns8>* {
+    min-width: 0
+}
+
+:where(.method-host) #stage8 {
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 840px;
+    height: 286px;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+    --half: clamp(47px, 9vw, 70px)
+}
+
+:where(.method-host) #stage8:focus-visible {
+    outline: 2px solid #78cfff;
+    outline-offset: 1px;
+    border-radius: 22px
+}
+
+:where(.method-host) #stage8:active {
+    cursor: grabbing
+}
+
+:where(.method-host) .ring8 {
+    position: absolute;
+    width: 255px;
+    aspect-ratio: 1;
+    border: 1px dashed #7ecbff90;
+    border-radius: 50%;
+    max-width: 99%
+}
+
+:where(.method-host) .inner8 {
+    width: 218px;
+    border-color: #95b9e273
+}
+
+:where(.method-host) #solid8 {
+    position: relative;
+    width: calc(2 * var(--half));
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1)
+}
+
+:where(.method-host) .tile8 {
+    position: absolute;
+    inset: 0;
+    transform: var(--pose) translateZ(var(--half));
+    background: var(--surface-18283e, #18283e);
+    color: var(--ink);
+    border: 1px solid #638099;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    backface-visibility: hidden;
+    border-radius: 6px;
+    font-size: clamp(11px, 1.4vw, 15px)
+}
+
+:where(.method-host) .tile8 span {
+    font: 700 clamp(22px, 3.8vw, 40px) var(--font-code)
+}
+
+:where(.method-host) .tile8 b {
+    padding: 3px
+}
+
+:where(.method-host) .tile8.lit8 {
+    background: linear-gradient(140deg, #ffffff33, transparent 68%), var(--hue);
+    color: var(--surface-101d2a, #101d2a);
+    border-color: #fffc
+}
+
+:where(.method-host) #trophy8 .tile8 small {
+    color: inherit
+}
+
+:where(.method-host) .nav8 {
+    font-size: 12px;
+    color: var(--ink);
+    justify-content: center
+}
+
+:where(.method-host) #faces8 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px
+}
+
+:where(.method-host) #trophy8 #faces8 button {
+    padding: 9px;
+    text-align: left;
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) #detail8,
+:where(.method-host) #unlock8 {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--surface-405065, #405065)
+}
+
+:where(.method-host) #detail8 h3 {
+    margin: 5px 0
+}
+
+:where(.method-host) #detail8 p {
+    margin: 5px 0
+}
+
+:where(.method-host) .export8 label {
+    font-size: 13px;
+    width: min(100%, 210px)
+}
+
+:where(.method-host) .export8 {
+    gap: 9px
+}
+
+:where(.method-host) #trophy8 #pdf8 {
+    background: #ff9d50;
+    color: var(--surface-181e29, #181e29);
+    font-weight: bold;
+    padding: 13px
+}
+
+:where(.method-host) #secret8 {
+    margin-top: 14px;
+    background: var(--surface-0e1621, #0e1621);
+    border-radius: 12px;
+    padding: 13px
+}
+
+:where(.method-host) #secret8 summary {
+    cursor: pointer;
+    color: var(--orange);
+    display: list-item
+}
+
+:where(.method-host) #riddle8 button {
+    margin: 3px
+}
+
+@media(max-width:680px) {
+    :where(.method-host) .columns8 {
+        grid-template-columns: 1fr;
+        gap: 12px
+    }
+
+    :where(.method-host) #stage8 {
+        height: 204px;
+        --half: 53px
+    }
+
+    :where(.method-host) .ring8 {
+        width: 200px
+    }
+
+    :where(.method-host) .inner8 {
+        width: 172px
+    }
+
+    :where(.method-host) #trophy8 #faces8 button {
+        font-size: 12px
+    }
+
+    :where(.method-host) .export8>* {
+        width: 100%
+    }
+
+    :where(.method-host) #cubeBtn,
+    :where(.method-host) #reset {
+        font-size: 12px;
+        padding: 8px;
+        margin: 0
+    }
+
+    :where(.method-host) header .brand span {
+        display: none
+    }
+
+    :where(.method-host) .nav8 {
+        font-size: 11px
+    }
+
+    :where(.method-host) #trophy8 {
+        max-width: 96vw
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    :where(.method-host) #solid8 {
+        transition: none
+    }
+}
+
+
+:where(.method-host) #trophy8 {
+    width: min(900px, 96vw);
+    --reward-header-height: 54px;
+    padding: 0 24px 16px;
+    scrollbar-width: thin
+}
+
+:where(.method-host) #trophy8 [hidden] {
+    display: none !important
+}
+
+:where(.method-host) #trophy8 .top8 {
+    height: var(--reward-header-height);
+    background: var(--surface-161f2d, #161f2d);
+    padding: 12px 0 7px;
+    top: 0;
+    z-index: 10
+}
+
+:where(.method-host) #counter9 {
+    margin-left: auto;
+    font: 14px var(--font-code);
+    color: var(--orange)
+}
+
+:where(.method-host) #tabs9 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    position: sticky;
+    top: var(--reward-header-height);
+    padding: 4px 0 12px;
+    z-index: 9;
+    background: var(--surface-161f2d, #161f2d)
+}
+
+:where(.method-host) #trophy8 #tabs9 button[aria-pressed=true] {
+    background: var(--surface-34271f, #34271f);
+    border-color: #ff9447;
+    color: var(--orange)
+}
+
+:where(.method-host) #trophy8 section {
+    padding: 10px 0
+}
+
+:where(.method-host) #trophy8 #faces8 button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px
+}
+
+:where(.method-host) #faces8 svg {
+    width: 24px;
+    flex-shrink: 0
+}
+
+:where(.method-host) .tile8 svg {
+    width: clamp(48px, 6vw, 78px)
+}
+
+:where(.method-host) #orbit9 {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: grid;
+    place-items: center
+}
+
+:where(.method-host) #orbit9 i {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #79ccff;
+    border-radius: 50%;
+    background: var(--surface-21344e, #21344e);
+    color: var(--blue);
+    padding: 7px;
+    position: absolute;
+    opacity: 0
+}
+
+:where(.method-host) #orbit9 i:nth-child(odd) {
+    color: var(--orange);
+    border-color: currentColor
+}
+
+:where(.method-host) #solid8 {
+    transition: transform .65s cubic-bezier(.15, .83, .26, 1.08)
+}
+
+:where(.method-host) #stage8 {
+    --radius: 106px;
+    background: linear-gradient(#7294b215 1px, transparent 1px), linear-gradient(90deg, #7294b215 1px, transparent 1px);
+    background-size: 39px 39px;
+    border-radius: 18px
+}
+
+:where(.method-host) #sign9,
+:where(.method-host) #save9 {
+    border-top: 1px solid var(--surface-39495b, #39495b);
+    margin-top: 12px;
+    padding: 12px 0;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.55
+}
+
+:where(.method-host) #save9 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between
+}
+
+:where(.method-host) #save9 button {
+    font-size: 12px
+}
+
+:where(.method-host) #save9 input {
+    accent-color: #ff9044;
+    vertical-align: middle
+}
+
+:where(.method-host) #notice9:not(:empty) {
+    width: 100%
+}
+
+:where(.method-host) .cover9 {
+    padding: 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--surface-0d1826, #0d1826), var(--surface-20364a, #20364a));
+    border: 1px solid #54687a;
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) #trophy8 .cover9 h2 {
+    font-size: 26px
+}
+
+:where(.method-host) .cover9 b {
+    max-width: 100%
+}
+
+:where(.method-host) #trophy8 #book9 a {
+    display: inline-block
+}
+
+:where(.method-host) #trophy8 #exportStatus {
+    font-size: 13px;
+    color: var(--blue)
+}
+
+:where(.method-host) .docs9,
+:where(.method-host) .options9 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 12px 0
+}
+
+:where(.method-host) .options9 {
+    grid-template-columns: repeat(2, 1fr)
+}
+
+:where(.method-host) #case9 article {
+    background: var(--surface-101a28, #101a28);
+    padding: 16px;
+    border: 1px solid var(--surface-35516b, #35516b);
+    border-radius: 16px;
+    margin-bottom: 8px
+}
+
+:where(.method-host) #case9 h3 {
+    margin: 8px 0
+}
+
+:where(.method-host) #case9 [role=status] {
+    color: var(--blue)
+}
+
+:where(.method-host) #trophy8 button:disabled {
+    opacity: .55;
+    cursor: default
+}
+
+@media(max-width:680px) {
+    :where(.method-host) #trophy8 {
+        padding: 0 10px 10px
+    }
+
+    :where(.method-host) #trophy8 .top8 {
+        padding: 7px 0
+    }
+
+    :where(.method-host) #tabs9 {
+        gap: 3px
+    }
+
+    :where(.method-host) #trophy8 #tabs9 button,
+    :where(.method-host) #trophy8 #faces8 button,
+    :where(.method-host) #trophy8 .nav8 button,
+    :where(.method-host) #trophy8 #case9 button {
+        font-size: 12px;
+        padding: 8px 4px;
+        min-height: 42px
+    }
+
+    :where(.method-host) #trophy8 .top8 small {
+        font-size: 10px
+    }
+
+    :where(.method-host) .docs9 {
+        grid-template-columns: 1fr 1fr
+    }
+
+    :where(.method-host) .options9 {
+        grid-template-columns: 1fr
+    }
+
+    :where(.method-host) #stage8 {
+        --radius: 77px
+    }
+
+    :where(.method-host) #orbit9 i {
+        width: 36px;
+        height: 36px
+    }
+
+    :where(.method-host) .cover9 svg {
+        width: 84px
+    }
+
+    :where(.method-host) #trophy8 .cover9 h2 {
+        font-size: 19px
+    }
+
+    :where(.method-host) .cover9 {
+        padding: 10px;
+        gap: 2px
+    }
+
+    :where(.method-host) #faces8 svg {
+        width: 17px
+    }
+
+    :where(.method-host) #trophy8 #faces8 button {
+        gap: 4px
+    }
+
+    :where(.method-host) #trophy8 .top8 button {
+        padding: 8px 10px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    :where(.method-host) #trophy8 * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+:where(.method-host) #trophy8 .nav8 button {
+    min-width: 42px;
+    min-height: 42px
+}
+
+:where(.method-host) #trophy8 .nav8 {
+    gap: 4px
+}
+
+:where(.method-host) #case9 button {
+    min-height: 43px
+}
+
+:where(.method-host) #save9 input {
+    width: 18px;
+    height: 18px
+}
+
+@media(max-width:370px) {
+    :where(.method-host) #trophy8 #replay8 {
+        font-size: 11px
+    }
+}
+
+
+:where(.method-host) #trophy8 {
+    scroll-padding-top: 122px;
+    scroll-padding-bottom: 16px
+}
+
+:where(.method-host) #trophy8 :focus-visible {
+    outline: 2px solid #78ccff;
+    outline-offset: 2px
+}
+
+:where(.method-host) #trophy8 #stage8 {
+    overflow: clip
+}
+
+:where(.method-host) #trophy8 #solid8 {
+    transition: transform .63s cubic-bezier(.15, .83, .26, 1.05)
+}
+
+:where(.method-host) #trophy8 .tile8 {
+    place-items: center;
+    display: grid;
+    place-content: center
+}
+
+:where(.method-host) #trophy8 .tile8 svg {
+    width: calc(var(--half) * 1.06)
+}
+
+:where(.method-host) #preferences10,
+:where(.method-host) .follow10 {
+    margin: 10px 0;
+    color: var(--blue);
+    font-size: 14px
+}
+
+:where(.method-host) #preferences10 summary,
+:where(.method-host) .follow10 summary {
+    cursor: pointer;
+    display: list-item;
+    padding: 8px 0
+}
+
+:where(.method-host) #summary10,
+:where(.method-host) #gate8 {
+    color: var(--blue);
+    font-size: 14px
+}
+
+:where(.method-host) #trophy8 #sign9 {
+    padding: 8px 0;
+    margin-top: 8px
+}
+
+:where(.method-host) #trophy8 #sign9 p {
+    margin: 2px 0 6px
+}
+
+:where(.method-host) #trophy8 .docs9 {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+:where(.method-host) #trophy8 .docs9 button:last-child {
+    grid-column: span 2
+}
+
+:where(.method-host) #case9 .controls10 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px
+}
+
+:where(.method-host) #case9 .controls10 button {
+    flex: 1
+}
+
+:where(.method-host) .paper10 {
+    border: 1px solid var(--surface-3c5971, #3c5971);
+    border-radius: 12px;
+    padding: 14px;
+    background: var(--surface-1a2939, #1a2939);
+    line-height: 1.55;
+    font-size: 14px
+}
+
+:where(.method-host) .paper10 table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 14px/1.6 var(--font-code)
+}
+
+:where(.method-host) .paper10 th,
+:where(.method-host) .paper10 td {
+    text-align: center;
+    padding: 6px 2px;
+    border-bottom: 1px solid var(--surface-3e5670, #3e5670)
+}
+
+:where(.method-host) .paper10 th,
+:where(.method-host) .active10 {
+    color: var(--blue)
+}
+
+:where(.method-host) .active10 {
+    background: var(--surface-243e56, #243e56)
+}
+
+:where(.method-host) #case9 article h3 {
+    margin: 4px 0 8px
+}
+
+:where(.method-host) #case9 h4 {
+    margin: 16px 0 6px
+}
+
+:where(.method-host) .plan10 {
+    display: block;
+    color: var(--blue);
+    max-height: 150px;
+    width: 100%;
+    background: linear-gradient(var(--surface-2c4054, #2c4054) 1px, transparent 1px), linear-gradient(90deg, var(--surface-2c4054, #2c4054) 1px, transparent 1px);
+    background-size: 18px 18px
+}
+
+:where(.method-host) .gantt10 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    text-align: center;
+    font-size: 13px
+}
+
+:where(.method-host) .gantt10 div {
+    background: var(--surface-1b4051, #1b4051);
+    padding: 6px 0;
+    border-radius: 5px
+}
+
+:where(.method-host) .gantt10 b {
+    display: block
+}
+
+:where(.method-host) .gantt10 .closed10 {
+    color: var(--orange);
+    background: var(--surface-4d3025, #4d3025)
+}
+
+:where(.method-host) .gantt10 strong {
+    background: #84d3fc;
+    color: var(--surface-102332, #102332);
+    border-radius: 4px;
+    grid-row: 2
+}
+
+:where(.method-host) .gantt10 strong:last-child {
+    grid-row: 3;
+    background: #ffa862
+}
+
+:where(.method-host) .meter10 {
+    position: relative;
+    background: var(--surface-354763, #354763);
+    height: 16px;
+    border-radius: 8px;
+    margin: 16px 0
+}
+
+:where(.method-host) .meter10 i {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #6ac9ff, #ff9941)
+}
+
+:where(.method-host) .meter10:after {
+    content: '';
+    position: absolute;
+    left: 90%;
+    width: 2px;
+    height: 26px;
+    top: -5px;
+    background: white
+}
+
+:where(.method-host) .screen10 {
+    border: 2px solid #536a84;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--surface-101923, #101923)
+}
+
+:where(.method-host) #trace10 {
+    color: var(--blue)
+}
+
+:where(.method-host) #feedback10 {
+    margin: 10px 0
+}
+
+@media(max-width:680px) {
+    :where(.method-host) #trophy8 {
+        --reward-header-height: 50px;
+        scroll-padding-top: 132px
+    }
+
+    :where(.method-host) #trophy8 .docs9 {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    :where(.method-host) #trophy8 #stage8 {
+        height: 178px;
+        --half: 48px
+    }
+
+    :where(.method-host) #trophy8 .ring8 {
+        width: 174px
+    }
+
+    :where(.method-host) #trophy8 .inner8 {
+        width: 147px
+    }
+
+    :where(.method-host) #trophy8 .columns8 {
+        gap: 7px
+    }
+
+    :where(.method-host) #trophy8 #faces8 button {
+        min-height: 39px;
+        padding: 5px
+    }
+
+    :where(.method-host) #trophy8 #sign9,
+    :where(.method-host) #trophy8 #sign9 p,
+    :where(.method-host) #trophy8 #detail8 p {
+        font-size: 13px;
+        line-height: 1.35
+    }
+
+    :where(.method-host) #trophy8 #detail8 {
+        padding-top: 6px;
+        margin-top: 8px
+    }
+
+    :where(.method-host) #trophy8 #detail8 h3 {
+        margin: 3px 0
+    }
+
+    :where(.method-host) #trophy8 #detail8 p {
+        margin: 4px 0
+    }
+
+    :where(.method-host) #trophy8 .follow10 {
+        margin: 2px 0
+    }
+
+    :where(.method-host) #trophy8 .follow10 summary {
+        padding: 5px 0
+    }
+
+    :where(.method-host) #trophy8 #case9 article {
+        padding: 9px
+    }
+
+    :where(.method-host) #case9 .paper10 {
+        padding: 7px
+    }
+
+    :where(.method-host) .paper10 table {
+        font: 11px/1.4 var(--font-body)
+    }
+
+    :where(.method-host) .gantt10 {
+        font: 10px/1.7 var(--font-body)
+    }
+
+    :where(.method-host) #trophy8 #case9 .controls10 button {
+        font-size: 11px
+    }
+}
+
+@media(max-width:360px) {
+    :where(.method-host) #trophy8 #stage8 {
+        height: 153px;
+        --half: 43px
+    }
+
+    :where(.method-host) #trophy8 .ring8 {
+        width: 148px
+    }
+
+    :where(.method-host) #trophy8 .inner8 {
+        width: 122px
+    }
+
+    :where(.method-host) #trophy8 #sign9 {
+        padding: 3px 0;
+        margin-top: 3px
+    }
+
+    :where(.method-host) #trophy8 #detail8 {
+        padding-top: 2px
+    }
+}
+
+:where(.method-host) #trophy8 #case9 button:disabled {
+    opacity: .6
+}
+
+:where(.method-host) #case9 .demo11 {
+    margin: 12px 0;
+    border-style: dashed
+}
+
+:where(.method-host) #case9 .layout11 {
+    display: grid;
+    grid-template-columns: minmax(155px, 30%) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start
+}
+
+:where(.method-host) .tasks11,
+:where(.method-host) .fields11,
+:where(.method-host) .fields11 label {
+    display: grid;
+    gap: 8px;
+    min-width: 0
+}
+
+:where(.method-host) .tasks11 button {
+    text-align: left;
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) .tasks11 span {
+    display: block;
+    font: 12px var(--font-code);
+    margin-bottom: 5px
+}
+
+:where(.method-host) .fields11 label {
+    font-weight: bold;
+    font-size: 14px
+}
+
+:where(.method-host) .fields11 select {
+    font: inherit;
+    min-width: 0;
+    width: 100%;
+    padding: 10px 6px;
+    border-radius: 9px;
+    color: inherit;
+    background: var(--surface-182330, #182330);
+    border: 1px solid #637186;
+    min-height: 44px
+}
+
+:where(.method-host) #case9 progress {
+    width: 100%;
+    accent-color: #66c6ff
+}
+
+:where(.method-host) #case9 .proof11 {
+    border-left: 3px solid #ff892e;
+    padding-left: 12px;
+    margin: 12px 0
+}
+
+:where(.method-host) .bar11 {
+    display: grid;
+    grid-template-columns: 3120fr 104fr 480fr;
+    height: 16px;
+    gap: 2px
+}
+
+:where(.method-host) .bar11 span {
+    background: #75caff
+}
+
+:where(.method-host) .bar11 i {
+    background: #fe8344
+}
+
+:where(.method-host) .bar11 b {
+    background: #d7e5ef
+}
+
+:where(.method-host) #solid8>* {
+    background-image: linear-gradient(135deg, #fff2, transparent 58%, #0002)
+}
+
+@media(max-width:720px) {
+    :where(.method-host) #case9 .layout11 {
+        grid-template-columns: 100%
+    }
+
+    :where(.method-host) .tasks11 {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    :where(.method-host) #case9 .tasks11 button {
+        font-size: 12px;
+        padding: 7px
+    }
+
+    :where(.method-host) .tasks11 span {
+        font-size: 10px
+    }
+}
+
+:where(.method-host) #case9 .pick12,
+:where(.method-host) .metrics12 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 9px;
+    margin: 14px 0
+}
+
+:where(.method-host) #case9 .pick12 button {
+    text-align: left;
+    padding: 10px 12px;
+    min-height: 44px
+}
+
+:where(.method-host) #case9 [data-pick][aria-pressed=true],
+:where(.method-host) #case9 .options9 button[aria-pressed=true] {
+    background: var(--surface-153147, #153147);
+    color: var(--blue);
+    border-color: #70ceff
+}
+
+:where(.method-host) #month12 {
+    padding: 18px 0;
+    border-top: 1px solid var(--surface-495763, #495763);
+    margin: 18px 0
+}
+
+:where(.method-host) .metrics12 div,
+:where(.method-host) .trace12 {
+    background: var(--surface-152638, #152638);
+    border-left: 3px solid #72caff;
+    padding: 10px;
+    color: var(--blue);
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) .metrics12 div:last-child {
+    border-color: #ff8b3d;
+    color: var(--orange)
+}
+
+:where(.method-host) #trophy8 .trace12 {
+    font: 14px/1.45 var(--font-body);
+    text-align: left;
+    margin: 8px 0
+}
+
+:where(.method-host) #case9 [data-build]:disabled {
+    opacity: .55
+}
+
+:where(.method-host) #case9 button:focus-visible {
+    outline: 2px solid #8adfff;
+    outline-offset: 2px
+}
+
+:where(.method-host) #case9 .pick12 {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+@media(max-width:650px) {
+    :where(.method-host) #case9 .pick12 {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    :where(.method-host) #case9 .pick12 button {
+        padding: 9px;
+        overflow-wrap: anywhere
+    }
+}
+
+:where(.method-host) #case9 #action11,
+:where(.method-host) #case9 #month12,
+:where(.method-host) #case9 #docTitle {
+    scroll-margin-top: 115px
+}
+
+:where(.method-host) #case9 .goals13,
+:where(.method-host) #case9 .panel13,
+:where(.method-host) #case9 .hist13 {
+    border: 1px solid var(--surface-405367, #405367);
+    background: var(--surface-152333, #152333);
+    padding: 14px;
+    border-radius: 14px;
+    margin: 12px 0
+}
+
+:where(.method-host) #case9 .goals13 b,
+:where(.method-host) #case9 .hist13 summary {
+    color: var(--blue)
+}
+
+:where(.method-host) #case9 .hist13 summary {
+    cursor: pointer
+}
+
+:where(.method-host) #case9 .hist13 ol {
+    max-height: 225px;
+    overflow: auto;
+    padding-left: 28px
+}
+
+:where(.method-host) #case9 .panel13 label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--surface-374556, #374556);
+    padding: 10px 0
+}
+
+:where(.method-host) #case9 .panel13 select {
+    background: var(--surface-0d1926, #0d1926);
+    color: var(--ink);
+    font: inherit;
+    border: 1px solid #658097;
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 6px;
+    width: 135px
+}
+
+:where(.method-host) #case9 .panel13 strong {
+    color: var(--green)
+}
+
+:where(.method-host) #case9 .miss13 {
+    color: var(--orange) !important;
+    border-left: 3px solid #ff9046;
+    padding-left: 10px
+}
+
+:where(.method-host) #case9 .compare13 {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1fr;
+    font-size: clamp(12px, 2vw, 16px);
+    margin: 12px 0
+}
+
+:where(.method-host) #case9 .compare13>* {
+    padding: 10px 4px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--surface-3b5062, #3b5062)
+}
+
+:where(.method-host) #case9 .compare13>*:nth-child(3n) {
+    color: var(--green);
+    background: var(--surface-193139, #193139)
+}
+
+:where(.method-host) #case9 [data-tie][aria-pressed=true] {
+    color: var(--blue);
+    background: var(--surface-183555, #183555);
+    border-color: #65c3ff
+}
+
+:where(.method-host) #case9 .goals13 p {
+    font-size: 14px;
+    margin: 6px 0
+}
+
+:where(.method-host) #case9 #month12 {
+    scroll-margin: 106px 0 0
+}
+
+:where(.method-host) #month12 button[aria-pressed=true] {
+    background: var(--surface-193952, #193952) !important;
+    color: var(--blue) !important;
+    border-color: #76d3ff !important
+}
+
+:where(.method-host) #month12 .goals13 {
+    margin: 12px 0;
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) #month12 h4 {
+    margin: 14px 0 6px
+}
+
+:where(.method-host) #month12 .panel13 b {
+    color: var(--orange)
+}
+
+:where(.method-host) #case9 button {
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) #case9 .hist13 li {
+    margin-bottom: 6px
+}
+
+:where(.method-host) #month12 button.primary {
+    margin-block: 5px
+}
+
+:where(.method-host) #month12 .configLab,
+:where(.method-host) #month12 .slidersLab {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+    gap: 10px;
+    margin: 12px 0
+}
+
+:where(.method-host) #month12 .configLab button {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 12px
+}
+
+:where(.method-host) .slidersLab label {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    font-size: 14px
+}
+
+:where(.method-host) .slidersLab input {
+    width: 100%;
+    margin: 0;
+    accent-color: #74cdff;
+    min-height: 32px
+}
+
+:where(.method-host) .slidersLab output {
+    color: var(--blue);
+    font: 14px var(--font-code)
+}
+
+:where(.method-host) .flowLab {
+    background: var(--surface-101b28, #101b28);
+    padding: 14px;
+    border: 1px solid var(--surface-374958, #374958);
+    border-radius: 14px;
+    margin: 16px 0
+}
+
+:where(.method-host) .flowLab header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--blue)
+}
+
+:where(.method-host) .trackLab {
+    position: relative;
+    border-bottom: 1px dashed #516272;
+    height: 43px;
+    text-align: center;
+    padding-top: 6px;
+    font-size: 13px
+}
+
+:where(.method-host) .trackLab i {
+    position: absolute;
+    height: 10px;
+    width: 10px;
+    background: #ff923f;
+    bottom: -5px;
+    left: 0;
+    animation: method-travelLab var(--travel) linear var(--wait) both
+}
+
+:where(.method-host) .trackLab i.reverseLab {
+    background: #69ceff;
+    animation-direction: reverse
+}
+
+@keyframes method-travelLab {
+    0% {
+        left: 0;
+        opacity: 0
+    }
+
+    1% {
+        opacity: 1
+    }
+
+    100% {
+        left: calc(100% - 10px);
+        opacity: 1
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    :where(.method-host) .trackLab i {
+        animation: none;
+        left: 95%
+    }
+
+    :where(.method-host) .trackLab i.reverseLab {
+        left: 0
+    }
+}
+
+:where(.method-host) .labAwards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 15px 0
+}
+
+:where(.method-host) .medal {
+    border: 1px solid #387a73;
+    background: var(--surface-103035, #103035);
+    color: var(--green);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 13px
+}
+
+:where(.method-host) #month12 button {
+    margin: 4px 2px;
+    max-width: 100%
+}
+
+
+:where(.method-host) .largeRef {
+    font-size: 1.28em !important
+}
+
+:where(.method-host) .largeRef p {
+    font-size: inherit !important
+}
+
+:where(.method-host) #month12 .flowLab {
+    scroll-margin: 120px 0 16px
+}
+
+:where(.method-host) #month12 .hist13 ol {
+    max-height: 300px
+}
+
+:where(.method-host) #month12 button:disabled {
+    cursor: not-allowed
+}
+
+:where(.method-host) #month12 .trackLab {
+    font-size: 12px
+}
+
+:where(.method-host) #month12 [data-row][aria-pressed=true] {
+    border-color: #6ecbff
+}
+
+:where(.method-host) #month12 .pick12 {
+    grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr))
+}
+
+:where(.method-host) #panel .workshop-hint {
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px 0;
+    border: 1px solid var(--surface-40617e, #40617e);
+    border-radius: 12px;
+    background: var(--surface-152838, #152838);
+    color: var(--ink)
+}
+
+:where(.method-host) #panel .workshop-hint summary {
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: .875rem;
+    line-height: 1.7;
+    text-wrap: balance;
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 650
+}
+
+:where(.method-host) #panel .workshop-hint p {
+    margin: 0 12px 12px;
+    max-width: 60ch;
+}
+
+:where(.method-host) .top>div:first-child>p {
+    display: block !important;
+    line-height: 1.55;
+    max-width: 62ch;
+    color: var(--ink);
+    font-size: 15px;
+    margin-top: 8px
+}
+
+:where(.method-host) #month12 .largeRef p {
+    font-size: 21px !important;
+    line-height: 1.55
+}
+
+:where(.method-host) .body {
+    display: grid;
+    gap: 12px
+}
+
+:where(.method-host) .body>* {
+    margin: 0
+}
+
+:where(.method-host) .body .buttons {
+    margin: 6px 0 0;
+    padding-top: 14px
+}
+
+:where(.method-host) .body .buttons small {
+    font-size: 10px;
+    max-width: 45%
+}
+
+:where(.method-host) .picks {
+    display: grid;
+    gap: 7px
+}
+
+:where(.method-host) .choice {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+    font-size: 14px;
+    padding: 10px 12px
+}
+
+:where(.method-host) .choice .letter {
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    border: 1px solid var(--surface-49515d, #49515d);
+    border-radius: 8px;
+    font: 12px var(--font-code);
+    color: var(--blue)
+}
+
+:where(.method-host) .choice small {
+    display: block;
+    text-transform: none;
+    font: 400 .875rem/1.5 var(--font-body);
+    letter-spacing: 0;
+    margin-top: 3px
+}
+
+:where(.method-host) .choice[aria-pressed=true] {
+    border-color: #ff973c;
+    background: var(--surface-332920, #332920)
+}
+
+:where(.method-host) .choice[aria-pressed=true] .letter {
+    border-color: var(--orange);
+    color: var(--orange)
+}
+
+:where(.method-host) .testlist {
+    border: 1px solid var(--surface-3c4653, #3c4653);
+    border-radius: 13px;
+    padding: 10px;
+    background: var(--surface-15191f, #15191f)
+}
+
+:where(.method-host) .testhead,
+:where(.method-host) .testlist summary {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1.15fr 1fr;
+    gap: 6px;
+    font-size: 13px;
+    align-items: center;
+    overflow-wrap: anywhere
+}
+
+:where(.method-host) .testlist summary {
+    cursor: pointer;
+    padding: 9px 0;
+    border-top: 1px solid var(--surface-313741, #313741)
+}
+
+:where(.method-host) .testlist summary span:first-child:before {
+    content: '＋ ';
+    color: var(--blue)
+}
+
+:where(.method-host) .testlist details[open] summary span:first-child:before {
+    content: '− '
+}
+
+:where(.method-host) .testhead,
+:where(.method-host) .extra {
+    font: 11px var(--font-code);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--blue);
+    padding: 4px 0 10px
+}
+
+:where(.method-host) .extra {
+    display: block;
+    color: var(--orange);
+    margin-top: 7px
+}
+
+:where(.method-host) .testlist details p {
+    font-size: 13px;
+    padding: 3px 4px 11px
+}
+
+:where(.method-host) .summary,
+:where(.method-host) .log {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 14px
+}
+
+:where(.method-host) .log {
+    justify-content: flex-start
+}
+
+:where(.method-host) .log span {
+    border: 1px solid var(--surface-455264, #455264);
+    border-radius: 8px;
+    padding: 5px 9px;
+    color: var(--blue)
+}
+
+:where(.method-host) .warn {
+    border-left: 2px solid var(--orange);
+    padding-left: 12px;
+    color: var(--orange)
+}
+
+:where(.method-host) button:disabled {
+    opacity: .6
+}
+
+:where(.method-host) button:disabled:hover {
+    background: var(--surface-242b33, #242b33);
+    border-color: var(--line)
+}
+
+:where(.method-host) .primary:disabled:hover {
+    background: #ff933f
+}
+
+:where(.method-host) .panel h2 {
+    margin-bottom: 14px
+}
+
+:where(.method-host) .body h3 {
+    margin-top: 4px
+}
+
+:where(.method-host) .body .note {
+    font-size: 15px
+}
+
+:where(.method-host) .body .note small {
+    font-size: 10px
+}
+
+:where(.method-host) .body .chips {
+    margin: 0
+}
+
+:where(.method-host) .panel {
+    min-width: 0
+}
+
+:where(.method-host) .body,
+:where(.method-host) .testlist {
+    min-width: 0
+}
+
+:where(.method-host) .metrics strong {
+    font-size: 16px
+}
+
+:where(.method-host) .case {
+    font-size: 13px
+}
+
+:where(.method-host) .case .num {
+    padding-right: 3px
+}
+
+:where(.method-host) .board {
+    top: 12px
+}
+
+:where(.method-host) .body .buttons .primary {
+    text-align: center
+}
+
+:where(.method-host) .body .picks>.primary {
+    font-size: 14px
+}
+
+@media(min-width:901px) and (max-height:810px) {
+    :where(.method-host) .top {
+        margin: 11px 0
+    }
+
+    :where(.method-host) h1 {
+        font-size: 36px
+    }
+
+    :where(.method-host) .case {
+        padding: 9px
+    }
+
+    :where(.method-host) .body {
+        gap: 9px
+    }
+
+    :where(.method-host) .panel h2 {
+        margin: 7px 0 10px;
+        font-size: 24px
+    }
+
+    :where(.method-host) .body p,
+    :where(.method-host) .body .note {
+        font-size: 14px
+    }
+
+    :where(.method-host) .body .note {
+        padding: 10px 14px
+    }
+
+    :where(.method-host) .choice {
+        padding: 8px 10px
+    }
+
+    :where(.method-host) .body .buttons {
+        padding-top: 10px
+    }
+
+    :where(.method-host) .panel {
+        padding: 18px 22px
+    }
+
+    :where(.method-host) .top p {
+        font-size: 14px
+    }
+}
+
+@media(max-width:540px) {
+
+    :where(.method-host) .testhead,
+    :where(.method-host) .testlist summary {
+        font-size: 11px;
+        gap: 3px;
+        grid-template-columns: 1.5fr 1fr 1.2fr 1fr
+    }
+
+    :where(.method-host) .testhead {
+        font-size: 9px
+    }
+
+    :where(.method-host) .testlist {
+        padding: 7px
+    }
+
+    :where(.method-host) .metrics strong {
+        font-size: 12px
+    }
+
+    :where(.method-host) .body .buttons {
+        flex-wrap: wrap
+    }
+
+    :where(.method-host) .body .buttons small {
+        max-width: 100%
+    }
+
+    :where(.method-host) .body .buttons button {
+        flex: auto
+    }
+
+    :where(.method-host) .panel {
+        padding: 14px
+    }
+
+    :where(.method-host) .case {
+        font-size: 12px
+    }
+
+    :where(.method-host) .foot {
+        padding-bottom: 32px
+    }
+
+    :where(.method-host) .choice {
+        font-size: 14px
+    }
+}
+
+:where(.method-host) .bench {
+    padding: 10px 12px;
+    background: var(--surface-131a22, #131a22);
+    border-radius: 12px
+}
+
+:where(.method-host) .bench>div {
+    display: flex;
+    gap: 7px;
+    margin: 6px 0;
+    flex-wrap: wrap
+}
+
+:where(.method-host) .bench input,
+:where(.method-host) .bench select {
+    background: var(--surface-242d38, #242d38);
+    color: #fff;
+    min-width: 0;
+    max-width: 100%;
+    font: 14px var(--font-body);
+    padding: 8px;
+    border: 1px solid #536274;
+    border-radius: 8px
+}
+
+:where(.method-host) .bench input {
+    width: 91px
+}
+
+:where(.method-host) .bench output {
+    font: 13px/1.45 var(--font-body);
+    color: var(--blue)
+}
+
+:where(.method-host) .bench small {
+    font-size: 11px
+}
+
+@media(max-width:540px) {
+    :where(.method-host) .top {
+        margin: 12px 0
+    }
+
+    :where(.method-host) .top p {
+        font-size: 13px
+    }
+
+    :where(.method-host) .top h1 {
+        font-size: 29px;
+        margin: 4px 0
+    }
+
+    :where(.method-host) .dial {
+        max-height: 28vh;
+        min-height: 220px
+    }
+
+    :where(.method-host) .step:nth-of-type(2) {
+        right: 1%
+    }
+
+    :where(.method-host) .step:nth-of-type(4) {
+        left: 1%
+    }
+
+    :where(.method-host) .board>.row {
+        padding: 6px 13px 0
+    }
+
+    :where(.method-host) .metrics {
+        padding: 9px 13px
+    }
+
+    :where(.method-host) #cases {
+        gap: 6px;
+        margin-bottom: 10px
+    }
+
+    :where(.method-host) .step {
+        min-width: 70px;
+        font-size: 11px
+    }
+
+    :where(.method-host) .step b {
+        font-size: 9px
+    }
+
+    :where(.method-host) .body .buttons small {
+        display: none
+    }
+}
+
+.method-host[data-theme=light] {
+    color-scheme: light;
+    --green: #096544;
+    --surface-15191f: #faf6ec;
+    --surface-232933: #f0ebdd;
+    --surface-283849: #f0ebdd;
+    --surface-455264: #c6bfaf;
+    --surface-1e232b: #faf6ec;
+    --surface-1f2630: #f0ebdd;
+    --surface-34271f: #f0ebdd;
+    --surface-1b212a: #faf6ec;
+    --surface-3b424d: #c6bfaf;
+    --surface-222934: #f0ebdd;
+    --surface-49515b: #c6bfaf;
+    --surface-223341: #f0ebdd;
+    --surface-1a2b36: #f0ebdd;
+    --surface-535b65: #c6bfaf;
+    --surface-17191d: #faf6ec;
+    --surface-323a44: #f0ebdd;
+    --surface-191e26: #faf6ec;
+    --surface-35291f: #f0ebdd;
+    --surface-1a222d: #faf6ec;
+    --surface-394451: #c6bfaf;
+    --surface-173932: #f0ebdd;
+    --surface-20504a: #c6bfaf;
+    --surface-19262d: #faf6ec;
+    --surface-142827: #faf6ec;
+    --surface-495363: #c6bfaf;
+    --surface-161d25: #faf6ec;
+    --surface-1e242d: #faf6ec;
+    --surface-161c23: #faf6ec;
+    --surface-11151b: #faf6ec;
+    --surface-47515d: #c6bfaf;
+    --surface-13181e: #faf6ec;
+    --surface-38271e: #f0ebdd;
+    --surface-402c21: #f0ebdd;
+    --surface-4c3220: #f0ebdd;
+    --surface-141d27: #faf6ec;
+    --surface-405a74: #c6bfaf;
+    --surface-35495e: #c6bfaf;
+    --surface-15283b: #f0ebdd;
+    --surface-131a23: #faf6ec;
+    --surface-485766: #c6bfaf;
+    --surface-1f2935: #f0ebdd;
+    --surface-352821: #f0ebdd;
+    --surface-0e1621: #faf6ec;
+    --surface-1d2634: #f0ebdd;
+    --surface-405369: #c6bfaf;
+    --surface-394056: #f0ebdd;
+    --surface-0d1825: #faf6ec;
+    --surface-34516d: #c6bfaf;
+    --surface-101924: #faf6ec;
+    --surface-465468: #c6bfaf;
+    --surface-21344c: #f0ebdd;
+    --surface-121821: #faf6ec;
+    --surface-162331: #faf6ec;
+    --surface-18283e: #f0ebdd;
+    --surface-101d2a: #faf6ec;
+    --surface-405065: #c6bfaf;
+    --surface-181e29: #faf6ec;
+    --surface-161f2d: #faf6ec;
+    --surface-21344e: #f0ebdd;
+    --surface-39495b: #c6bfaf;
+    --surface-0d1826: #faf6ec;
+    --surface-20364a: #f0ebdd;
+    --surface-101a28: #faf6ec;
+    --surface-35516b: #c6bfaf;
+    --surface-3c5971: #c6bfaf;
+    --surface-1a2939: #f0ebdd;
+    --surface-3e5670: #c6bfaf;
+    --surface-243e56: #f0ebdd;
+    --surface-2c4054: #f0ebdd;
+    --surface-1b4051: #f0ebdd;
+    --surface-4d3025: #f0ebdd;
+    --surface-102332: #faf6ec;
+    --surface-354763: #c6bfaf;
+    --surface-101923: #faf6ec;
+    --surface-182330: #faf6ec;
+    --surface-153147: #f0ebdd;
+    --surface-495763: #c6bfaf;
+    --surface-152638: #faf6ec;
+    --surface-405367: #c6bfaf;
+    --surface-152333: #faf6ec;
+    --surface-374556: #c6bfaf;
+    --surface-0d1926: #faf6ec;
+    --surface-3b5062: #c6bfaf;
+    --surface-193139: #f0ebdd;
+    --surface-183555: #f0ebdd;
+    --surface-193952: #f0ebdd;
+    --surface-101b28: #faf6ec;
+    --surface-374958: #c6bfaf;
+    --surface-103035: #f0ebdd;
+    --surface-40617e: #c6bfaf;
+    --surface-152838: #faf6ec;
+    --surface-49515d: #c6bfaf;
+    --surface-332920: #f0ebdd;
+    --surface-3c4653: #c6bfaf;
+    --surface-313741: #f0ebdd;
+    --surface-242b33: #f0ebdd;
+    --surface-131a22: #faf6ec;
+    --surface-242d38: #f0ebdd;
+}
+
+:where(.method-host) .wrap {
+    width: 100%;
+    margin: 0;
+    padding: 0
+}
+
+:where(.method-host) .top {
+    margin-block: 1rem
+}
+
+:where(.method-host) header h2 {
+    font: 400 clamp(1.05rem, 3vw, 2rem)/1.3 var(--font-display);
+    margin: 0 auto 0 0
+}
+
+:where(.method-host) .top p {
+    max-width: 60ch
+}
+
+:where(.method-host) .workshop [hidden] {
+    display: none !important
+}
+
+:where(.method-host) .workshop header {
+    height: auto;
+    margin-top: 1.5rem;
+    padding-bottom: .6rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px
+}
+
+:where(.method-host) .workshop button {
+    min-height: 44px
+}
+
+:where(.method-host) .regressions { display: block; }
+:where(.method-host) .workshop .board > .row { background: var(--dark); }
+:where(.method-host) .workshop { scroll-margin-top: 5rem; }
+@media (max-width: 550px) { :where(.method-host) .panel h2, :where(.method-host) .panel h3 { padding-right: 2rem; } }
+
+.method-host[data-theme=light] .board { background: #f0ebdd; }
+@media (max-width: 430px) {
+    :where(.method-host) header h2 { font-size: .95rem; }
+    :where(.method-host) header #reset { font-size: .8rem; padding: 6px; }
+}

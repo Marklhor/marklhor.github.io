@@ -26,7 +26,7 @@ describe("À propos", () => {
     it("utilise les actions partagées avec leur destination et leur infobulle", () => {
         const buttons = renderPage().findAllComponents(MarklhorActionButton);
         expect(buttons.map(button => button.props("to") ?? button.props("href"))).toEqual([
-            "/mon-parcours", "/github", "https://timmyweatherhead.github.io/site-cours/",
+            "/ma-methode", "/mon-parcours", "/github", "https://timmyweatherhead.github.io/site-cours/",
         ]);
         buttons.forEach(button => expect(button.attributes("title")).toBe(button.text()));
     });

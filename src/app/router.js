@@ -7,14 +7,23 @@ import { routes as parcoursRoutes } from "../contexts/about";
 import { routes as legalRoutes } from "../contexts/legal";
 import { routes as cvRoutes } from "../contexts/cv";
 import { routes as githubRoutes } from "../contexts/github";
+import { routes as methodRoutes } from "../contexts/method";
 
-import { pageMetadata } from "../core/domain/pageMetadata.js";
+import { pageMetadata } from "../core/domain";
 
 /* Le router ne connaît que les routes publiques des bounded contexts
    (voir ARCHITECTURE.md — context map). */
 const router = createRouter({
     history: createWebHashHistory(),
-    routes: [...homeRoutes, ...parcoursRoutes, ...aboutRoutes.map(route => ({ ...route, component: () => import("./AboutEntry.vue") })), ...legalRoutes, ...cvRoutes, ...githubRoutes],
+    routes: [
+        ...homeRoutes,
+        ...parcoursRoutes,
+        ...aboutRoutes.map(route => ({ ...route, component: () => import("./AboutEntry.vue") })),
+        ...methodRoutes,
+        ...legalRoutes,
+        ...cvRoutes,
+        ...githubRoutes,
+    ],
     scrollBehavior: (to, from, savedPosition) => {
         // Do not animate the new page through the previous page's scroll offset.
         const instant = hasFooterDrawer(from) && hasFooterDrawer(to);

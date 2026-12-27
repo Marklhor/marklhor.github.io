@@ -1,8 +1,7 @@
 <script setup>
 import AboutSectionTitle from "./AboutSectionTitle.vue";
 import { onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { MarklhorActionButton } from "../../../../core/ui";
-import { useTheme } from "../../../../core/ui/composables/useTheme";
+import { MarklhorActionButton, useTheme } from "../../../../core/ui";
 
 import { courseMotion as controls } from "../../domain/courseMotion";
 

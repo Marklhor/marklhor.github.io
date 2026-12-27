@@ -18,10 +18,7 @@ const Stub = { template: "<div />" };
 function makeRouter() {
     return createRouter({
         history: createMemoryHistory(),
-        routes: [
-            { path: "/", name: "home", component: Stub },
-            { path: "/a-propos", name: "about", component: Stub },
-        ],
+        routes: site.menu.items.filter(item => item.to).map(item => ({ path: item.to, component: Stub })),
     });
 }
 

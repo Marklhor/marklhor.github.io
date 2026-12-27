@@ -27,6 +27,16 @@ import { legal } from "../../domain/legal.content.js";
             <p><strong>{{ legal.motionVersionLabel }}</strong> · {{ legal.motionVersion }}</p>
             <p><a :href="legal.sourceUrl">{{ legal.sourceLabel }}</a></p>
         </section>
+        <section data-keep-whole aria-labelledby="legal-fonts">
+            <h2 id="legal-fonts">{{ legal.fontsTitle }}</h2>
+            <p>{{ legal.fontsText }}</p>
+            <ul class="font-credits">
+                <li v-for="font in legal.fonts" :key="font.name" data-keep-whole>
+                    <a :href="font.url"><strong>{{ font.name }}</strong> · {{ font.license }}</a>
+                    <br>{{ font.credit }}
+                </li>
+            </ul>
+        </section>
     </article>
 </template>
 
@@ -34,7 +44,7 @@ import { legal } from "../../domain/legal.content.js";
 .legal-page {
     width: min(100% - 2rem, 48rem);
     margin-inline: auto;
-    padding-block: clamp(1.5rem, 5vw, 4rem);
+    padding-block: clamp(1.5rem, 5vw, 4rem) 7rem;
     color: var(--color-text);
     line-height: 1.7;
 }
@@ -42,4 +52,6 @@ h1 { font: 400 clamp(1.8rem, 5vw, 3.2rem)/1.2 var(--font-display); }
 section { margin-top: 1.75rem; border-top: 1px solid var(--color-border); }
 h2 { font-size: 1.25rem; }
 a { text-underline-offset: 0.2em; }
+.font-credits { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+.font-credits li + li { margin-top: .75rem; }
 </style>

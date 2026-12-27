@@ -18,6 +18,9 @@ import { siteAbout } from "../../domain/about.content.js";
                     {{ principle.title }}
                 </h2>
                 <p>{{ principle.text }}</p>
+                <MarklhorActionButton v-if="principle.action" :to="principle.action.to" :title="principle.action.label">
+                    {{ principle.action.label }}
+                </MarklhorActionButton>
             </section>
         </div>
 

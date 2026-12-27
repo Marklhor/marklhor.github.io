@@ -4,7 +4,7 @@
    { type: "p", text, reports? } | { type: "citation", text } | { type: "images", items: [{src, alt}] }
    La timeline = { type: "school"|"entreprise"|"rqth", title, href?, lines[], img? }
    ========================================================================== */
-import { cdaReports, nticoReport } from "../../../core/domain/site.content.js";
+import { cdaReports, nticoReport } from "../../../core/domain";
 
 export const intro = {
     title: "Mon parcours",

@@ -66,6 +66,10 @@ jobs:
         run: |
           node check-action-button.mjs chrome
           node check-action-button.mjs firefox
+      - name: Vérifier les sept pages et les deux clauses de la mission
+        run: |
+          node check-first-screen.mjs chrome
+          node scripts/check-method.mjs chrome
       - name: Vérifier le premier affichage en développement
         run: node check-first-paint.mjs
       - name: Vérifier le premier affichage compilé

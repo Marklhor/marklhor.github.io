@@ -1,5 +1,7 @@
 import phiMotion from "../../../../vendor/phimotion-course/manifest.json";
 
+const openFontLicense = "SIL Open Font License 1.1";
+
 export const legal = {
     title: "Mentions légales",
     publisherTitle: "Édition du site",
@@ -21,4 +23,12 @@ export const legal = {
     motionVersion: `v${phiMotion.version} · ${phiMotion.commit.slice(0, 7)}`,
     sourceLabel: "Sources et licence PhiMotion",
     sourceUrl: "/phimotion/course/",
+    fontsTitle: "Polices de caractères",
+    fontsText: "Le site héberge les fichiers de ces quatre familles de caractères. Chaque lien donne accès au texte de la licence applicable.",
+    fonts: [
+        { name: "Inter", credit: "© 2016 The Inter Project Authors", license: openFontLicense, url: "/assets/fonts/inter/LICENSE.txt" },
+        { name: "JetBrains Mono", credit: "© 2020 The JetBrains Mono Project Authors", license: openFontLicense, url: "/assets/fonts/jetbrains-mono/LICENSE.txt" },
+        { name: "IBM Plex Sans", credit: "© 2017, 2018 IBM Corp.", license: openFontLicense, url: "/assets/fonts/ibm-plex-sans/LICENSE.txt" },
+        { name: "Syncopate", credit: "© 2010 Brian J. Bonislawsky DBA Astigmatic (AOETI)", license: "Apache License 2.0", url: "/assets/fonts/syncopate/LICENSE.txt" },
+    ],
 };

@@ -8,6 +8,8 @@ Voir [les règles d’architecture](ARCHITECTURE.md).
 | Socle commun | `src/core/ui` | Ne dépend ni de la page d’accueil ni du parcours. |
 | Accueil | `src/contexts/home/domain` et `ui` | Le domaine fournit le contenu, les libellés et la disposition. HomePage détient la préférence de lecture pour la navigation. TechIconList adapte les images et le cycle de vie Vue. |
 | Parcours | `src/contexts/about` | Garde ses données et sa présentation indépendantes de home. |
+| CV | `src/contexts/cv` | Présente les compétences, les expériences et les formations. |
+| Ma méthode | `src/contexts/method` | Isole les règles des ateliers, la session du visiteur et les adaptateurs du carnet et de la sauvegarde. |
 | Présentation | `src/contexts/site-about` | Présentation du site et de ses projets. |
 | Dépôts GitHub | `src/contexts/github` | Catalogue public par domaine et espace, archives et rapports associés. |
 | Mentions légales | `src/contexts/legal` | Informations légales et confidentialité. |

@@ -45,6 +45,12 @@ src/
       index.js            route de présentation du site
       domain/             textes et liens de présentation
       ui/views/           SiteAboutPage.vue
+    github/               catalogue et filtres des projets
+    method/
+      domain/             règles, cas pédagogiques, preuves et simulations sans Vue
+      application/        orchestration des ateliers et du pilote
+      adapters/           format de sauvegarde V17 et génération du carnet PDF
+      ui/                 composants Vue, composition de la session et effets navigateur
     cv/
       index.js            route du CV public
       domain/             contenu du CV et liens de téléchargement
@@ -100,6 +106,7 @@ masque le texte visible. Pour une commande à icône seule, fournir un
 | core | Toutes | Navigation, identité, pied de page et thème |
 | home | / | Accueil et scène des icônes |
 | about (parcours) | /mon-parcours | Chapitres, timeline, Fibonacci et recommandations |
+| method | /ma-methode | Ateliers PDCA, cube, carnet et mission secrète |
 | site-about | /a-propos | Présentation du site, signature et projets |
 | cv | /cv | CV public et téléchargement PDF |
 | github | /github | Catalogue local des dépôts publics, filtres et téléchargements |

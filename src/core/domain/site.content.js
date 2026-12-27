@@ -41,6 +41,7 @@ export const site = {
         items: [
             { label: "Accueil", to: "/" },
             { label: "Mon parcours", to: "/mon-parcours" },
+            { label: "Ma méthode de travail", to: "/ma-methode" },
             { label: "Mon CV", to: "/cv" },
             { label: "À propos", to: "/a-propos" },
             { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
@@ -71,6 +72,7 @@ export const site = {
                     { label: "Accueil", to: "/" },
                     { label: "À propos", to: "/a-propos" },
                     { label: "Mon parcours", to: "/mon-parcours" },
+                    { label: "Ma méthode de travail", to: "/ma-methode" },
                     { label: "Mon CV", to: "/cv" },
                     { label: "Recommandations", to: { path: "/mon-parcours", query: { section: "recommandations" } } },
                 ],

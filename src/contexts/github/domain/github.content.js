@@ -1,5 +1,5 @@
 import snapshots from "./github.repositories.json";
-import { cdaReports, nticoReport } from "../../../core/domain/site.content.js";
+import { cdaReports, nticoReport } from "../../../core/domain";
 
 export const githubAccounts = [
     { id: "Marklhor", label: "Marklhor", url: "https://github.com/Marklhor?tab=repositories" },
