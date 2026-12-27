@@ -1,5 +1,5 @@
 export const missionCopy = {
-    equipmentNumbers: ["—", "P-021", "P-034"],
+    equipmentNumbers: ["Choisir…", "P-021", "P-034"],
     fields: ["Intervention", "Diagnostic", "Compte rendu"],
     interviewQuestions: [
         ["Qui intervient ?", "Je suis technicienne. Je passe de l’ordinateur au téléphone ou à la tablette."],

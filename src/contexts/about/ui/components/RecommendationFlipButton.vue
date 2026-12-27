@@ -13,8 +13,8 @@ defineProps({
         class="about__reco-toggle"
         :aria-expanded="expanded"
         :aria-controls="targetId"
-        :aria-label="label + ' — ' + name"
-        :title="label + ' — ' + name"
+        :aria-label="label + ' · ' + name"
+        :title="label + ' · ' + name"
     >
         {{ label }}
     </button>

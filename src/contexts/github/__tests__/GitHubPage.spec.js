@@ -87,7 +87,7 @@ describe("page des dépôts GitHub", () => {
         expect(wrapper.findAll(".github-page__card")).toHaveLength(1);
         const card = wrapper.get(".github-page__card");
         expect(card.get(".github-page__tags").text()).toBe("Applications");
-        expect(card.get("h2").text()).toBe("Application web full-stack — Ntico · 2024");
+        expect(card.get("h2").text()).toBe("Application web full-stack · Ntico · 2024");
         expect(card.get("p").text()).toContain("démarche itérative d’amélioration continue");
         expect(card.findAll("a")).toHaveLength(1);
         const report = card.get("a");

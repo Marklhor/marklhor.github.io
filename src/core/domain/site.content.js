@@ -51,7 +51,7 @@ export const site = {
     },
 
     footer: {
-        version: "V2.0 — Vue.js",
+        version: "V2.0 · Vue.js",
         owner: "Patrick Nardi",
         signature: "Marklhor",
         animateCube: "Animer le cube de Marklhor",

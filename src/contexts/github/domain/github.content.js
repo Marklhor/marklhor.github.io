@@ -55,17 +55,17 @@ const editorial = {
     "cours": ["pedagogie", "Cours", "Collection de cours et ressources pédagogiques."],
     "timmyweatherhead.github.io": ["web", "Site Timmy Weatherhead", "Site associé à l’identité Timmy Weatherhead."],
     "2isa2022_projet_fil_rouge_jalon1_appli_laravel": [
-        "web", "Suivi des incidents avec Laravel — 2ISA · 2023",
+        "web", "Suivi des incidents avec Laravel · 2ISA · 2023",
         "Pour le premier jalon du projet fil rouge à 2ISA, j’ai développé un portail en PHP avec Laravel. Les utilisateurs y signalent une panne et échangent avec le service informatique dans un même ticket jusqu’à sa clôture.",
     ],
     "2isa2022_projet_fil_rouge_jalon2_winforms_apirest": [
-        "applications", "Gestion du parc informatique avec WinForms et API REST — 2ISA · 2024",
+        "applications", "Gestion du parc informatique avec WinForms et API REST · 2ISA · 2024",
         "Pour le second jalon du projet fil rouge à 2ISA, j’ai développé en C# une application Windows reliée à une API REST .NET 8. Selon leurs droits, les agents du service informatique peuvent consulter le parc ou gérer les équipements et leurs contrats de maintenance.",
     ],
     "cig_death_first_search_ep2_solution": ["applications", "Death First Search", "Solution C# d’un exercice de programmation."],
     "simplon-powerbi-projet01": [
         "data",
-        "Régularité des TGV — Analyse de performance sous Power BI",
+        "Régularité des TGV · Analyse de performance sous Power BI",
         "Conception d’un tableau de bord interactif dédié à l’analyse de la ponctualité des TGV. Étude des annulations, des retards et de leurs causes à partir de données ferroviaires nationales et internationales couvrant la période 2018–2024.",
     ],
     "2isa_correctionexosphpcda7": ["pedagogie", "Corrections PHP", "Corrections d’exercices PHP."],
@@ -154,7 +154,7 @@ export const catalogue = [
     {
         id: "stage-ntico-2024",
         domain: "applications",
-        title: "Application web full-stack — Ntico · 2024",
+        title: "Application web full-stack · Ntico · 2024",
         report: nticoReport,
         description: "Lors de mon stage de fin de formation CDA, j’ai conçu et développé une application web associant une interface Vue.js à une API REST Java Spring Boot, selon une démarche itérative d’amélioration continue.",
     },

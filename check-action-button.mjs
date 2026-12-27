@@ -6,6 +6,15 @@ import { createServer } from "vite";
 const engine = process.argv[2] || "chrome";
 if (!["chrome", "firefox"].includes(engine)) throw new Error("Choose chrome or firefox");
 
+// Firefox arrondit les coordonnées du viewport après un défilement au survol.
+function assertStableLayout(actual, expected, label) {
+    const tolerancePx = 0.001;
+    for (const [index, axis] of ["x", "y", "width", "height"].entries()) {
+        assert.ok(Math.abs(actual[index] - expected[index]) <= tolerancePx,
+            `${label} ${axis}: ${expected[index]} → ${actual[index]}`);
+    }
+}
+
 const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "silent" });
 await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
@@ -115,8 +124,8 @@ try {
                 await settle();
                 const open = await read();
                 const frames = await page.evaluate(() => [...window.actionContours]);
-                assert.deepEqual(open.box, rest.box, `${engine} ${width} ${route} button layout`);
-                assert.deepEqual(open.text, rest.text, `${engine} ${width} ${route} text layout`);
+                assertStableLayout(open.box, rest.box, `${engine} ${width} ${route} button layout`);
+                assertStableLayout(open.text, rest.text, `${engine} ${width} ${route} text layout`);
                 assert.notEqual(open.contour, rest.contour, "The contour must open");
                 assert.ok(new Set(frames.map(frame => frame.contour)).size > 2, "The contour must interpolate");
                 assert.equal(open.opacity, "0");

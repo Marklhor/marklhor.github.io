@@ -35,7 +35,7 @@ export const chapters = [
         id: "renault",
         logo: { src: "/assets/img/pn-car.svg", lightSrc: "/assets/img/pn-car-light.svg", alt: "Véhicule utilitaire", width: 64, height: 64 },
         title: "Renault",
-        span: "1999 — 2007",
+        span: "1999 à 2007",
         year: 1999,
         blocks: [
             { type: "p", text: "Diplômé d'un DUT Génie Mécanique et Productique à l'IUT d'Aix-en-Provence en 1999, j'ai débuté ma carrière au sein du groupe d'ingénierie ABM, en mission chez Renault Trucks à Lyon Vénissieux, dès le mois d'août. D'abord recruté comme dessinateur industriel sur des missions de conception, mon périmètre a rapidement évolué vers de nouvelles responsabilités." },
@@ -56,7 +56,7 @@ export const chapters = [
         id: "smurfit-kappa",
         logo: { src: "/assets/img/pn-carton.svg", lightSrc: "/assets/img/pn-carton-light.svg", alt: "Emballage en carton", width: 64, height: 64 },
         title: "Smurfit Kappa",
-        span: "2008 — 2017",
+        span: "2008 à 2017",
         year: 2008,
         blocks: [
             { type: "p", text: "En 2008, j'ai décidé de retourner à Marseille pour rejoindre Smurfit Kappa en tant que Responsable Méthodes. Cette entreprise, leader mondial dans le secteur du carton et de l'emballage, m'a offert de nouveaux défis passionnants." },
@@ -74,16 +74,16 @@ export const chapters = [
         id: "reconversion",
         logo: { src: "/assets/img/pn-code.svg", alt: "Fenêtre de programmation", width: 474, height: 234 },
         title: "La reconversion",
-        span: "2022 — 2024",
+        span: "2022 à 2024",
         year: 2022,
         blocks: [
             { type: "p", text: "En novembre 2022, j'ai intégré l'ESRP 2isa à Millau pour me former à la conception et au développement d'applications. J'y ai obtenu en 2024 le titre professionnel de concepteur développeur d'applications (RNCP 31678 – niveau 6).",
                 reports: [cdaReports.laravel, cdaReports.winForms] },
             { type: "p", text: "Lors de mon stage de fin de formation chez Ntico en 2024, j’ai développé une application web avec une interface en Vue.js et une API REST en Java avec Spring Boot.", reports: [nticoReport] },
-            { type: "p", text: "J'ai ensuite commencé la formation IA Microsoft by Simplon, pour continuer à monter en compétence sur les technologies d'aujourd'hui — c'est d'ailleurs en pleine formation que l'ESN ARCESI m'a proposé mon poste actuel." },
+            { type: "p", text: "J'ai ensuite commencé la formation IA Microsoft by Simplon, pour continuer à monter en compétence sur les technologies d'aujourd'hui. C'est d'ailleurs en pleine formation que l'ESN ARCESI m'a proposé mon poste actuel." },
             { type: "p", text: "Ainsi, ma carrière professionnelle a été marquée par une évolution constante. Passant de la conception industrielle à la rédaction technique, de la gestion documentaire à celle des essais et à l'automatisation des processus rédactionnels, pour la poursuivre en la combinant avec le développement informatique et l'IA." },
             // Image inventée (SVG) inspirée d'une cover de revue IA : réseau de neurones + puce « IA »
-            { type: "images", items: [{ src: "/assets/img/ia-reseau.svg", alt: "Intelligence artificielle — réseau de neurones", width: 640, height: 427 }] },
+            { type: "images", items: [{ src: "/assets/img/ia-reseau.svg", alt: "Réseau de neurones en intelligence artificielle", width: 640, height: 427 }] },
             { type: "p", text: "Mon parcours m'a permis d'acquérir une solide expérience dans l'analyse fonctionnelle et la gestion documentaire, tout en m'ouvrant de nouvelles perspectives par cette reconversion dans la conception et le développement d'applications." },
         ],
     },
@@ -100,7 +100,7 @@ export const chapters = [
             { type: "p", text: "Je suis également chargé du développement des outils informatiques de l'équipe prestataire dont je fais partie : automatiser, fiabiliser et simplifier le quotidien des équipes, comme je l'avais fait avec les outils MS Office plus tôt dans ma carrière." },
             { type: "images", items: [{ src: "/assets/img/pn-robot-ia.svg", alt: "Robot illustrant la formation en intelligence artificielle", width: 819, height: 1024 }] },
             { type: "p", text: "J'ai commencé la formation IA Microsoft by Simplon avant d'être embauché ici : c'est en pleine formation qu'ARCESI m'a proposé ce poste, que j'occupe toujours aujourd'hui. L'IA nourrit ma réflexion sur les outils que je développe pour l'équipe." },
-            { type: "p", text: "Aujourd'hui, je relie ainsi mes deux mondes — l'industrie et l'informatique — au service de projets aéronautiques concrets." },
+            { type: "p", text: "Aujourd'hui, je relie ainsi l'industrie et l'informatique au service de projets aéronautiques concrets." },
         ],
     },
 ];
@@ -171,7 +171,7 @@ export const timeline = [
         year: 2022,
         href: "https://amio-millau.fr/formations/cda",
         rncpHref: "https://www.francecompetences.fr/recherche/rncp/31678/",
-        lines: ["Concepteur développeur d'applications — titre RNCP31678 niveau 6 (bac+3) obtenu en 2024", "2022-2024", "Millau 12"],
+        lines: ["Concepteur développeur d'applications · titre RNCP31678 niveau 6 (bac+3) obtenu en 2024", "2022-2024", "Millau 12"],
     },
     {
         type: "school",
@@ -179,14 +179,14 @@ export const timeline = [
         year: 2024,
         orderInYear: 1,
         href: "https://www.simplon.co/",
-        lines: ["Formation IA Microsoft by Simplon — commencée avant l'embauche chez ARCESI", "2024"],
+        lines: ["Formation IA Microsoft by Simplon, commencée avant l'embauche chez ARCESI", "2024"],
     },
     {
         type: "entreprise",
         title: "ARCESI",
         year: 2024,
         orderInYear: 2,
-        lines: ["Chef de projet — acquisition de moyens industriels (aéronautique)", "Développement des outils informatiques de l'équipe prestataire", "depuis fin 2024"],
+        lines: ["Chef de projet · acquisition de moyens industriels (aéronautique)", "Développement des outils informatiques de l'équipe prestataire", "depuis fin 2024"],
     },
 ];
 
@@ -211,7 +211,7 @@ export const recommendations = {
         {
             id: "chomet",
             name: "Jean-Gilles Chomet",
-            role: "Développement commercial — Automobile Europe",
+            role: "Développement commercial · Automobile Europe",
             date: "19 avril 2021",
             relation: "Responsable hiérarchique direct chez Renault",
             text: "J’ai travaillé avec Patrick chez Renault à l’IDVU. J’ai apprécié son implication dans les activités dont il était responsable dans l’équipe : gestion référentielle sur les plans, préparation du cahier des charges et des plans de validation pour les sièges d’un nouveau projet. En plus d’être un garçon sérieux, il est très sympathique.",
@@ -227,7 +227,7 @@ export const recommendations = {
         {
             id: "chapeaublanc",
             name: "Olivier Chapeaublanc",
-            role: "Référent qualité perçue digitale — Renault",
+            role: "Référent qualité perçue digitale · Renault",
             date: "11 avril 2021",
             relation: "Collaboration professionnelle chez Renault",
             text: "Durant notre période de collaboration, Patrick a fait preuve d’une grande rigueur professionnelle avec la satisfaction du client comme objectif. Il n’hésite pas à approfondir les sujets et à aller au-delà de ce qui est demandé, toujours dans un esprit positif.",

@@ -17,7 +17,7 @@ export const cv = {
     experienceTitle: "Expériences professionnelles",
     experiences: [
         {
-            title: "Chef de projets — ARCESI · Mission d’acquisition et de digitalisation",
+            title: "Chef de projets · ARCESI · Mission d’acquisition et de digitalisation",
             period: "Depuis novembre 2024 · Marignane",
             details: [
                 "Traduire les besoins exprimés par les équipes en cahiers des charges fonctionnels et analyser les risques liés à chaque moyen industriel.",
@@ -28,7 +28,7 @@ export const cv = {
             ],
         },
         {
-            title: "Développeur stagiaire — Ntico",
+            title: "Développeur stagiaire · Ntico",
             period: "2024 · 3 mois · Montpellier · Stage de fin de formation CDA",
             details: [
                 "Analyser les besoins et maquetter sous Figma l’administration d’XPérienCe, application de suivi des collaborateurs.",
@@ -36,7 +36,7 @@ export const cv = {
             ],
         },
         {
-            title: "Responsable méthodes — Smurfit Kappa",
+            title: "Responsable méthodes · Smurfit Kappa",
             period: "2008–2017 · Marseille · Cartonnage",
             details: [
                 "Définir les gammes de fabrication, chiffrer les mises en production et suivre la validation des outillages fournisseurs.",
@@ -44,7 +44,7 @@ export const cv = {
             ],
         },
         {
-            title: "Dessinateur projeteur d’études — Renault i.DVU",
+            title: "Dessinateur projeteur d’études · Renault i.DVU",
             period: "2000–2007 · Paris (VSF) · Selleries de véhicules utilitaires",
             details: [
                 "Assister le chef de projet sur l’intégration des sièges. Standardiser les CdCF et les plans fonctionnels, préparer les plans de validation.",
@@ -52,7 +52,7 @@ export const cv = {
             ],
         },
         {
-            title: "Dessinateur projeteur d’études — Bat’s (ABMI)",
+            title: "Dessinateur projeteur d’études · Bat’s (ABMI)",
             period: "1999–2000 · Lyon · Mission chez Renault Trucks",
             details: ["Modéliser les habillages extérieurs en 3D sous Euclid et assurer la gestion documentaire."],
         },

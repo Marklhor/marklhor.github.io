@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <title>Marklhor — Cube en orbite</title>
+  <title>Marklhor · Cube en orbite</title>
   <style>
     @media (max-width: 24px) {
       #satellite { display: none }

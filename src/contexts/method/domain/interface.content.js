@@ -149,7 +149,7 @@ export const trialBenchCopy = {
 };
 
 export const workshopBookCopy = {
-    reference: "MARKLHOR   /   01 — 06",
+    reference: "MARKLHOR   /   01 à 06",
     title: "Mon carnet de compétences",
     format: "PDF · 6 PAGES · TEXTE SÉLECTIONNABLE",
     journey: "Votre parcours",
