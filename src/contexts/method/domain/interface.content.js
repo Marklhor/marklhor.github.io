@@ -54,6 +54,8 @@ export const exercisePanelCopy = {
 };
 
 export const methodWorkshopCopy = {
+    demoNotice: "Démonstration temporaire. Vos essais ici ne modifient pas votre progression.",
+    exitDemo: "Retrouver mes ateliers",
     title: "À vous de jouer",
     explore: "Explorer les six compétences",
     cube: "◇  Cube ·",
@@ -74,6 +76,7 @@ export const methodWorkshopCopy = {
 };
 
 export const skillCubeCopy = {
+    demoTitle: "Démo · Sans sauvegarde",
     title: "MARKLHOR   /   ATELIER 17",
     close: "Fermer",
     rewards: "Récompenses",

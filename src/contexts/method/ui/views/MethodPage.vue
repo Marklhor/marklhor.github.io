@@ -4,6 +4,7 @@ import { ref } from "vue";
 import { BackToTop, vFirstScreen } from "../../../../core/ui";
 import MethodWorkshop from "../components/MethodWorkshop.vue";
 
+defineProps({ demo: Boolean });
 const session = ref(0);
 </script>
 
@@ -11,7 +12,7 @@ const session = ref(0);
     <article v-first-screen class="method-page" aria-labelledby="method-title">
         <h1 id="method-title">{{ copy.title }}</h1>
         <p data-keep-whole>{{ copy.description }}</p>
-        <MethodWorkshop :key="session" @restart="session++" />
+        <MethodWorkshop :key="demo + '-' + session" :demo="demo" @restart="session++" />
         <BackToTop />
     </article>
 </template>

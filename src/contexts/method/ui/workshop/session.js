@@ -1,5 +1,6 @@
 import { nextTick, provide, inject } from "vue";
 import { createWorkshop } from "../../application/workshop";
+import { createDemoAttempts } from "../../domain/demonstration";
 import { createPilot } from "./pilot";
 import { createMission } from "./mission";
 import { createNotebook } from "../../adapters/notebook";
@@ -34,19 +35,23 @@ export function provideWorkshop(root, controls) {
         openBook: session.openBook,
         InterventionController: pilot.InterventionController,
     });
-    const progress = useProgress(
-        {
-            ...mission,
-            missions: session.missions,
-            reviews: session.reviews,
-            state: session.state,
-            labs: session.labs,
-            restart: controls.restart,
-        },
-        modes,
-    );
+    if (controls.demo) modes[0] = createDemoAttempts(session);
+    const progress = controls.demo
+        ? {}
+        : useProgress(
+              {
+                  ...mission,
+                  missions: session.missions,
+                  reviews: session.reviews,
+                  state: session.state,
+                  labs: session.labs,
+                  restart: controls.restart,
+              },
+              modes,
+          );
     const notebook = createNotebook(session);
     const workshop = Object.assign(session, pilot, mission, progress, notebook, {
+        demo: controls.demo,
         PilotPanel: (props) => pilot.InterventionView.render(props.state),
     });
     provide(workshopKey, workshop);

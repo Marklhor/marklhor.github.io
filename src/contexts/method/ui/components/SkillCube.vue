@@ -66,7 +66,7 @@ function changeTab(i) {
 }
 async function open(animate) {
     changeTab(0);
-    preferences.value.open = false;
+    if (preferences.value) preferences.value.open = false;
     expanded.value = revealed.value = false;
     turnCube(full.value ? 0 : w.index);
     trophy.value.showModal();
@@ -78,7 +78,7 @@ defineExpose({ open, openBook: () => changeTab(1) });
 <template>
     <dialog id="trophy8" ref="trophy" aria-labelledby="title8" @close="stopAnimation">
         <div class="top8">
-            <small id="title8">{{ copy.title }}</small>
+            <small id="title8">{{ w.demo ? copy.demoTitle : copy.title }}</small>
             <span id="counter9">{{ w.progress() }}/{{ w.labs.length }}</span>
             <button :aria-label="copy.close" :title="copy.close" id="close8" @click="trophy.close()">
                 ×
@@ -222,7 +222,7 @@ defineExpose({ open, openBook: () => changeTab(1) });
         </section>
         <WorkshopBook :hidden="tab !== 1" />
         <SecretMission v-if="tab === 2 && full" />
-        <details id="preferences10" ref="preferences">
+        <details v-if="!w.demo" id="preferences10" ref="preferences">
             <summary>{{ copy.preferences }}</summary>
             <footer id="save9">
                 <label>

@@ -1,6 +1,6 @@
 <script setup>
 import { methodWorkshopCopy as copy } from "../../domain/interface.content";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useTheme } from "../../../../core/ui";
 import { provideWorkshop } from "../workshop/session";
 import CycleBoard from "./CycleBoard.vue";
@@ -9,15 +9,20 @@ import WorkshopHelp from "./WorkshopHelp.vue";
 import SkillCube from "./SkillCube.vue";
 import "../workshop/styles.css";
 
+const props = defineProps({ demo: Boolean });
 const emit = defineEmits(["restart"]);
 const host = ref(null);
 const { theme } = useTheme();
 const help = ref(null),
     cube = ref(null);
 const w = provideWorkshop(host, {
+    demo: props.demo,
     restart: () => emit("restart"),
     openCube: (animate) => cube.value.open(animate),
     openBook: () => cube.value.openBook(),
+});
+onMounted(() => {
+    if (props.demo) w.openCube(true);
 });
 </script>
 
@@ -27,7 +32,11 @@ const w = provideWorkshop(host, {
             <WorkshopHelp ref="help" />
             <SkillCube ref="cube" />
             <div class="wrap">
-                <p v-if="w.recovery.value" role="alert">{{ w.recovery.value }}</p>
+                <p v-if="demo" role="status">
+                    {{ copy.demoNotice }}
+                    <a href="#/ma-methode">{{ copy.exitDemo }}</a>
+                </p>
+                <p v-else-if="w.recovery.value" role="alert">{{ w.recovery.value }}</p>
                 <header data-keep-whole>
                     <h2>{{ copy.title }}</h2>
                     <button
@@ -98,7 +107,7 @@ const w = provideWorkshop(host, {
                         <b>{{ copy.footerTitle }}</b>
                           {{ copy.fiction }}
                     </span>
-                    <span>{{ copy.remember }}</span>
+                    <span v-if="!demo">{{ copy.remember }}</span>
                 </footer>
             </div>
         </div>

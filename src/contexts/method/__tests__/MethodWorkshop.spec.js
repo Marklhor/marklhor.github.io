@@ -23,6 +23,48 @@ afterEach(() => {
 });
 
 describe("Ateliers Vue", () => {
+    it("ouvre le cube de démonstration sans accéder à la sauvegarde du visiteur", async () => {
+        page.unmount();
+        const storage = { getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn() };
+        vi.stubGlobal("localStorage", storage);
+        vi.stubGlobal("matchMedia", () => ({
+            matches: true,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        }));
+        // jsdom ne fournit pas les méthodes du dialogue natif.
+        page = mount(MethodWorkshop, {
+            props: { demo: true },
+            global: {
+                mixins: [
+                    {
+                        mounted() {
+                            if (this.$el instanceof HTMLDialogElement) {
+                                this.$el.showModal = () => {
+                                    this.$el.open = true;
+                                };
+                                this.$el.close = () => {
+                                    this.$el.open = false;
+                                };
+                            }
+                        },
+                    },
+                ],
+            },
+        });
+        expect(page.get("#trophy8").element.open).toBe(true);
+        expect(page.get("#counter9").text()).toBe("6/6");
+        expect(page.findAll(".lit8")).toHaveLength(6);
+        expect(page.find("#preferences10").exists()).toBe(false);
+        for (const tab of page.findAll("#tabs9 button")) {
+            expect(tab.element.disabled).toBe(false);
+            await tab.trigger("click");
+        }
+        await page.get("#close8").trigger("click");
+        await page.get('[data-mode="challenge"]').trigger("click");
+        expect(page.get("#counter9").text()).toBe("0/6");
+        for (const operation of Object.values(storage)) expect(operation).not.toHaveBeenCalled();
+    });
     it("synchronise le cycle et la question des six ateliers", async () => {
         expect(page.getComponent(CycleBoard).exists()).toBe(true);
         expect(page.getComponent(ExercisePanel).exists()).toBe(true);
