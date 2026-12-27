@@ -1,3 +1,4 @@
+import manifest from "../../../../package.json" with { type: "json" };
 import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
 import { createMemoryHistory, createRouter } from "vue-router";
@@ -20,6 +21,12 @@ function mountFooter() {
 }
 
 describe("pied de page partagé", () => {
+    it("affiche la version du projet et le nom de la publication", () => {
+        const { wrapper } = mountFooter();
+        expect(wrapper.get(".site-footer__meta-links").text()).toContain(`v${manifest.version} · Cube de foudre`);
+        wrapper.unmount();
+    });
+
     it("présente la signature et les groupes numérotés du domaine", () => {
         const { wrapper } = mountFooter();
         expect(wrapper.get(".site-footer__wordmark").text()).toBe(site.footer.signature);

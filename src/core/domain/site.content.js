@@ -1,3 +1,4 @@
+import manifest from "../../../package.json" with { type: "json" };
 /* ==========================================================================
    CORE (shared kernel) — DOMAINE transverse du site.
    Tout le contenu « site-wide » vit ici (jamais en dur dans les composants) :
@@ -51,7 +52,7 @@ export const site = {
     },
 
     footer: {
-        version: "V2.0 · Vue.js",
+        version: `v${manifest.version} · Cube de foudre`,
         owner: "Patrick Nardi",
         signature: "Marklhor",
         animateCube: "Animer le cube de Marklhor",
