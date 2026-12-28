@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 import { mount } from "@vue/test-utils";
 
@@ -36,6 +36,30 @@ async function mountMenu(startAt = "/") {
 describe("core/ui/components/SiteMenu — menu plein page 100% Vue", () => {
     beforeEach(() => document.documentElement.classList.remove("menu-open"));
     afterEach(() => document.documentElement.classList.remove("menu-open"));
+
+    it("propose l’installation uniquement sur invitation du navigateur et une seule fois par invitation", async () => {
+        const { wrapper } = await mountMenu();
+        await wrapper.get(".nav__burger").trigger("click");
+        const action = ".nav__install button";
+        expect(wrapper.find(action).exists()).toBe(false);
+        const prompt = vi.fn().mockResolvedValue({ outcome: "dismissed" });
+        const invite = () => window.dispatchEvent(Object.assign(
+            new Event("beforeinstallprompt", { cancelable: true }), { prompt }
+        ));
+        invite();
+        await wrapper.vm.$nextTick();
+        expect(prompt).not.toHaveBeenCalled();
+        await wrapper.get(action).trigger("click");
+        expect(prompt).toHaveBeenCalledTimes(1);
+        expect(wrapper.find(action).exists()).toBe(false);
+        invite();
+        await wrapper.vm.$nextTick();
+        expect(wrapper.find(action).exists()).toBe(true);
+        window.dispatchEvent(new Event("appinstalled"));
+        await wrapper.vm.$nextTick();
+        expect(wrapper.find(action).exists()).toBe(false);
+        wrapper.unmount();
+    });
 
     it("bouton d'accès = vrai <button> avec aria-expanded/aria-controls/aria-label ; menu absent tant que fermé", async () => {
         const { wrapper } = await mountMenu();

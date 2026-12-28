@@ -38,6 +38,7 @@ export const site = {
 
     menu: {
         ariaLabel: "Navigation principale",
+        install: "Installer l’application",
         burger: { open: "Ouvrir le menu", close: "Fermer le menu" },
         items: [
             { label: "Accueil", to: "/" },

@@ -4,6 +4,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
 import { site } from "../../domain";
+import { useAppInstall } from "../composables/useAppInstall";
+import MarklhorActionButton from "./MarklhorActionButton.vue";
 
 /* ==========================================================================
    Menu plein page + son bouton d'accès, 100% Vue :
@@ -20,6 +22,7 @@ const route = useRoute();
 const emit = defineEmits(["open"]);
 
 const open = ref(false);
+const { canInstall, install } = useAppInstall();
 
 const menu = site.menu.items;
 
@@ -73,6 +76,11 @@ onBeforeUnmount(() => {
                             @click="open = false"
                         >{{ item.label }}</router-link>
                         <a v-else :href="item.href" target="_blank" rel="noopener" @click="open = false">{{ item.label }}</a>
+                    </li>
+                    <li v-if="canInstall" class="nav__install" :style="{ '--menu-index': menu.length }">
+                        <MarklhorActionButton direction="down" :title="site.menu.install" @click="install">
+                            {{ site.menu.install }}
+                        </MarklhorActionButton>
                     </li>
                 </ul>
             </nav>
