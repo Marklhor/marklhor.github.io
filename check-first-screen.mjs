@@ -56,6 +56,17 @@ try {
                 await page.waitForFunction(() => !document.querySelector("[data-first-screen-pending]"));
                 assert.deepEqual(await readFlow(), initial, `Déplacement au défilement /${route}`);
             }
+            if (route === "mon-parcours") {
+                const recommendations = page.locator(".about__reco");
+                const position = () => recommendations.evaluate(element => element.offsetTop);
+                const before = await position();
+                const toggle = page.locator(".course-toggle");
+                assert.equal(await toggle.count(), 0);
+                await page.locator(".course-stage").evaluate(element =>
+                    element.scrollIntoView({ block: "center", behavior: "instant" }));
+                await toggle.waitFor();
+                assert.equal(await position(), before, "La commande de la scène décale les recommandations");
+            }
             if (route === "a-propos") {
                 const gaps = await page.evaluate(() => {
                     const grid = document.querySelector(".site-about__principles");

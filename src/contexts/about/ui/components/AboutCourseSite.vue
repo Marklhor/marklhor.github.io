@@ -109,15 +109,15 @@ onBeforeUnmount(() => {
             </section>
             <canvas aria-hidden="true"></canvas>
         </div>
-        <div v-if="ready" class="course-tools">
-            <button type="button" class="course-toggle" ref="trigger" :aria-expanded="open"
+        <div class="course-tools">
+            <button v-if="ready" type="button" class="course-toggle" ref="trigger" :aria-expanded="open"
                 :aria-controls="controlsId" :aria-label="controls.toggle" :title="controls.toggle"
                 @click="open = !open">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>
                 </svg>
             </button>
-            <div v-show="open" :id="controlsId" role="group" :aria-label="controls.group" class="course-panel">
+            <div v-if="ready" v-show="open" :id="controlsId" role="group" :aria-label="controls.group" class="course-panel">
                 <MarklhorActionButton data-command="play" :title="controls.play" @click="play">{{ controls.play }}</MarklhorActionButton>
                 <MarklhorActionButton direction="left" :disabled="!active" @click="restore" :title="controls.restore">{{ controls.restore }}</MarklhorActionButton>
                 <MarklhorActionButton :disabled="!active" :symbol="paused ? 'chevron' : 'pause'" @click="togglePause" :title="paused ? controls.resume : controls.pause">{{ paused ? controls.resume : controls.pause }}</MarklhorActionButton>
@@ -157,14 +157,20 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
 .active .about__course-body, .active h2 { opacity: 0; pointer-events: none; }
 .about__course-link { position: relative; z-index: 1; background: var(--color-surface); border-radius: .8rem; }
 .course-tools {
+    --course-toggle-size: 44px;
     width: min(calc(100% - 2 * var(--gutter)), 68ch);
     margin-inline: auto;
     display: grid;
     justify-items: end;
     gap: .75rem;
 }
+/* Réserver la commande avant le chargement différé de la scène. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    .course-tools { min-block-size: var(--course-toggle-size); }
+}
 .course-toggle {
-    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    display: grid; place-items: center; padding: 0;
+    width: var(--course-toggle-size); height: var(--course-toggle-size);
     color: #8dbcf4; background: linear-gradient(145deg, #292d36, #15161a);
     border: 1px solid currentColor; border-radius: 11px; cursor: pointer;
 }
