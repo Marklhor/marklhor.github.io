@@ -30,7 +30,8 @@ try {
         const page = await browser.newPage({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile });
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
-        for (const route of ["", "a-propos", "mon-parcours", "ma-methode", "cv", "github", "mentions-legales"]) {
+        const routes = ["", "a-propos", "mon-parcours", "ma-methode", "ma-methode/mission-07", "cv", "github", "mentions-legales"];
+        for (const route of routes) {
             const previous = await page.locator("main > *").first().elementHandles();
             await page.goto(base + route);
             if (previous.length) await previous[0].waitForElementState("hidden");
@@ -67,7 +68,7 @@ try {
             }
         }
         assert.deepEqual(errors, []);
-        console.log(`${width}×${height} · 7 pages OK`);
+        console.log(`${width}×${height} · ${routes.length} pages OK`);
         await page.close();
     }
 } finally {

@@ -191,6 +191,8 @@ export const workshopHelpCopy = {
 };
 
 export const methodPageCopy = {
+    mission: "Mission 07 · Conforme… vraiment ?",
+    missionInfo: "Défi final · 45 à 60 min",
     title: "Ma méthode de travail",
     description:
         "Je pars de ce que la personne cherche à faire. Avec elle, je précise le résultat attendu, j’essaie une solution, je vérifie ce qui fonctionne et j’ajuste. C’est le cycle PDCA.",

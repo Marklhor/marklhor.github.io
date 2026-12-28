@@ -1,0 +1,2052 @@
+.mission07 .scoreTiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin-block: 1rem
+}
+
+.mission07 .scoreTiles div,
+.mission07 .summaryGroup {
+    border: 1px solid #415168;
+    border-radius: 12px;
+    padding: .85rem;
+    min-width: 0
+}
+
+.mission07 .scoreTiles strong {
+    display: block;
+    color: #86daff;
+    font: 700 1.4rem monospace
+}
+
+.mission07 .scoreTiles span {
+    font-size: .92rem
+}
+
+.mission07 .summaryGroup {
+    margin: .65rem 0;
+    overflow-wrap: anywhere
+}
+
+.mission07 .summaryGroup>summary {
+    cursor: pointer;
+    line-height: 1.55;
+    font-weight: 650
+}
+
+.mission07 .summaryGroup[open]>summary {
+    margin-bottom: .8rem;
+    color: #86daff
+}
+
+@media(max-width:540px) {
+    .mission07 .scoreTiles {
+        grid-template-columns: 1fr;
+        gap: .3rem
+    }
+
+    .mission07 .scoreTiles div {
+        padding: .45rem .7rem;
+        display: flex;
+        align-items: center;
+        gap: .75rem
+    }
+
+    .mission07 .summaryGroup {
+        padding: .65rem
+    }
+
+    .mission07 .summaryGroup .summaryGroup {
+        padding: .4rem;
+        border: none
+    }
+}
+
+.mission07 select[id^="qc-"] {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis
+}
+
+.mission07 .quality-answer {
+    font-size: .94rem;
+    line-height: 1.55;
+    display: block;
+    margin-top: .35rem;
+    overflow-wrap: anywhere
+}
+
+.mission07 .quality-answer:empty {
+    display: none
+}
+
+.mission07 * {
+    box-sizing: border-box
+}
+
+.mission07 {
+    color-scheme: dark;
+    --a: #ff9447;
+    --b: #73d6ff;
+    --g: #78e7bb;
+    --l: #303c4d;
+    --d: #a9bacd;
+    --panel: #161e2a
+}
+
+.mission07 {
+    margin: 0;
+    background: linear-gradient(90deg, #26354647 1px, transparent 1px), linear-gradient(#26354647 1px, transparent 1px), radial-gradient(ellipse at 25% 0, #152335, transparent 60%), #0b1018;
+    background-size: 48px 48px, 48px 48px, auto, auto;
+    color: #f1f5fb;
+    font: 16px/1.48 'Segoe UI', sans-serif
+}
+
+.mission07 .mission-toolbar,
+.mission07 .mission-body {
+    width: min(1460px, 94%);
+    margin: auto
+}
+
+.mission07 .mission-toolbar,
+.mission07 .brand,
+.mission07 .heading,
+.mission07 .bar,
+.mission07 .pager,
+.mission07 .mobile,
+.mission07 .row {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.mission07 .mission-toolbar {
+    height: 68px;
+    border-bottom: 1px solid var(--l)
+}
+
+.mission07 .brand {
+    letter-spacing: .18em;
+    font-size: 19px
+}
+
+.mission07 .spacer {
+    flex: 1
+}
+
+.mission07 .heading,
+.mission07 .bar,
+.mission07 .pager,
+.mission07 .row {
+    justify-content: space-between
+}
+
+.mission07 .heading {
+    margin: 25px 0 20px
+}
+
+.mission07 .mono,
+.mission07 .eyebrow,
+.mission07 .boss,
+.mission07 small,
+.mission07 footer {
+    font: 600 12px/1.45 Consolas, monospace;
+    letter-spacing: .07em;
+    color: var(--b)
+}
+
+.mission07 .eyebrow,
+.mission07 .boss,
+.mission07 #phase {
+    color: var(--a)
+}
+
+.mission07 .dim,
+.mission07 .info,
+.mission07 #read,
+.mission07 footer {
+    color: var(--d)
+}
+
+.mission07 .info {
+    text-align: right;
+    font-size: 14px
+}
+
+.mission07 .info button {
+    padding: 0;
+    color: var(--b);
+    border: 0;
+    background: none;
+    text-decoration: underline
+}
+
+.mission07 h1,
+.mission07 h2,
+.mission07 h3,
+.mission07 p {
+    margin: 0 0 12px
+}
+
+.mission07 h1 {
+    font-size: clamp(32px, 3.3vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin: 4px 0 0
+}
+
+.mission07 h2 {
+    font-size: 23px;
+    line-height: 1.25
+}
+
+.mission07 h3 {
+    font-size: 18px;
+    margin-top: 18px
+}
+
+.mission07 button,
+.mission07 select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: #202b39;
+    border: 1px solid #3c4b60;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 40px
+}
+
+.mission07 button:hover:not(:disabled),
+.mission07 label:hover {
+    border-color: var(--b);
+    background: #213649
+}
+
+.mission07 button:disabled {
+    opacity: .52;
+    cursor: default
+}
+
+.mission07 button:focus-visible,
+.mission07 select:focus-visible,
+.mission07 summary:focus-visible,
+.mission07 label:focus-within {
+    outline: 2px solid var(--b);
+    outline-offset: 3px
+}
+
+.mission07 button.primary {
+    background: var(--a);
+    border-color: var(--a);
+    color: #16130f;
+    padding: 12px 19px;
+    font-size: 16px
+}
+
+.mission07 button.primary:hover:not(:disabled) {
+    background: #ffb77f
+}
+
+.mission07 .hero,
+.mission07 .pane,
+.mission07 dialog {
+    border: 1px solid var(--l);
+    border-radius: 16px;
+    background: var(--panel);
+    overflow: hidden
+}
+
+.mission07 .hero {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    background: linear-gradient(115deg, #182637, #161d29)
+}
+
+.mission07 .arena {
+    position: relative;
+    background: radial-gradient(ellipse, #344366, #111c31 60%, #0a111f);
+    overflow: hidden;
+    min-height: 206px
+}
+
+.mission07 .arena svg {
+    position: absolute;
+    height: 100%;
+    width: 100%
+}
+
+.mission07 .boss {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    letter-spacing: .17em;
+    color: #ffbe87;
+    text-shadow: 0 1px 5px #000
+}
+
+.mission07 .brief {
+    padding: 20px 28px
+}
+
+.mission07 .brief p {
+    color: #d1dce9
+}
+
+.mission07 .brief h2 {
+    margin: 10px 0 6px
+}
+
+.mission07 #shield {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: var(--a)
+}
+
+.mission07 #shield i {
+    background: var(--a);
+    width: 9%;
+    height: 8px;
+    transform: skewX(-22deg)
+}
+
+.mission07 #shield i.off {
+    background: #37495d
+}
+
+.mission07 #shield span {
+    margin-left: 10px
+}
+
+.mission07 #stats,
+.mission07 .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px
+}
+
+.mission07 #stats div,
+.mission07 .metrics div {
+    border-left: 2px solid #455776;
+    padding-left: 12px
+}
+
+.mission07 strong {
+    color: var(--b)
+}
+
+.mission07 #stats b,
+.mission07 .metrics b {
+    display: block;
+    font: 600 19px Consolas, monospace
+}
+
+.mission07 small {
+    color: var(--d);
+    font-size: 11px;
+    text-transform: uppercase
+}
+
+.mission07 nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0
+}
+
+.mission07 nav button {
+    text-align: left;
+    padding: 13px 15px;
+    background: #141e2b
+}
+
+.mission07 nav small {
+    margin-right: 12px
+}
+
+.mission07 button[aria-current=true],
+.mission07 label:has(:checked) {
+    border-color: var(--a);
+    background: #332820;
+    color: #ffc498
+}
+
+.mission07 nav button[aria-current=true] small {
+    color: var(--a)
+}
+
+.mission07 .workspace {
+    display: grid;
+    grid-template-columns: 44fr 56fr;
+    gap: 16px;
+    align-items: start
+}
+
+.mission07 .pane {
+    min-width: 0
+}
+
+.mission07 .bar {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--l);
+    background: #1b2635;
+    min-height: 63px
+}
+
+.mission07 .bar button {
+    font-size: 13px;
+    padding: 5px 10px;
+    min-height: 34px
+}
+
+.mission07 .bar #read {
+    margin-right: auto;
+    font-size: 13px
+}
+
+.mission07 #tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 16px
+}
+
+.mission07 #tabs button {
+    text-align: left;
+    font-size: 13px;
+    padding: 8px
+}
+
+.mission07 article,
+.mission07 #game,
+.mission07 .pager {
+    padding: 20px 24px
+}
+
+.mission07 article {
+    background: #101924;
+    border-block: 1px solid var(--l);
+    color: #d9e3f0
+}
+
+.mission07 article h2 {
+    color: white;
+    margin-top: 6px
+}
+
+.mission07 article p:last-child {
+    margin: 0
+}
+
+.mission07 #doc {
+    max-height: 53vh;
+    overflow: auto
+}
+
+.mission07 #game>p {
+    color: #ccd7e4
+}
+
+.mission07 .pager {
+    padding: 12px 20px
+}
+
+.mission07 label,
+.mission07 details,
+.mission07 .notice,
+.mission07 .item {
+    display: block;
+    padding: 11px 14px;
+    border: 1px solid var(--l);
+    border-radius: 10px;
+    margin: 8px 0;
+    background: #111a26
+}
+
+.mission07 label,
+.mission07 summary {
+    cursor: pointer
+}
+
+.mission07 label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start
+}
+
+.mission07 input {
+    accent-color: var(--a);
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0
+}
+
+.mission07 label small {
+    display: block;
+    margin-top: 4px;
+    color: #b9c9db
+}
+
+.mission07 .row {
+    flex-wrap: wrap;
+    margin-top: 18px
+}
+
+.mission07 .notice {
+    border-left: 3px solid var(--b);
+    background: #13293a;
+    margin: 15px 0
+}
+
+.mission07 .bad {
+    color: #ffac96
+}
+
+.mission07 .good {
+    color: var(--g)
+}
+
+.mission07 .metrics {
+    grid-template-columns: repeat(3, 1fr);
+    margin: 16px 0
+}
+
+.mission07 details p {
+    margin: 9px 0
+}
+
+.mission07 summary {
+    color: var(--b);
+    font-weight: 600
+}
+
+.mission07 pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #090f17;
+    padding: 13px;
+    color: #9be2fc
+}
+
+.mission07 table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+    font: 14px/1.6 Consolas, monospace
+}
+
+.mission07 td,
+.mission07 th {
+    padding: 6px;
+    border-bottom: 1px solid var(--l)
+}
+
+.mission07 th {
+    color: var(--b)
+}
+
+.mission07 dialog {
+    width: min(840px, 96%);
+    max-height: 90dvh;
+    padding: 0;
+    overflow: auto;
+    color: inherit
+}
+
+.mission07 dialog .modal-actions {
+    background: #172231;
+    text-align: right;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 2
+}
+
+.mission07 dialog::backdrop {
+    background: #03070ed9
+}
+
+.mission07 #content {
+    padding: 18px
+}
+
+.mission07 footer {
+    padding: 28px 0;
+    text-align: center
+}
+
+.mission07 .mobile {
+    display: none
+}
+
+.mission07 .float {
+    animation: m07-float 3s ease-in-out infinite
+}
+
+.mission07 .pulse {
+    animation: m07-pulse 2s infinite
+}
+
+.mission07 .stopped * {
+    animation-play-state: paused !important
+}
+
+@keyframes m07-float {
+    50% {
+        transform: translateY(-5px)
+    }
+}
+
+@keyframes m07-pulse {
+    50% {
+        opacity: .4
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .mission07 * {
+        animation: none !important
+    }
+
+    .mission07 #motion {
+        display: none
+    }
+}
+
+@media(min-width:901px) {
+    .mission07 .files {
+        position: sticky;
+        top: 8px
+    }
+
+    .mission07 #doc {
+        max-height: max(210px, calc(100dvh - 320px))
+    }
+}
+
+@media(max-width:1050px) {
+    .mission07 nav small {
+        display: block
+    }
+
+    .mission07 .brief {
+        padding: 16px
+    }
+
+    .mission07 article,
+    .mission07 #game {
+        padding: 16px
+    }
+
+    .mission07 .mission-toolbar .dim {
+        display: none
+    }
+}
+
+@media(max-width:900px) {
+
+    .mission07 .workspace,
+    .mission07 .hero {
+        display: block
+    }
+
+    .mission07 .arena {
+        min-height: 160px
+    }
+
+    .mission07 .files,
+    .mission07 .docs .play {
+        display: none
+    }
+
+    .mission07 .docs .files,
+    .mission07 .mobile {
+        display: flex
+    }
+
+    .mission07 .docs .files {
+        display: block
+    }
+
+    .mission07 .mobile {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        padding: 8px 0;
+        background: #0b1018
+    }
+
+    .mission07 .mobile button {
+        flex: 1
+    }
+
+    .mission07 nav {
+        margin-bottom: 4px
+    }
+
+    .mission07 .brand {
+        font-size: 15px
+    }
+
+    .mission07 #doc {
+        max-height: none
+    }
+
+    .mission07 .bar {
+        padding: 10px
+    }
+
+    .mission07 .workspace {
+        scroll-margin-top: 68px
+    }
+}
+
+@media(max-width:600px) {
+    .mission07 .mission-toolbar {
+        gap: 5px;
+        height: 60px
+    }
+
+    .mission07 .brand {
+        font-size: 0;
+        gap: 0
+    }
+
+    .mission07 .mission-toolbar button {
+        font-size: 12px;
+        padding: 6px
+    }
+
+    .mission07 .heading {
+        display: block;
+        margin: 16px 0
+    }
+
+    .mission07 .info {
+        text-align: left;
+        margin-top: 6px;
+        font-size: 13px
+    }
+
+    .mission07 .info br {
+        display: none
+    }
+
+    .mission07 .info button {
+        margin-left: 8px;
+        min-height: 30px
+    }
+
+    .mission07 #stats {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .mission07 nav {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px
+    }
+
+    .mission07 nav button {
+        padding: 8px;
+        font-size: 13px
+    }
+
+    .mission07 #tabs {
+        padding: 8px;
+        gap: 4px
+    }
+
+    .mission07 #tabs button {
+        padding: 5px;
+        font-size: 12px
+    }
+
+    .mission07 .metrics div,
+    .mission07 #stats div {
+        padding-left: 6px
+    }
+
+    .mission07 .metrics b {
+        font-size: 16px
+    }
+
+    .mission07 .bar .mono,
+    .mission07 #shield {
+        font-size: 11px
+    }
+
+    .mission07 .row button {
+        width: 100%
+    }
+
+    .mission07 td,
+    .mission07 th {
+        padding: 3px;
+        font-size: 12px
+    }
+
+    .mission07 .mobile button {
+        font-size: 13px;
+        padding: 9px 4px
+    }
+
+    .mission07 #content {
+        padding: 9px
+    }
+
+    .mission07 #game,
+    .mission07 article {
+        padding: 13px
+    }
+
+    .mission07 #read {
+        font-size: 0 !important
+    }
+
+    .mission07 .bar {
+        gap: 5px
+    }
+
+    .mission07 h2 {
+        font-size: 21px
+    }
+}
+
+.mission07 #feedback {
+    scroll-margin-top: 76px
+}
+
+.mission07 #feedback:focus {
+    outline: none
+}
+
+.mission07 .play {
+    overflow-wrap: anywhere
+}
+
+.mission07 #game details {
+    overflow: auto
+}
+
+.mission07 #game input {
+    scroll-margin: 80px
+}
+
+.mission07 #game h3 {
+    line-height: 1.35
+}
+
+.mission07 .bench {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px
+}
+
+.mission07 .bench input {
+    flex: 1;
+    min-width: 76px;
+    width: 95px;
+    height: 44px;
+    background: #0b111c;
+    color: white;
+    border: 1px solid #53677d;
+    border-radius: 8px;
+    font: 16px Consolas, monospace;
+    padding: 7px
+}
+
+.mission07 .bench select,
+.mission07 .bench button {
+    padding: 6px
+}
+
+.mission07 #game .bench input {
+    margin: 0
+}
+
+.mission07 .hero {
+    scroll-margin: 10px
+}
+
+@media(max-width:600px) {
+    .mission07 .info br {
+        display: block
+    }
+
+    .mission07 .info button {
+        margin-left: 3px
+    }
+}
+
+.mission07 #victory {
+    border-radius: 20px;
+    border: 1px solid #495d78;
+    width: min(670px, 96%);
+    text-align: center;
+    background: radial-gradient(ellipse at 38% 36%, #233758, #0e1725 70%);
+    padding: 24px 12px;
+    color: #eff8ff;
+    box-shadow: 0 12px 80px #040914
+}
+
+.mission07 #victory::backdrop {
+    background: #050a14db;
+    backdrop-filter: blur(5px)
+}
+
+.mission07 #victory h2 {
+    color: #86ffce;
+    font: bold clamp(22px, 5vw, 36px) Consolas, monospace;
+    margin: 7px 0
+}
+
+.mission07 #victory .row {
+    justify-content: center;
+    gap: 8px
+}
+
+.mission07 #victory .row button {
+    width: auto
+}
+
+.mission07 #victory p {
+    color: #d7e5f4;
+    margin: 0 auto 10px;
+    max-width: 480px
+}
+
+.mission07 #victory svg {
+    display: block;
+    width: 100%;
+    margin: auto;
+    max-height: 43vh
+}
+
+.mission07 #victory .float,
+.mission07 #victory .pulse {
+    animation: none
+}
+
+.mission07 #victory .bubble {
+    filter: drop-shadow(0 0 8px #80ffe84a)
+}
+
+.mission07 #victory .caption {
+    color: #ff994b;
+    letter-spacing: .13em
+}
+
+.mission07 #victory .tip {
+    font-size: 13px;
+    color: #a6bdd8
+}
+
+.mission07 .entry {
+    display: grid;
+    grid-template-columns: 1fr minmax(110px, 48%);
+    align-items: center
+}
+
+.mission07 .entry input,
+.mission07 .entry select {
+    min-width: 0;
+    width: 100%;
+    height: 43px;
+    padding: 7px;
+    font: inherit;
+    border: 1px solid #526980;
+    border-radius: 6px;
+    background: #192637;
+    color: #ecf7ff;
+    margin: 0
+}
+
+.mission07 .entry select {
+    white-space: normal;
+    height: auto;
+    min-height: 44px
+}
+
+.mission07 .cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px
+}
+
+.mission07 .cols .entry {
+    display: block;
+    margin: 0;
+    padding: 7px
+}
+
+.mission07 .entry input {
+    font-family: Consolas, monospace
+}
+
+.mission07 .item p {
+    margin: 8px 0 0
+}
+
+.mission07 #rows {
+    max-height: 300px;
+    overflow: auto
+}
+
+.mission07 #feedback .item {
+    margin: 12px 0
+}
+
+.mission07 #feedback b {
+    margin-right: 6px
+}
+
+.mission07 #game>h2 {
+    color: #fcaf77
+}
+
+.mission07 .arena #scene .float:has(.leg),
+.mission07 .arena #scene:has(.bubble) .pulse {
+    animation: none
+}
+
+.mission07 #victory {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: #050914d9;
+    border: 0;
+    border-radius: 0;
+    padding: 12px;
+    margin: 0;
+    box-shadow: none;
+    overflow: auto;
+    overscroll-behavior: contain
+}
+
+.mission07 #victory[open] {
+    display: flex;
+    align-items: safe center;
+    justify-content: center
+}
+
+.mission07:has(#victory[open]) {
+    overflow: hidden
+}
+
+.mission07 #victory .awardCard {
+    width: min(100%, 690px);
+    background: radial-gradient(ellipse at 38% 36%, #233758, #0e1725 70%);
+    border-radius: 20px;
+    border: 1px solid #495d78;
+    padding: clamp(12px, 3vh, 28px) 14px;
+    box-shadow: 0 12px 80px #040914
+}
+
+.mission07 #victory svg {
+    max-height: min(39dvh, 290px)
+}
+
+.mission07 #victory .row {
+    margin-top: 12px
+}
+
+.mission07 #victory button {
+    padding: 9px 12px
+}
+
+.mission07 #victory .tip {
+    margin-bottom: 0
+}
+
+@media(max-width:700px) {
+    .mission07 .entry {
+        grid-template-columns: 1fr
+    }
+
+    .mission07 .cols {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .mission07 .brand {
+        display: none
+    }
+
+    .mission07 .mission-toolbar {
+        justify-content: center
+    }
+
+    .mission07 .mission-toolbar .spacer {
+        display: none
+    }
+
+    .mission07 .mission-toolbar button {
+        padding: 4px;
+        font-size: 12px
+    }
+
+    .mission07 .bar {
+        padding: 8px
+    }
+
+    .mission07 .bar .mono {
+        font-size: 11px
+    }
+}
+
+@media(max-height:500px) and (min-width:550px) {
+    .mission07 #victory .awardCard {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        align-items: center;
+        padding: 12px
+    }
+
+    .mission07 #podium {
+        grid-column: 1;
+        grid-row: 1/6
+    }
+
+    .mission07 #victory .awardCard>*:not(#podium) {
+        grid-column: 2
+    }
+
+    .mission07 #victory .row {
+        margin-top: 2px
+    }
+
+    .mission07 #victory h2 {
+        font-size: 22px
+    }
+
+    .mission07 #victory p {
+        font-size: 14px
+    }
+}
+
+.mission07 .opponent {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid #495875;
+    background: radial-gradient(circle at 8% 50%, #28426a 0, transparent 28%), #101a29;
+    border-radius: 12px;
+    margin: 0 0 16px;
+    font-weight: 600
+}
+
+.mission07 .opponent svg {
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px
+}
+
+.mission07 .opponent small {
+    color: #ffad6e
+}
+
+.mission07 .salute small {
+    color: var(--g)
+}
+
+.mission07 .salute {
+    border-color: var(--g)
+}
+
+.mission07 .salute svg {
+    animation: m07-nod .65s ease
+}
+
+.mission07 .resist svg {
+    animation: m07-shake .52s ease
+}
+
+.mission07 .salute svg [fill="#ff552b"] {
+    fill: #85ffce
+}
+
+@keyframes m07-nod {
+    35% {
+        transform: translateY(-9px) rotate(7deg)
+    }
+
+    70% {
+        transform: translateY(3px)
+    }
+}
+
+@keyframes m07-shake {
+
+    20%,
+    60% {
+        transform: translateX(-4px) rotate(-6deg)
+    }
+
+    40%,
+    80% {
+        transform: translateX(4px) rotate(6deg)
+    }
+}
+
+.mission07:has(.stopped) .opponent *,
+.mission07:has(.stopped) .opponent svg {
+    animation: none
+}
+
+.mission07 .benchBox {
+    padding: 14px;
+    border: 1px solid #407497;
+    background: #101b2c;
+    margin: 18px 0;
+    border-radius: 12px
+}
+
+.mission07 .benchBox h3 {
+    margin-top: 0
+}
+
+.mission07 #fault {
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px
+}
+
+.mission07 .flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(102px, 1fr));
+    gap: 7px;
+    margin-top: 16px
+}
+
+.mission07 .flow div {
+    padding: 10px;
+    border: 1px solid var(--l);
+    border-radius: 8px;
+    line-height: 1.28
+}
+
+.mission07 .flow b {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px
+}
+
+.mission07 .flow .ready {
+    border-color: #4998c6;
+    background: #17334b
+}
+
+.mission07 .flow .ready:last-child {
+    border-color: var(--a)
+}
+
+.mission07 #feedback {
+    margin-top: 12px
+}
+
+.mission07 .entry select {
+    max-width: 100%
+}
+
+.mission07 #victory h2 {
+    font-size: clamp(20px, 4vw, 30px)
+}
+
+@media(max-height:500px) {
+    .mission07 #victory h2 {
+        font-size: 19px
+    }
+}
+
+@media(max-width:600px) {
+    .mission07 .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .mission07 .flow div:last-child {
+        grid-column: 1/-1
+    }
+
+    .mission07 .flow small {
+        font-size: 10px
+    }
+
+    .mission07 .benchBox {
+        padding: 10px
+    }
+}
+
+.mission07 .contract {
+    padding: 16px;
+    background: linear-gradient(130deg, #162d41, #151c2a);
+    border: 1px solid #39678a;
+    border-radius: 12px
+}
+
+.mission07 #reply .notice {
+    border-color: var(--a)
+}
+
+.mission07 .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0
+}
+
+.mission07 .badges span {
+    background: #19332f;
+    border: 1px solid #387765;
+    color: var(--g);
+    border-radius: 8px;
+    padding: 8px 12px
+}
+
+.mission07 #missionLab {
+    font-size: 15px
+}
+
+.mission07 #content .item {
+    overflow-wrap: anywhere
+}
+
+.mission07 #history {
+    color: var(--b)
+}
+
+.mission07 #feedback .salute svg {
+    animation: m07-triumph .8s ease
+}
+
+.mission07 #feedback .resist svg {
+    animation: m07-shake .7s ease
+}
+
+@keyframes m07-triumph {
+    30% {
+        transform: translateY(-13px) rotate(12deg)
+    }
+
+    68% {
+        transform: rotate(-9deg)
+    }
+}
+
+@media(max-width:1180px) {
+    .mission07 .mission-toolbar .dim {
+        display: none
+    }
+}
+
+@media(max-width:900px) {
+    .mission07 .mission-toolbar .brand {
+        display: none
+    }
+
+    .mission07 .mission-toolbar {
+        justify-content: center;
+        height: auto;
+        flex-wrap: wrap;
+        padding: 9px 0;
+        gap: 6px
+    }
+
+    .mission07 .mission-toolbar .spacer {
+        display: none
+    }
+
+    .mission07 .mission-toolbar button,
+    .mission07 .mission-toolbar select {
+        font-size: 13px;
+        padding: 6px 8px
+    }
+
+    .mission07 #victory .row {
+        gap: 5px
+    }
+
+    .mission07 #victory .row>* {
+        font-size: 13px;
+        padding: 7px;
+        min-height: 37px
+    }
+
+    .mission07 .contract {
+        padding: 10px
+    }
+}
+
+@media(max-width:440px) {
+
+    .mission07 .mission-toolbar button,
+    .mission07 .mission-toolbar select {
+        flex: 1 1 27%
+    }
+
+    .mission07 #history {
+        flex-basis: 45%
+    }
+
+    .mission07 #victory .row>* {
+        flex: 1 1 43%
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .mission07 #feedback .opponent svg {
+        animation: none
+    }
+}
+
+.mission07:has(.stopped) #feedback .opponent svg {
+    animation: none
+}
+
+.mission07 .qNum {
+    display: inline-block;
+    font: 600 13px/1.5 Consolas, monospace;
+    letter-spacing: .02em;
+    color: #9be0ff;
+    background: #21374e;
+    border: 1px solid #386084;
+    border-radius: 6px;
+    padding: 1px 7px;
+    margin: 3px 8px 3px 0;
+    vertical-align: middle;
+    white-space: nowrap
+}
+
+.mission07 .cols .qNum {
+    display: table
+}
+
+.mission07 .qHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.mission07 .qHead button {
+    border-color: #cf7d4d;
+    color: #ffb77c
+}
+
+.mission07 .miss {
+    border-color: #b76543;
+    background: #2b211f
+}
+
+.mission07 .correction p {
+    margin: 8px 0 0
+}
+
+.mission07 .correction p:first-child {
+    margin: 0
+}
+
+.mission07 .correction .qHead {
+    margin-bottom: 5px
+}
+
+.mission07 .entry span {
+    min-width: 0
+}
+
+.mission07 #feedback .row {
+    margin-bottom: 14px
+}
+
+.mission07 #progress42 {
+    margin-bottom: 14px
+}
+
+.mission07 #progress42 .row {
+    margin: 0;
+    color: var(--d);
+    font-size: 14px
+}
+
+.mission07 progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--g)
+}
+
+.mission07 [data-level="tech"] {
+    color: #ffd27b
+}
+
+.mission07 [data-level="critical"] {
+    color: #ffb39e
+}
+
+.mission07 .qNum[data-level="critical"] {
+    background: #372522;
+    border-color: #805141
+}
+
+.mission07 .qNum[data-level="tech"] {
+    background: #322d22;
+    border-color: #79603d
+}
+
+.mission07 #feedback .edited {
+    border-color: #e4af53;
+    background: #29251d
+}
+
+.mission07 #feedback .edited .verdict {
+    color: #ffcc74
+}
+
+.mission07 .correction p,
+.mission07 .correction summary {
+    overflow-wrap: anywhere
+}
+
+.mission07 .reviewActions,
+.mission07 .reviewBottom {
+    margin: 12px 0
+}
+
+.mission07 #pending42 {
+    scroll-margin-top: 70px
+}
+
+.mission07 #pending42:empty {
+    display: none
+}
+
+.mission07 .entry span {
+    overflow-wrap: anywhere
+}
+
+.mission07 #feedback details>summary {
+    line-height: 1.55
+}
+
+.mission07 .correction .qHead small {
+    letter-spacing: .01em
+}
+
+.mission07 .correction .qHead {
+    gap: 6px
+}
+
+.mission07 #feedback .verdict {
+    font-weight: 600
+}
+
+.mission07 .cycle {
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px solid #395776;
+    border-radius: 14px;
+    background: #111b29;
+    color: #dcecff
+}
+
+.mission07 .cycle ol {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: 12px;
+    margin: 12px 0 0
+}
+
+.mission07 .cycle li {
+    border-left: 2px solid #ff9842;
+    padding-left: 10px;
+    font-size: .92em
+}
+
+.mission07 .cycle b {
+    display: block;
+    color: #86d6ff
+}
+
+.mission07 #hearing {
+    border: 1px solid #65d8ad
+}
+
+.mission07 #pending42 {
+    overflow-wrap: anywhere
+}
+
+.mission07 .phaseChoices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+    gap: 7px;
+    margin: 12px 0
+}
+
+.mission07 .phaseChoices button {
+    font-size: .87rem;
+    padding: 10px 5px
+}
+
+.mission07 .phaseChoices [aria-pressed=true] {
+    color: #ffb66c;
+    background: #37281d;
+    border-color: #ff963e
+}
+
+.mission07 .cycle .phaseChoices+p {
+    margin: 8px 0 12px
+}
+
+.mission07 .cycle button:focus-visible,
+.mission07 #hearing input:focus-visible {
+    outline: 2px solid #70d7ff;
+    outline-offset: 3px
+}
+
+.mission07 #briefing:not(:empty) {
+    border-left: 3px solid #73d6ff;
+    padding: 0 12px;
+    margin: 16px 0
+}
+
+.mission07 #hearing b {
+    color: #8ed8ff
+}
+
+.mission07 #game ol li {
+    margin-bottom: 8px
+}
+
+.mission07 .phaseChoices small {
+    display: block;
+    font: 12px system-ui;
+    margin-top: 5px
+}
+
+.mission07 .returnPath,
+.mission07 .reaction:not(:empty) {
+    border-left: 3px solid #ff963e;
+    padding: 12px;
+    background: #282331;
+    margin: 10px 0;
+    border-radius: 4px 12px 12px 4px
+}
+
+.mission07 .returnPath {
+    color: #ffd39e
+}
+
+.mission07 .skills {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 10px
+}
+
+.mission07 .skills li {
+    padding: 12px;
+    border: 1px solid #45566b;
+    border-radius: 12px
+}
+
+.mission07 .skills b {
+    color: #84d9ff
+}
+
+@media(prefers-reduced-motion:no-preference) {
+
+    .mission07 .returnPath,
+    .mission07 .reaction:not(:empty) {
+        animation: m07-loopBack .42s ease-out
+    }
+
+    @keyframes m07-loopBack {
+        from {
+            transform: translateX(12px);
+            opacity: .2
+        }
+
+        to {
+            transform: none;
+            opacity: 1
+        }
+    }
+}
+
+.mission07 .stations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 10px;
+    margin: 16px 0
+}
+
+.mission07 .stations button {
+    padding: 12px 6px;
+    min-height: 74px
+}
+
+.mission07 .stations small {
+    display: block;
+    color: #89daff;
+    margin-top: 8px
+}
+
+.mission07 #objections {
+    border: 1px solid #68d7ad;
+    border-radius: 12px;
+    padding: 14px;
+    scroll-margin-top: 100px
+}
+
+.mission07 #planCost {
+    display: block;
+    color: #88d5ff;
+    padding: 10px 0
+}
+
+.mission07 #benchOutput {
+    overflow-wrap: anywhere
+}
+
+.mission07 #benchOutput table {
+    width: 100%
+}
+
+.mission07 .journey {
+    margin: 12px auto;
+    text-align: center
+}
+
+.mission07 .journey svg {
+    display: block;
+    width: min(100%, 360px);
+    margin: auto
+}
+
+.mission07 .journey figcaption {
+    font-size: .92em;
+    color: #bed3e5
+}
+
+.mission07 .edgeChoice {
+    width: 100%;
+    margin: 5px 0;
+    text-align: left;
+    white-space: normal
+}
+
+.mission07 .guide,
+.mission07 .story {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid #425570;
+    border-radius: 14px;
+    background: #141f2e
+}
+
+.mission07 .guide summary {
+    color: #8ed8ff;
+    cursor: pointer
+}
+
+.mission07 .story h3 {
+    margin-top: 0
+}
+
+.mission07 .story p:last-child {
+    margin-bottom: 0
+}
+
+.mission07 #edgeHint {
+    color: #ffd39e
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .mission07 .arc {
+        stroke-dasharray: 440;
+        animation: m07-drawReturn .65s ease-out
+    }
+
+    @keyframes m07-drawReturn {
+        from {
+            stroke-dashoffset: 440
+        }
+
+        to {
+            stroke-dashoffset: 0
+        }
+    }
+}
+
+.mission07 .mission-toolbar button[data-tip] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: #ffad59
+}
+
+.mission07 .mission-toolbar #history[data-tip] {
+    flex-basis: 64px;
+    color: #8cdcff;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums
+}
+
+.mission07 .mission-toolbar [data-tip]:is(:focus-visible, :hover)::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 20;
+    right: 0;
+    top: calc(100% + 6px);
+    width: max-content;
+    padding: 6px 9px;
+    border-radius: 6px;
+    color: white;
+    background: #101a28;
+    border: 1px solid #627e98;
+    font: 14px/1.35 system-ui
+}
+
+.mission07 .mission-toolbar #history[data-tip]::after {
+    left: 0;
+    right: auto
+}
+
+@media(max-width:600px) {
+    .mission07 .mission-toolbar {
+        gap: 4px;
+        flex-wrap: nowrap;
+        height: 62px
+    }
+
+    .mission07 .mission-toolbar #history[data-tip] {
+        flex-basis: 52px
+    }
+
+    .mission07 .mission-toolbar [data-tip] svg {
+        width: 18px
+    }
+}
+
+@media(max-width:319px) {
+    .mission07 .mission-toolbar {
+        display: grid;
+        height: auto;
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center
+    }
+
+    .mission07 .mission-toolbar #motion::after {
+        left: 0;
+        right: auto
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .mission07 .mission-toolbar #motion[data-tip] {
+        display: none
+    }
+}
+
+.mission07 #runResults td {
+    overflow-wrap: anywhere;
+    white-space: normal
+}
+
+.mission07 #runResults table {
+    table-layout: fixed;
+    width: 100%
+}
+
+.mission07 #runResults th:first-child {
+    width: 22%
+}
+
+.mission07 .trophies {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 10px
+}
+
+.mission07 .trophies li {
+    padding: 14px;
+    background: #152838;
+    border-radius: 12px
+}
+
+.mission07 .trophies b {
+    color: #8edffb
+}
+
+.mission07 #earned {
+    min-height: 5em;
+    line-height: 1.35
+}
+
+.mission07 #victory .awardCard {
+    max-height: 96dvh;
+    overflow: auto
+}
+
+.mission07 #nextAward {
+    margin-bottom: 8px
+}
+
+.mission07 #awardChoices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px auto
+}
+
+.mission07 #awardChoices button {
+    font-size: .84rem;
+    min-height: 40px;
+    padding: .4rem .65rem
+}
+
+.mission07 #awardChoices button[aria-pressed=true] {
+    border-color: #ffab57;
+    color: #ffd2a0;
+    background: #372718
+}
+
+.mission07 #victory #earned {
+    min-height: 3em;
+    font-size: .95rem;
+    color: #91deff
+}
+
+.mission07 #victory #closingWords {
+    margin-top: 16px;
+    font-size: .92rem;
+    text-align: left;
+    border-left: 3px solid #ffab57;
+    padding-left: 12px;
+    line-height: 1.45
+}
+
+.mission07 #victory #podium svg {
+    max-height: 24dvh
+}
+
+.mission07 #victory .awardCard {
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .mission07:not(:has(.stopped)) #awardChoices button {
+        animation: m07-winBadge .32s ease-out backwards;
+        animation-delay: calc(.48s + var(--rank)*.09s)
+    }
+}
+
+@keyframes m07-winBadge {
+    from {
+        opacity: 0;
+        transform: translateY(7px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media(max-width:520px) {
+    .mission07 #awardChoices button {
+        min-height: 44px;
+        font-size: .81rem
+    }
+
+    .mission07 #victory .awardCard {
+        padding: 12px
+    }
+
+    .mission07 #victory .row {
+        gap: 6px
+    }
+}
+.mission07 {padding: 0 0 9rem; font-family: var(--font-body); min-height:100dvh;}
+.mission07 .brand {color:var(--b);font:600 1rem var(--font-body);letter-spacing:normal}
+.mission07 .mission-toolbar {flex-wrap:wrap;height:auto;min-height:4rem;padding-block:.5rem;}
+.mission07 .files,.mission07 .mobile {top:var(--header-height);}
+.mission07 :is(button,input,select,section,div,article) {scroll-margin-top:calc(var(--header-height) + 4rem);}
+.mission07 #game,.mission07 article {min-width:0;overflow-wrap:anywhere}
+.mission07 :is(button,select,input) {font-family:inherit}
+.mission07 dialog {margin:auto}
+.mission07 .heading h1 {font-family:var(--font-display)}
+.mission07 .entry input {min-width:0;}
+@media(max-width:540px){.mission07 .mission-toolbar .brand{width:100%;font-size:.92rem}.mission07 .mobile{flex-wrap:wrap}}
+
+/* The board keeps its arcade palette. The navigation follows the site theme. */
+.mission07 {
+    background: transparent;
+    color: var(--color-text);
+    color-scheme: inherit;
+    --panel: #161e2a;
+    --mission-gutter: calc(var(--toggle-gap) + var(--round-control-size));
+}
+.mission07 .mission-toolbar .brand {
+    display: inline-flex;
+    color: var(--color-accent-2);
+    align-items: center;
+    min-height: 2.5rem;
+}
+.mission07 .mission-toolbar { border-color: var(--color-border); }
+.mission07 .heading .info { color: var(--color-muted); }
+.mission07 .heading .eyebrow { color: var(--color-accent); }
+.mission07 .heading .info button { color: var(--color-accent-2); }
+.mission07 .heading .info button:hover { background: transparent; }
+.mission07 .heading h1 { font-weight:400; letter-spacing:0; text-wrap:balance; overflow-wrap:anywhere; }
+.mission07 :is(.hero,.workspace,.mobile,nav,dialog,.mission-toolbar button) {
+    color: #f1f5fb;
+    color-scheme: dark;
+}
+.mission07 nav { margin-right:var(--mission-gutter); }
+.mission07 .mobile { padding-right:var(--mission-gutter); background:var(--color-background); }
+.mission07 .mobile button { flex: 1 1 6rem; }
+.mission07 .workspace :focus { scroll-margin-block:calc(var(--header-height) + 5rem) 9rem; }
+.mission07 .mission-body,.mission07 .mission-toolbar { max-width: min(91rem, 94%); }
+.mission07 .workspace button { overflow-wrap:anywhere; }
+@media (min-width: 901px) {
+    .mission07 .mission-body,.mission07 .mission-toolbar {max-width:calc(100% - 2 * var(--mission-gutter));}
+    .mission07 nav {margin-right:0;}
+}
+@media (max-width: 540px) {
+    .mission07 .mission-toolbar {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        justify-items: center;
+        gap: .25rem;
+    }
+    .mission07 .mission-toolbar .brand { grid-column:1 / -1; justify-self:start; }
+    .mission07 .mission-toolbar #motion[data-tip]::after { left:0; right:auto; }
+    .mission07 .mission-toolbar [data-tip]::after { max-width: min(12rem, 55vw); white-space: normal; }
+    .mission07 .mission-toolbar {justify-content:flex-start;}
+    .mission07 nav {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .mission07 .heading h1 {font-size:clamp(1.4rem,7vw,2rem);}
+}

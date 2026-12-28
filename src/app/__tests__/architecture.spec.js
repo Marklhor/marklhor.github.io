@@ -57,13 +57,13 @@ describe("Contrats de modules", () => {
         }
         expect(issues).toEqual([]);
     });
-    it("référence les sept routes publiques dans le contrôle du premier écran", () => {
+    it("référence les huit routes publiques dans le contrôle du premier écran", () => {
         const paths = files
             .filter((f) => /^src\/contexts\/[^/]+\/index\.js$/.test(f))
             .flatMap((f) =>
                 Array.from(source(f).matchAll(/path:\s*["']\/([^"']*)["']/g), (match) => match[1]),
             );
-        expect(paths).toHaveLength(7);
+        expect(paths).toHaveLength(8);
         const script = source("check-first-screen.mjs");
         for (const route of paths) expect(script).toContain(JSON.stringify(route));
     });

@@ -1,7 +1,7 @@
 <script setup>
 import { methodPageCopy as copy } from "../../domain/interface.content";
 import { ref } from "vue";
-import { BackToTop, vFirstScreen } from "../../../../core/ui";
+import { BackToTop, MarklhorActionButton, vFirstScreen } from "../../../../core/ui";
 import MethodWorkshop from "../components/MethodWorkshop.vue";
 
 defineProps({ demo: Boolean });
@@ -13,6 +13,12 @@ const session = ref(0);
         <h1 id="method-title">{{ copy.title }}</h1>
         <p data-keep-whole>{{ copy.description }}</p>
         <MethodWorkshop :key="demo + '-' + session" :demo="demo" @restart="session++" />
+        <div class="mission-link" data-keep-whole>
+            <MarklhorActionButton :to="{ name: 'method-mission' }" :title="copy.mission">
+                {{ copy.mission }}
+            </MarklhorActionButton>
+            <span>{{ copy.missionInfo }}</span>
+        </div>
         <BackToTop />
     </article>
 </template>
@@ -42,4 +48,14 @@ p {
     max-width: 72ch;
     font: 400 1.05rem/1.55 var(--font-body);
 }
+.mission-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+}
+.mission-link .btn-more { max-width: 100%; }
+.mission-link :deep(.btn-more__text) { white-space: normal; }
 </style>
