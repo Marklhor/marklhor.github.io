@@ -12,6 +12,9 @@
 html {
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
+    /* Les commandes et leurs icônes héritent de cette règle dans les deux thèmes.
+       Chaque composant garde son retour d’appui et son focus clavier. */
+    -webkit-tap-highlight-color: var(--control-tap-highlight);
 }
 
 body {

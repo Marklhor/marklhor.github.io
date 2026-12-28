@@ -76,6 +76,7 @@
     --radius: 0.75rem;
     --radius-sm: 0.5rem;
     --round-control-size: 48px;
+    --control-tap-highlight: transparent;
     --toggle-gap: 1.25rem;
     --control-bottom: calc(var(--toggle-gap) + env(safe-area-inset-bottom, 0px));
     --profile-icon-size: clamp(1.75rem, min(10vw, 8svh), 4rem);

@@ -286,13 +286,12 @@
     font-style: normal;
 }
 
-/* Les commandes flottantes dessinent elles-mêmes leur état d’appui. */
+/* Gestes tactiles sur les commandes flottantes. */
 @media (max-width: 699px), (pointer: coarse) {
     .theme-toggle,
     .back-to-top,
     .home-footer__toggle {
         touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
     }
 }
 

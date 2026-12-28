@@ -1,16 +1,110 @@
 <main>
-<b>MARKLHOR · MISSION 07 · V4.18</b><h1>Conforme… vraiment ?</h1>
-<p>Synthèse · Tous les essais figurent dans la version avec annexe.</p><p>Carnet personnel · Simulation fictive · @@date@@</p>
-<h2>01 · Ma mission</h2><p>Empêcher la sortie des pièces hors limites et retrouver la mesure exacte qui justifie chaque décision.</p><p>@@summary@@</p>
-<h2>02 · Mon diagnostic</h2><h3>AMDEC · Mes priorités</h3>@@risk@@
-<h2>03 · Mes expérimentations</h2><h3>Mes essais aux limites · valeurs autour des deux limites</h3>@@tests@@
-<h3>J+7 · Mes cycles PDCA</h3>@@cycles@@@@evidence@@
-<h3>J+30 · Ma surveillance</h3>@@monitoring@@<p>Écarts constatés · @@rate@@. Une seule différence impose de reprendre l’analyse.</p>
-<h3>Messages reçus</h3>@@messages@@<h3>Mon programme final</h3>@@program@@
-<h3>Prévision et observation</h3>@@experiments@@
-<h2>04 · Mes décisions</h2><h3>J+37 · Ma première proposition</h3><p>@@before@@</p>
-<h3>Mon choix avant le rappel</h3><p>@@after@@</p>@@argument@@<h3>Mon engagement définitif</h3><p>@@conclusion@@</p><p>@@threshold@@</p>
-<h3>J+45 · Contrôle de la mise à jour</h3>@@update@@<p>@@decision@@</p>@@recheck@@
-<h2>05 · Mon bilan</h2>@@metrics@@@@awards@@<p>@@help@@</p><h3>Mes corrections prioritaires · trois au maximum</h3>@@changes@@
-<h3>Mon prochain essai</h3><p>@@advice@@</p>
-<p>Ce carnet pédagogique ne constitue pas une certification professionnelle.</p>@@annex@@</main>
+<section class="sheet cover">
+  <div class="brand"><strong><svg viewBox="-120 -120 240 240" role="img" aria-label="Cubes en orbite de PhiMotion">
+      <defs><g id="cube">
+        <path fill="#fc8b41" d="M0 -56 50 -28 0 0 -50 -28Z"/>
+        <path fill="#f77118" d="M-50 -28 0 0 0 56 -50 28Z"/>
+        <path fill="#65c6fa" d="M50 -28 0 0 0 56 50 28Z"/>
+      </g></defs>
+      <g id="orbit">
+      <g fill="none" stroke="#1b719d" stroke-width="4" stroke-dasharray="8 10"><circle r="83"/><circle r="106"/></g>
+      <use href="#cube" transform="scale(1.18)"/>
+      <use href="#cube" transform="translate(60 -90) scale(.35)"/>
+      <use href="#cube" transform="translate(-90 54) scale(.43)"/>
+      <use href="#cube" transform="translate(78 70) scale(.25)"/>
+      </g>
+    </svg>MARKLHOR</strong> <span>MISSION 07 &nbsp; / &nbsp; V4.18</span></div>
+  <div class="hero">
+    <div><p class="label">@@edition@@</p><h1>Conforme…<br> vraiment ?</h1>
+      <p>Du premier essai à la décision de reprise</p>
+      <p class="date">Simulation fictive · @@date@@</p>
+    </div>
+    <figure>@@guardian@@<figcaption><b>You win !</b>Le Gardien des écarts</figcaption></figure>
+  </div>
+  <div class="scores">@@scores@@</div>
+  <h2>Le mot du Gardien</h2>
+  <p class="quote">@@message@@</p>
+  <p>@@summary@@</p>
+  <h2>Retrouver une décision</h2>
+  <nav aria-label="Sommaire du carnet">
+    <a href="#risks"><b>01</b> Risques et limites de mesure</a>
+    <a href="#process"><b>02</b> De l’incident au contrôle</a>
+    <a href="#committee"><b>03</b> Arbitrage et reprise</a>
+    <a href="#skills"><b>04</b> Compétences et distinctions</a>
+    @@contents@@
+  </nav>
+  <div class="stamps">@@stamps@@</div>
+  <p class="signature">Ce carnet est issu de situations fictives. Ce document ne constitue pas une certification mais une <strong>Marklhorisation ;)</strong></p>
+</section>
+<section class="sheet" id="risks">
+  @@orbit@@<p class="label">01 &nbsp; / &nbsp; Préparer</p>
+  <h1>À quel moment faut-il bloquer la pièce ?</h1>
+  <p>La machine doit accepter toute bague dont le diamètre est compris entre <b>19,800 et 20,200 mm</b>, limites incluses. L’opérateur doit aussi pouvoir retrouver la mesure exacte et expliquer la décision.</p>
+  <div class="box"><b>Le piège du voyant vert</b><p>Une bague de 20,201 mm dépasse la limite de 0,001 mm. Si le logiciel arrondit avant de comparer, il lit 20,2 mm et la laisse passer. Sur les 30 essais de départ, 10 pièces hors tolérance passent ainsi à tort.</p></div>
+  <h2>AMDEC · Quels risques traiter en premier ?</h2>
+  <p>L’analyse des modes de défaillance, de leurs effets et de leur criticité aide à choisir une priorité. On multiplie trois notes de 1 à 5. Plus un défaut est difficile à détecter, plus la troisième note est élevée.</p>
+  @@risks@@
+  <p>Un contrôle indépendant ramène la criticité estimée du premier risque à 10 (5 × 2 × 1). La gravité reste à 5. Il faut encore vérifier l’efficacité du contrôle.</p>
+  <h2>Vos essais aux limites</h2>
+  <p>OK signifie que la pièce respecte les dimensions prévues. NOK signifie qu’elle est hors tolérance. Sans mesure fiable, le poste doit rester bloqué sans rendre de verdict.</p>
+  @@tests@@
+  <p class="note">Les mesures sont en millimètres. Les deux valeurs extérieures permettent de repérer une règle qui accepterait une pièce après arrondi.</p>
+</section>
+<section class="sheet" id="process">
+  @@orbit@@<p class="label">02 &nbsp; / &nbsp; Réaliser et vérifier</p>
+  <h1>Du défaut à la preuve</h1>
+  <p>@@architecture@@</p>
+  <h2>Votre cycle PDCA à J+7</h2>
+  <div class="cycle">@@cycle@@</div>
+  <h2>J+30 · La correction tient-elle dans le temps ?</h2>
+  @@monitoring@@
+  <p>@@rate@@ Une seule différence suffit à rouvrir l’enquête. À J+37, vous avez vérifié le fichier après l’avoir refermé puis rouvert.</p>
+  <h2>Votre programme final</h2>
+  @@program@@
+  <h2>Prévision et observation</h2>
+  @@experiments@@
+  <p class="note">Une prévision est une hypothèse. Si le programme répond autrement, c’est votre explication de l’écart qui est évaluée. Le résultat d’un essai exploratoire ne diminue pas votre score.</p>
+</section>
+<section class="sheet" id="committee">
+  @@orbit@@<p class="label">03 &nbsp; / &nbsp; Ajuster</p>
+  <h1>Quelle décision défendre devant le client ?</h1>
+  <h2>J+37 · La décision du comité</h2>
+  <p><b>Avant le comité</b> · @@proposal@@</p>
+  <p><b>Ce qui compte</b> · @@rationale@@</p>
+  <p><b>Décision retenue</b> · @@committee@@</p>
+  <p><b>Preuve à conserver</b> · Je joins les huit mesures avant et après réouverture, avec le numéro de version. À chaque mise à jour, je rejoue ces essais et je bloque la reprise au premier écart.</p>
+  <p><b>Organisation</b> · @@plan@@</p>
+  <h2>Un second déplacement du technicien est possible</h2>
+  @@costs@@
+  <p>@@threshold@@</p>
+  <div class="box"><b>Mon engagement définitif</b><p>@@conclusion@@</p></div>
+  <h2>J+45 · Contrôle de la mise à jour</h2>
+  <p>@@routes@@</p>
+  @@timeline@@
+  <p>@@outcome@@</p>
+</section>
+<section class="sheet" id="skills">
+  @@orbit@@<p class="label">04 &nbsp; / &nbsp; Bilan personnel</p>
+  <h1>Ce que vous avez démontré</h1>
+  <p>@@achievement@@</p>
+  @@results@@
+  <p class="note">Les décisions critiques font partie des questions principales. Chaque question garde son numéro, même si vous la validez plusieurs fois.</p>
+  <h2>Vos compétences dans cette simulation</h2>
+  @@skills@@
+  <h2>Vos distinctions</h2>
+  <div class="badges">@@awards@@</div>
+  <div class="box"><b>Mon prochain essai</b><p>@@advice@@</p></div>
+</section>
+@@appendix@@
+<footer class="signoff"><div>Merci d’avoir mené l’enquête avec moi !<br>Le Gardien vous salue… et moi aussi.<br><b>À la prochaine ;)</b></div>
+<svg viewBox="0 0 246 68" role="img" aria-label="Marklhor" xmlns="http://www.w3.org/2000/svg">
+<title>Marklhor</title>
+<g fill="none" stroke="#103e60" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4) rotate(-3 118 30)">
+<path d="M1 27 Q20 9 31 9 Q23 19 10 50 Q26 25 49 9 L32 45 Q55 18 70 9 Q48 46 56 48 Q60 49 69 37
+M84 33 C77 25 61 47 69 48 Q73 50 86 31 Q74 59 96 35 L100 29 Q89 54 94 45 Q106 25 110 30 Q108 40 118 33
+M111 48 Q127 8 139 8 Q142 16 117 36 Q149 18 121 41 Q128 56 139 38 Q159 15 155 9 Q149 5 137 41 Q134 55 155 34
+M150 47 Q168 7 175 9 Q176 17 155 36 L151 46 Q177 18 167 39 Q160 55 182 36
+M195 32 C188 23 173 51 185 47 C199 43 198 30 193 30 Q196 41 211 29 L203 46 Q220 21 222 31 Q224 36 235 28"/>
+<path d="M18 60 Q89 46 222 54 Q131 51 95 60" stroke="#f77118" stroke-width="2.4"/>
+</g></svg></footer>
+</main>

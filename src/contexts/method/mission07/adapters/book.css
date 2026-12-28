@@ -1,3 +1,114 @@
-body{margin:auto;max-width:48rem;padding:5%;font:16px/1.5 system-ui;color:#172734;overflow-wrap:anywhere}h1,h2{line-height:1.2;color:#144a6f;break-after:avoid}h2{border-top:2px solid #d96818;padding-top:.7em;margin-top:1.6em}article,li{break-inside:avoid;padding:.6em 0}article{border-bottom:1px solid #b6c8cf}p{margin:.4em 0}small{font-size:.92em;color:#364f61}ol{padding-left:1.6em}@page{margin:17mm}@media print{body{padding:0;font-size:10pt}}
-h3{break-after:avoid}h2{font-size:1.28em}ol{margin-block:.45em}li{padding:.24em 0} @media print{.annex{break-before:page}}
-@media print{body{line-height:1.38}li{padding:.15em 0}h3{margin-block:.85em .35em}h2{margin-top:1.1em}}
+@page {
+    size: A4;
+    margin: 18mm 17mm 17mm;
+    @top-left {content:"MARKLHOR   /   MISSION 07";font: bold 9pt Arial;color:#174768}
+    @top-right {content:"CONFORME… VRAIMENT ?";font: 8pt Arial;color:#385568}
+    @bottom-left {content:"CARNET PERSONNEL     /     SIMULATION";font: 8pt Arial;color:#385568}
+    @bottom-right {content:counter(page) "   /   " counter(pages);font:bold 9pt Arial;color:#174768}
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:49rem;padding:1rem;font:16px/1.43 "Segoe UI",Arial,sans-serif;color:#142d40;overflow-wrap:anywhere;print-color-adjust:exact}
+h1,h2,h3,p,ol{margin:0 0 .58em}
+h1,h2,h3,summary{break-after:avoid}
+h1{font-size:2em;line-height:1.12;letter-spacing:-.03em;color:#123e60}
+h2{font-size:1.29em;margin:1.05em 0 .48em;line-height:1.2;color:#123e60}
+h3{font-size:1.03em;margin-top:.7em}
+.sheet{break-before:page;border-top:3px solid #d96216;padding-top:1em;margin-bottom:3em}
+.cover{break-before:auto}
+.brand,.label,.tag,.signature,.note,.date,nav,.badge small{font-size:.92em}
+.brand,.label,.tag{font-weight:700;letter-spacing:.09em;color:#99400b;text-transform:uppercase}
+.brand{display:flex;justify-content:space-between;color:#123e60;letter-spacing:.16em}
+.hero{background:linear-gradient(90deg,#ffffff12 1px,transparent 1px),linear-gradient(#ffffff12 1px,transparent 1px),radial-gradient(circle at 75% 15%,#273750,#15171e);background-size:26px 26px,26px 26px,cover;color:white;display:flex;align-items:center;padding:2em 1.5em;margin:1em 0 0;border-radius:12px 12px 0 0}
+.brand,.brand strong{display:flex;align-items:center}
+.brand svg{width:4em;margin-right:.7em}
+figure{width:36%;margin:0 0 0 auto;text-align:center}
+figure svg{width:100%;display:block}
+figcaption{font:bold .84em Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:#ffbb77}
+.sheet{border-image:linear-gradient(90deg,#f77118,#65c6fa) 1}
+@media screen and (max-width:600px){.hero{flex-direction:column}figure{width:62%;margin:auto}.brand span{text-align:right}}
+.hero h1{font-size:3.26em;color:white}
+.hero .label{color:#ffb16d}
+.date{color:#bbe5ff}
+.scores,.cycle,.badges,nav{display:grid;gap:.65em;grid-template-columns:repeat(2,minmax(0,1fr))}
+.scores{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#e8f3fa;border-radius:0 0 12px 12px}
+.scores div{text-align:center;padding:.85em .2em;font-size:.94em}
+.scores b{display:block;font-size:1.85em;color:#144c72}
+.quote{font-size:1.15em;color:#184d6d;border-left:3px solid #e97820;padding-left:1em}
+nav a{color:#184d6d;text-decoration:none;padding:.55em 0;border-bottom:1px solid #b0c6d6}
+nav b{color:#a34810;margin-right:.65em}
+.stamps{display:flex;flex-wrap:wrap;gap:.4em;margin:1em 0}
+.signature{max-width:38em;text-wrap:balance}
+.signature strong{white-space:nowrap}
+.sheet>.label:before{content:"";display:inline-block;width:1em;height:1.12em;margin-right:.65em;vertical-align:-.17em;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:conic-gradient(from 60deg,#65c6fa 120deg,#f77118 120deg 240deg,#fc8b41 240deg)}
+.cover h2{margin-top:.7em}
+.stamps span{font-size:.88em;border:1px solid #96b1c6;border-radius:2em;padding:.22em .75em}
+.signature,.note,small{color:#385568}
+.box,.cycle div,.badge{background:#edf5fa;padding:.8em 1em;border-radius:.6em;break-inside:avoid}
+.box{margin:.8em 0;border-left:3px solid #ed7a28}
+.box p,.cycle p{margin:.22em 0 0}
+.cycle b,.badge b{color:#134e75}
+.cycle b span,.badge b span{color:#a5480a;margin-right:.45em}
+.badge{padding:.56em .7em}
+.badge small{display:block;margin-top:.3em}
+table{width:100%;border-collapse:collapse;font-size:.97em;margin:.55em 0 .9em;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:.35em .52em;border-bottom:1px solid #cad9e2;vertical-align:top}
+th{background:#174768;color:white;font-weight:600}
+tr:nth-child(even){background:#f0f6fa}
+tr,li,article,.badge,.scores{break-inside:avoid}
+ol{padding-left:1.65em}
+li{padding:.1em 0}
+article{border-top:1px solid #acc1d0;padding:.66em 0}
+article h3{margin:0 0 .27em}
+article p{margin:.18em 0}
+article strong{color:#174768}
+.tag{letter-spacing:.02em;margin-right:.55em}
+.reason{color:#284658}
+.revisit{border-left:2px solid #dd7322;padding-left:.6em}
+.badges .family{font-size:.87em;margin-bottom:.3em;letter-spacing:.05em;text-transform:uppercase;color:#854117}
+figcaption b{display:block;color:#81ffcd;font-size:1.55em;letter-spacing:.13em;margin-bottom:.3em}
+.opening{break-inside:avoid}
+#answers{border-top:0;border-image:none;background:linear-gradient(90deg,#f77118,#65c6fa) top left / 100% 3px no-repeat}
+@media print{
+    #process h2,#committee h2,#proofs h2{margin-top:.62em}
+    #process td,#process th,#committee td,#committee th{padding-block:.22em}
+    #proofs td,#proofs th{padding-block:.12em}
+    #process .cycle div{padding:.52em .75em}
+    #process li{margin:0}
+}
+@media print{body{padding:0;font:10.7pt/1.33 "Segoe UI",Arial,sans-serif}.sheet{margin:0}.hero{padding:1.2em 1.65em}.sheet:not(.cover) h1{font-size:1.77em}p{orphans:2;widows:2}}
+@media screen and (max-width:600px){body{font-size:14px;padding:.65rem}.cycle,.badges,nav{grid-template-columns:1fr}.hero{padding:.9em}.hero h1{font-size:2.1em}.scores b{font-size:1.4em}table{font-size:.88em;table-layout:fixed}td,th{padding:.28em}.brand{letter-spacing:0}}
+
+.signoff{break-inside:avoid;display:flex;align-items:center;justify-content:space-between;border-top:2px solid #ff801f;border-image:linear-gradient(90deg,#f77118,#65c6fa) 1;padding:8pt 0 0;margin-top:12pt;font-size:10.5pt;line-height:1.35;color:#153956}
+.signoff b{color:#99400b}
+.signoff svg{width:128pt;flex:none;margin-left:10pt}
+@media print{
+#skills td,#skills th{padding-block:.24em}
+#skills h2{margin-top:.7em}
+.follow-up{break-before:page}
+#step-8 article{padding-block:.48em}
+#step-8 article p{margin-block:.12em}
+}
+
+body{font-family:Inter,"Segoe UI",sans-serif}
+.brand strong{font:400 1.15em Syncopate,Arial,sans-serif}
+.tag,.label,.brand span,figcaption,.scores b{font-family:"JetBrains Mono",Consolas,monospace}
+.topic{padding:.4em .65em;background:#e6f4fb;color:#144c72;border-left:3px solid #fc8b41}
+.orbit{width:3.2em;height:3.2em;float:right;margin-left:.5em}
+.sheet>.label:before{display:none}
+@media print{
+    .brand svg{width:3em}
+    .sheet:not(.cover) h1{font-size:1.55em}
+    .hero h1{font-size:2.9em}
+    .tag{font-size:.83em}
+    .sheet h2{margin-top:.65em}
+    .sheet td,.sheet th{padding-block:.21em}
+    #proofs td,#proofs th{padding-block:.09em}
+    .signature{max-width:none}
+    article{padding-block:.51em}
+    .note{font-size:.89em}
+}
+@media screen and (max-width:600px){
+    .signoff,.brand{flex-direction:column;align-items:flex-start;gap:.6em}
+    .signoff svg{align-self:flex-end}
+    .orbit{width:2.4em;height:2.4em}
+}
