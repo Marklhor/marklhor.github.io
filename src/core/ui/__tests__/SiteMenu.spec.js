@@ -37,11 +37,11 @@ describe("core/ui/components/SiteMenu — menu plein page 100% Vue", () => {
     beforeEach(() => document.documentElement.classList.remove("menu-open"));
     afterEach(() => document.documentElement.classList.remove("menu-open"));
 
-    it("propose l’installation uniquement sur invitation du navigateur et une seule fois par invitation", async () => {
+    it("passe de l’aide à l’installation native puis revient à l’aide après annulation", async () => {
         const { wrapper } = await mountMenu();
         await wrapper.get(".nav__burger").trigger("click");
         const action = ".nav__install button";
-        expect(wrapper.find(action).exists()).toBe(false);
+        expect(wrapper.get(action).text()).toBe(site.menu.installHelp);
         const prompt = vi.fn().mockResolvedValue({ outcome: "dismissed" });
         const invite = () => window.dispatchEvent(Object.assign(
             new Event("beforeinstallprompt", { cancelable: true }), { prompt }
@@ -49,16 +49,29 @@ describe("core/ui/components/SiteMenu — menu plein page 100% Vue", () => {
         invite();
         await wrapper.vm.$nextTick();
         expect(prompt).not.toHaveBeenCalled();
+        expect(wrapper.get(action).text()).toBe(site.menu.install);
         await wrapper.get(action).trigger("click");
         expect(prompt).toHaveBeenCalledTimes(1);
-        expect(wrapper.find(action).exists()).toBe(false);
+        expect(wrapper.get(action).text()).toBe(site.menu.installHelp);
         invite();
         await wrapper.vm.$nextTick();
-        expect(wrapper.find(action).exists()).toBe(true);
+        expect(wrapper.get(action).text()).toBe(site.menu.install);
         window.dispatchEvent(new Event("appinstalled"));
         await wrapper.vm.$nextTick();
         expect(wrapper.find(action).exists()).toBe(false);
         wrapper.unmount();
+    });
+
+    it("masque les deux actions quand le portfolio est déjà ouvert comme application", async () => {
+        vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+        try {
+            const { wrapper } = await mountMenu();
+            await wrapper.get(".nav__burger").trigger("click");
+            expect(wrapper.find(".nav__install").exists()).toBe(false);
+            wrapper.unmount();
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 
     it("bouton d'accès = vrai <button> avec aria-expanded/aria-controls/aria-label ; menu absent tant que fermé", async () => {
@@ -87,7 +100,8 @@ describe("core/ui/components/SiteMenu — menu plein page 100% Vue", () => {
         const { wrapper } = await mountMenu();
         await wrapper.find("button.nav__burger").trigger("click");
         const entries = wrapper.findAll(".nav__menu__list > li");
-        expect(entries).toHaveLength(site.menu.items.length);
+        expect(entries).toHaveLength(site.menu.items.length + 1);
+        expect(entries.at(-1).classes()).toContain("nav__install");
         entries.forEach((entry, index) => {
             expect(entry.element.style.getPropertyValue("--menu-index")).toBe(String(index));
         });

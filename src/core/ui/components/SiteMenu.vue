@@ -6,6 +6,7 @@ import { useRoute } from "vue-router";
 import { site } from "../../domain";
 import { useAppInstall } from "../composables/useAppInstall";
 import MarklhorActionButton from "./MarklhorActionButton.vue";
+import InstallHelp from "./InstallHelp.vue";
 
 /* ==========================================================================
    Menu plein page + son bouton d'accès, 100% Vue :
@@ -22,7 +23,18 @@ const route = useRoute();
 const emit = defineEmits(["open"]);
 
 const open = ref(false);
-const { canInstall, install } = useAppInstall();
+const { installed, canInstall, install } = useAppInstall();
+const help = ref(null);
+const installLabel = computed(() => canInstall.value ? site.menu.install : site.menu.installHelp);
+
+async function requestInstallation() {
+    if (!canInstall.value) return help.value?.show();
+    try {
+        await install();
+    } catch {
+        help.value?.show();
+    }
+}
 
 const menu = site.menu.items;
 
@@ -77,12 +89,14 @@ onBeforeUnmount(() => {
                         >{{ item.label }}</router-link>
                         <a v-else :href="item.href" target="_blank" rel="noopener" @click="open = false">{{ item.label }}</a>
                     </li>
-                    <li v-if="canInstall" class="nav__install" :style="{ '--menu-index': menu.length }">
-                        <MarklhorActionButton direction="down" :title="site.menu.install" @click="install">
-                            {{ site.menu.install }}
+                    <li v-if="!installed" class="nav__install" :style="{ '--menu-index': menu.length }">
+                        <MarklhorActionButton direction="down" :title="installLabel"
+                            :aria-haspopup="canInstall ? undefined : 'dialog'" @click="requestInstallation">
+                            {{ installLabel }}
                         </MarklhorActionButton>
                     </li>
                 </ul>
+                <InstallHelp v-if="!installed" ref="help" />
             </nav>
         </Transition>
     </Teleport>
