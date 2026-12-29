@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-    filterRepositories, githubAccounts, githubDomains, makeRepository, repositories,
+    catalogue, filterRepositories, githubAccounts, githubDomains, makeRepository, repositories,
 } from "../domain/github.content.js";
 import { routes } from "../index.js";
 
@@ -22,7 +22,8 @@ describe("catalogue public GitHub", () => {
         const initial = filterRepositories(repositories);
         expect(all.length).toBeGreaterThan(initial.length);
         expect(initial.every((repo) => !repo.fork)).toBe(true);
-        const motion = filterRepositories(repositories, { domain: "animation", account: "Marklhor", search: "PHIMOTION" });
+        expect(repositories.some(repo => repo.id === "Marklhor/PhiMotion")).toBe(false);
+        const motion = filterRepositories(catalogue, { domain: "animation", account: "Marklhor", search: "PHIMOTION" });
         expect(motion.map((repo) => repo.id)).toEqual(["Marklhor/PhiMotion"]);
         expect(filterRepositories(repositories, { domain: "pedagogie", search: "pédagogie" }).length).toBeGreaterThan(0);
         expect(filterRepositories(repositories, { search: "un-depot-inexistant-zzzz" })).toEqual([]);

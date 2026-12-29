@@ -19,6 +19,7 @@ import { legal } from "../../domain/legal.content.js";
         <section data-keep-whole aria-labelledby="legal-privacy">
             <h2 id="legal-privacy">{{ legal.privacyTitle }}</h2>
             <p>{{ legal.privacyText }}</p>
+            <p>{{ legal.privacyNews }}</p>
             <p>{{ legal.privacyHost }} <a :href="legal.hostPrivacyUrl">{{ legal.privacyLabel }}</a></p>
         </section>
         <section data-keep-whole aria-labelledby="legal-rights">

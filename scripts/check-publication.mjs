@@ -1,4 +1,7 @@
 import { createHash } from "node:crypto";
+import assert from "node:assert/strict";
+import { readPublication } from "nouveautes/publication";
+import { news } from "../src/core/domain/news.content.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { contentSecurityPolicy } from "../security-policy.js";
@@ -12,6 +15,12 @@ const documents = new Map([
 ]);
 const pages = new Set(["index.html", "patricknardi/index.html", "phimotion/index.html", "phimotion/course/index.html"]);
 const root = resolve(process.argv[2] || "dist");
+const publication = JSON.parse(readFileSync(join(root, "version.json"), "utf8"));
+assert.deepEqual(readPublication(publication), publication, "Format de publication inattendu");
+assert.ok(Number.isSafeInteger(publication.version) && publication.version > 0);
+assert.equal(publication.app, news.app);
+assert.deepEqual(publication.items, news.items.map(({ id, type, title, revision }) => ({ id, type, title, revision })));
+const shownVersions = [];
 for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
     if (entry.isDirectory()) continue;
     const file = join(entry.parentPath, entry.name);
@@ -24,6 +33,12 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
     }
     if (!/\.(?:html?|m?js|json|map)$/i.test(name)) continue;
     const text = readFileSync(file, "utf8");
+    if (name.endsWith(".js") && text.includes("/version.json")) {
+        // Le minificateur peut écrire l’horodatage en hexadécimal.
+        for (const match of text.matchAll(/\bshown:\s*([\dxabcdef.+-]+)\s*,\s*publicationUrl:/gi)) {
+            shownVersions.push(Number(match[1]));
+        }
+    }
     if (/jeu[- ]biom[ée]canique/i.test(text)) throw Error("Projet exclu du catalogue : " + name);
     if (/\.html?$/i.test(name)) {
         // Vite encode les apostrophes des attributs HTML.
@@ -34,4 +49,5 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
     }
 }
 if (documents.size || pages.size) throw Error("Fichiers manquants : " + [...documents.keys(), ...pages].join(", "));
+assert.deepEqual(shownVersions, [publication.version], "Version de la feuille absente du code compilé ou différente de version.json");
 console.log("Documents, politique HTML et catalogue vérifiés.");

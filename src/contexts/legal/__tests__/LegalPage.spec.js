@@ -5,6 +5,12 @@ import { legal } from "../domain/legal.content.js";
 import LegalPage from "../ui/views/LegalPage.vue";
 
 describe("Mentions légales", () => {
+    it("explique la mémoire des publications dans la rubrique de confidentialité", () => {
+        const page = mount(LegalPage);
+        expect(page.get('[aria-labelledby="legal-privacy"]').text()).toContain(legal.privacyNews);
+        page.unmount();
+    });
+
     it("associe chaque police hébergée à son crédit et à sa licence locale", () => {
         const page = mount(LegalPage);
         const entries = page.findAll('[aria-labelledby="legal-fonts"] li');

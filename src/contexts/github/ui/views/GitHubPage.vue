@@ -2,7 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ReportLink, vFirstScreen } from "../../../../core/ui";
-import { catalogue, filterRepositories, githubAccounts, githubDomains, githubPage as copy, repositories } from "../../domain/github.content.js";
+import { catalogue, filterRepositories, githubAccounts, githubDomains, githubPage as copy } from "../../domain/github.content.js";
 
 const route = useRoute();
 const router = useRouter();
@@ -11,7 +11,7 @@ const account = ref("all");
 const search = ref("");
 const includeForks = ref(false);
 const limit = ref(12);
-const project = computed(() => repositories.find(repo => repo.id === route.query.projet)?.id ?? "");
+const project = computed(() => catalogue.find(repo => repo.id === route.query.projet)?.id ?? "");
 const candidates = computed(() => filterRepositories(catalogue, {
     account: account.value, search: search.value,
     includeForks: includeForks.value, project: project.value,
@@ -105,7 +105,9 @@ function domainLabel(id) {
                 <h2>{{ repo.title }}</h2>
                 <p v-if="repo.description">{{ repo.description }}</p>
                 <p v-if="repo.branch" class="github-page__branch">{{ copy.branchLabel }} · {{ repo.branch }}</p>
-                <div v-if="repo.report || repo.url" class="github-page__actions">
+                <div v-if="repo.report || repo.url || repo.demos" class="github-page__actions">
+                    <RouterLink v-for="demo in repo.demos" :key="demo.to" :to="demo.to"
+                        class="github-page__action" :title="demo.label">{{ demo.label }}</RouterLink>
                     <a v-if="repo.url" class="github-page__action github-page__action--primary" :href="repo.url" :title="copy.repositoryAction + ' · ' + repo.title" target="_blank" rel="noopener noreferrer"
                         :aria-label="copy.repositoryAction + ' · ' + repo.title + ' · ' + copy.externalLabel">
                         {{ copy.repositoryAction }} <span aria-hidden="true">↗</span>

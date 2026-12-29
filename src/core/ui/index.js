@@ -6,6 +6,7 @@
 export { vFirstScreen } from "./directives/firstScreen";
 
 /* Composants */
+export { default as NewsSheet } from "./components/NewsSheet.vue";
 export { default as ReportLink } from "./components/ReportLink.vue";
 export { default as MarklhorActionButton } from "./components/MarklhorActionButton.vue";
 export { default as BackToTop } from "./components/BackToTop.vue";

@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 import { isNavigationFailure, NavigationFailureType, useRoute, useRouter } from "vue-router";
 import { hasFooterDrawer } from "./footerRoutes";
-import { FooterDrawer, PageTransition, ProgressBar, SiteFooter, SiteHeader, ThemeToggle, useHeaderTucking } from "../core/ui";
+import { FooterDrawer, NewsSheet, PageTransition, ProgressBar, SiteFooter, SiteHeader, ThemeToggle, useHeaderTucking } from "../core/ui";
 
 /* Coquille de l'app (shared kernel). La variante de layout vient des meta
    de route : bare = home (header invisible, burger seul), identity = about. */
@@ -54,4 +54,5 @@ onBeforeUnmount(() => {
         <SiteFooter v-else />
         <ThemeToggle />
     </div>
+    <NewsSheet :paused="!route.matched.length || route.meta.pauseNews" />
 </template>

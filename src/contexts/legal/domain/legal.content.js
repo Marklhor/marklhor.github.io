@@ -15,6 +15,7 @@ export const legal = {
     hostPrivacyUrl: "https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement",
     privacyTitle: "Données personnelles et stockage local",
     privacyText: "Le site mémorise le thème dans le navigateur. Les préférences de lecture et de jeu du parcours peuvent être conservées pendant la session. Ces réglages sont stockés sur l’appareil.",
+    privacyNews: "Pour vous présenter les nouveautés, l’application installée garde sur votre appareil la dernière publication consultée et, si vous demandez une mise à jour, la publication attendue. Votre choix « Plus tard » est conservé jusqu’à la fin de la session.",
     privacyHost: "Pour les traitements effectués par l’hébergeur, consultez la déclaration de confidentialité de GitHub.",
     privacyLabel: "Confidentialité de GitHub",
     rightsTitle: "Propriété intellectuelle",

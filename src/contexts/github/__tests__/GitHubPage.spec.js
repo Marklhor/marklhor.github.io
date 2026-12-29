@@ -7,7 +7,7 @@ import { catalogue } from "../domain/github.content.js";
 async function mountPage(location = "/github") {
     const router = createRouter({
         history: createMemoryHistory(),
-        routes: [{ path: "/github", component: GitHubPage }],
+        routes: ["/github", "/", "/mon-parcours"].map(path => ({ path, component: GitHubPage })),
     });
     await router.push(location);
     await router.isReady();
@@ -72,7 +72,9 @@ describe("page des dépôts GitHub", () => {
         expect(wrapper.findAll(".github-page__card")).toHaveLength(1);
         const card = wrapper.get(".github-page__card");
         expect(card.get("h2").text()).toBe("PhiMotion");
-        expect(card.find("a[href='https://github.com/Marklhor/PhiMotion']").exists()).toBe(true);
+        expect(card.text()).toContain("dépôt privé");
+        expect(card.findAll("a").map(link => link.attributes("href"))).toEqual(["/", "/mon-parcours"]);
+        expect(card.find(".github-page__branch").exists()).toBe(false);
         await wrapper.get("select").setValue("TimmyWeatherhead");
         expect(wrapper.findAll(".github-page__card")).toHaveLength(0);
         wrapper.unmount();

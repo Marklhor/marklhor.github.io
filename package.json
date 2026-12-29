@@ -15,6 +15,7 @@
     "test:motion:adaptive": "node check-motion-adaptive.mjs"
   },
   "dependencies": {
+    "nouveautes": "file:vendor/nouveautes-0.1.1.tgz",
     "vue": "3.5.46",
     "vue-router": "5.6.1"
   },

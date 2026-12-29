@@ -50,7 +50,6 @@ export const githubPage = {
 const editorial = {
     "marklhor.github.io": ["web", "Site PN", "Portfolio personnel et présentation du parcours."],
     "pn_portfolio": ["web", "Portfolio historique", "Première version du portfolio en technologies web."],
-    "phimotion": ["animation", "PhiMotion", "Moteur graphique et animations interactives de cubes."],
     "site-cours": ["pedagogie", "Site de cours", "Ressources de révision organisées par matière."],
     "cours": ["pedagogie", "Cours", "Collection de cours et ressources pédagogiques."],
     "timmyweatherhead.github.io": ["web", "Site Timmy Weatherhead", "Site associé à l’identité Timmy Weatherhead."],
@@ -113,9 +112,19 @@ const cdaProjects = new Map([
     ["Marklhor/2isa2022_Projet_fil_rouge_Jalon2_WinForms_APIREST", cdaReports.winForms.href],
 ]);
 
+const phiMotion = {
+    id: "Marklhor/PhiMotion", owner: "Marklhor", name: "PhiMotion", domain: "animation", language: "JavaScript",
+    title: "PhiMotion",
+    description: "J’ai développé ce moteur d’animation dans un dépôt privé. Sur l’accueil et dans Mon parcours, activez le jeu libre avec le bouton en forme de cube. Les cubes suivent vos gestes au doigt ou à la souris.",
+    demos: [
+        { to: "/", label: "Jouer sur l’accueil" },
+        { to: "/mon-parcours", label: "Jouer dans Mon parcours" },
+    ],
+};
+
 const featured = [
     "Marklhor/marklhor.github.io",
-    "Marklhor/PhiMotion",
+    phiMotion.id,
     "TimmyWeatherhead/site-cours",
 ];
 
@@ -141,16 +150,18 @@ export function makeRepository(snapshot) {
 // Les fiches masquées restent exclues après une synchronisation du catalogue.
 const hiddenRepositories = new Set(["marklhor/simplon-powerbi-projet01"]);
 const visibleSnapshots = snapshots.filter(({ owner, name }) =>
-    !hiddenRepositories.has((owner + "/" + name).toLowerCase())
+    name.toLowerCase() !== phiMotion.name.toLowerCase() && !hiddenRepositories.has((owner + "/" + name).toLowerCase())
 );
 
 export const repositories = visibleSnapshots.map(makeRepository).sort((a, b) => {
     return rank(a.id) - rank(b.id) || a.title.localeCompare(b.title, "fr") || a.owner.localeCompare(b.owner);
 });
 
-// Fiche éditoriale indépendante des dépôts et de leurs téléchargements.
+const featuredProjects = [phiMotion, ...repositories.filter(repo => featured.includes(repo.id))];
+
+// Les projets privés restent visibles sans proposer de téléchargement du dépôt.
 export const catalogue = [
-    ...repositories.filter(repo => featured.includes(repo.id)),
+    ...featuredProjects.sort((a, b) => rank(a.id) - rank(b.id)),
     {
         id: "stage-ntico-2024",
         domain: "applications",

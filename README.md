@@ -41,34 +41,13 @@ Une valeur affichée à l’écran, par exemple, a parfois traversé un capteur,
 
 ### [Sur l’accueil, dessinez avec les cubes](https://marklhor.github.io/)
 
-Sous les icônes, activez le bouton en forme de cube pour passer en **jeu libre**. Tracez un cercle, puis changez brusquement de direction. Maintenant, essayez de dessiner la première lettre de votre prénom. C’est à votre tour de donner le mouvement à [PhiMotion](https://github.com/Marklhor/PhiMotion).
+J’ai développé PhiMotion pour donner vie aux cubes du portfolio. Le dépôt est privé, mais vous pouvez jouer avec les cubes directement sur le site.
 
-### [Dans Mon parcours, trouvez la suite](https://marklhor.github.io/#/mon-parcours)
+Sous les icônes, activez le bouton en forme de cube pour passer en **jeu libre**. Tracez un cercle, puis changez brusquement de direction. Maintenant, essayez de dessiner la première lettre de votre prénom.
 
-Comptez les cubes dans chaque case. Combien en faudrait-il dans la sixième ?
+### [Dans Mon parcours, bousculez les cubes](https://marklhor.github.io/#/mon-parcours)
 
-<p align="center">
-  <a href="https://marklhor.github.io/#/mon-parcours">
-    <img src="public/assets/img/fibonacci/one-a.svg" width="44" alt="1 cube">
-    <img src="public/assets/img/fibonacci/one-b.svg" width="44" alt="1 cube">
-    <img src="public/assets/img/fibonacci/two.svg" width="44" alt="2 cubes">
-    <img src="public/assets/img/fibonacci/three.svg" width="44" alt="3 cubes">
-    <img src="public/assets/img/fibonacci/five.svg" width="44" alt="5 cubes">
-  </a>
-</p>
-
-Appuyez sur **Lecture** pour observer la séquence, puis sur **Jeu libre** pour bousculer les cubes. Même en pause, vous pouvez jouer avec eux.
-
-<details>
-<summary><strong>La réponse et le petit secret des 987 millisecondes</strong></summary>
-
-**8 cubes.** Additionnez les deux dernières cases et vous obtenez la suivante. C’est la suite de Fibonacci.
-
-Continuez un peu et vous tomberez sur **610**, puis **987**. En divisant chaque nombre par le précédent, on se rapproche du **nombre d’or**, noté **φ** (phi). Ici, **987 ÷ 610 ≈ 1,618**.
-
-J’ai glissé un clin d’œil à cette suite entre les pages. Les cubes en orbite mettent **987 ms** à [jouer la transition](src/core/ui/components/PageTransition.vue).
-
-</details>
+Lancez l’animation, puis mettez-la en pause. Activez le **jeu libre** et passez le doigt ou la souris sur les cubes. Même à l’arrêt, ils réagissent à vos gestes.
 
 ## Installer le portfolio
 

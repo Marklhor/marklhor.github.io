@@ -1,5 +1,5 @@
 export const fibonacciControls = Object.freeze({
-    game: "Jeu libre avec les cubes de Fibonacci",
-    play: "Animer les cubes de Fibonacci",
-    pause: "Suspendre les cubes de Fibonacci",
+    game: "Jeu libre avec les cubes",
+    play: "Animer les cubes",
+    pause: "Mettre l’animation des cubes en pause",
 });

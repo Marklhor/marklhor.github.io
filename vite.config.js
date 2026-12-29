@@ -1,5 +1,6 @@
 import { courseSource } from "./course-source.js";
 import { publicationAlias } from "./publication-alias.js";
+import { newsPublication } from "./publication-news.js";
 import { productionSecurityPolicy, securityHeaders } from "./security-policy.js";
 import { defineConfig } from "vite";
 import { metadataTags, pageMetadata } from "./src/core/domain/pageMetadata.js";
@@ -19,8 +20,12 @@ function staticMetadata() {
     };
 }
 
+export const vueOptions = {
+    template: { compilerOptions: { isCustomElement: tag => tag === "news-sheet" } },
+};
+
 export default defineConfig({
-    plugins: [vue(), staticMetadata(), courseSource(), productionSecurityPolicy(), publicationAlias()],
+    plugins: [vue(vueOptions), newsPublication(), staticMetadata(), courseSource(), productionSecurityPolicy(), publicationAlias()],
     preview: { headers: securityHeaders },
     server: {
         port: 5173,
