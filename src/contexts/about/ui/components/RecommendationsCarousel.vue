@@ -2,7 +2,7 @@
 import AboutSectionTitle from "./AboutSectionTitle.vue";
 import LinkSymbol from "./LinkSymbol.vue";
 import RecommendationFlipButton from "./RecommendationFlipButton.vue";
-import { nextTick, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import { MarklhorActionButton } from "../../../../core/ui";
 
 const props = defineProps({
@@ -12,6 +12,15 @@ const props = defineProps({
 const viewport = ref(null);
 const active = ref(0);
 const flipped = ref(null);
+const dotLabels = computed(() => {
+    const { controls, items } = props.data;
+    return items.map(({ name }) => {
+        const prefix = /^[aàâäeéèêëiîïoôöuùûüœ]/i.test(name)
+            ? controls.recommendationElided
+            : controls.recommendation;
+        return prefix + name;
+    });
+});
 let navigating = false;
 
 function initials(name) {
@@ -171,7 +180,8 @@ function onKeydown(event) {
                     type="button"
                     class="about__reco-dot"
                     :class="{ 'is-active': i === active }"
-                    :aria-label="data.controls.recommendation + ' ' + item.name" :title="data.controls.recommendation + ' ' + item.name"
+                    :aria-label="dotLabels[i]"
+                    :title="dotLabels[i]"
                     :aria-pressed="i === active"
                     @click="goTo(i)"
                 ></button>

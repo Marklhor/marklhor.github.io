@@ -148,14 +148,14 @@ export const timeline = [
         type: "entreprise",
         title: "Renault",
         year: 2003,
-        href: "https://www.renaultgroup.com/groupe/activites/#renault-pro",
+        href: "https://www.renaultgroup.com/magazine/energies-et-motorisations/jean-dominique-senard-visite-le-centre-nevralgique-de-lingenierie-du-vehicule-utilitaire-du-groupe-renault/",
         lines: ["iDVU", "Projeteur", "2003-2007 CDI", "Villiers-Saint-Frédérique 78"],
     },
     {
         type: "school",
         title: "CNAM",
         year: 2003,
-        href: "https://www.cnam-paris.fr/diplome-d-ingenieur-specialite-mecanique-parcours-structure-1178466.kjsp",
+        href: "https://www.cnam-paris.fr/choisir-ma-formation/par-discipline/diplome-d-ingenieur-specialite-mecanique-parcours-structure-1486797.kjsp",
         lines: ["Mécanique et structure", "2003-2006", "Paris 75"],
     },
     {
@@ -169,7 +169,7 @@ export const timeline = [
         type: "school",
         title: "ESRP 2isa",
         year: 2022,
-        href: "https://amio-millau.fr/formations/cda",
+        href: "https://amio-millau.fr/formations/concepteur-developpeur-d-applications-cda",
         rncpHref: "https://www.francecompetences.fr/recherche/rncp/31678/",
         lines: ["Concepteur développeur d'applications · titre RNCP31678 niveau 6 (bac+3) obtenu en 2024", "2022-2024", "Millau 12"],
     },
@@ -205,7 +205,8 @@ export const recommendations = {
         previous: "Recommandation précédente",
         next: "Recommandation suivante",
         choose: "Choisir une recommandation",
-        recommendation: "Recommandation de",
+        recommendation: "Recommandation de ",
+        recommendationElided: "Recommandation d’",
     },
     items: [
         {

@@ -32,6 +32,19 @@ afterEach(() => {
 });
 
 describe("Recommandations accessibles", () => {
+    it("accorde les infobulles et les noms accessibles des quatre points", () => {
+        const dots = mountCarousel().findAll(".about__reco-dot");
+        const labels = [
+            "Recommandation de Jean-Gilles Chomet",
+            "Recommandation de Fabrice Marchesini",
+            "Recommandation d’Olivier Chapeaublanc",
+            "Recommandation de Davy Blavette",
+        ];
+        for (const attribute of ["title", "aria-label"]) {
+            expect(dots.map(dot => dot.attributes(attribute))).toEqual(labels);
+        }
+    });
+
     it("présente les cartes et leurs commandes", () => {
         const wrapper = mountCarousel();
         expect(wrapper.find(".about__reco-title").text()).toBe(recommendations.title);
