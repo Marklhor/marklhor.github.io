@@ -674,16 +674,28 @@
         display: block
     }
 
-    .mission07 .mobile {
+    .mission07 #paneSwitch {
         position: sticky;
-        top: 0;
+        scroll-margin-top: var(--header-height);
+        top: var(--header-height);
         z-index: 3;
-        padding: 8px 0;
-        background: #0b1018
+        /* Le menu reste à droite même lorsque le bandeau se replie. */
+        padding: 8px calc(var(--burger-width) - 3%);
+        justify-content: center;
+        align-items: stretch;
+        gap: clamp(6px, 2vw, 12px);
+        background: var(--color-background);
+        transition: top var(--header-motion);
+    }
+
+    html.header-tucked .mission07 #paneSwitch {
+        top: 0;
     }
 
     .mission07 .mobile button {
-        flex: 1
+        flex: 1 1 auto;
+        min-height: 44px;
+        overflow-wrap: normal;
     }
 
     .mission07 nav {
@@ -702,9 +714,6 @@
         padding: 10px
     }
 
-    .mission07 .workspace {
-        scroll-margin-top: 68px
-    }
 }
 
 @media(max-width:600px) {
@@ -793,7 +802,7 @@
 
     .mission07 .mobile button {
         font-size: 13px;
-        padding: 9px 4px
+        padding: 6px clamp(2px, 2vw - 4px, 8px);
     }
 
     .mission07 #content {
@@ -1993,14 +2002,14 @@
 .mission07 {padding: 0 0 9rem; font-family: var(--font-body); min-height:100dvh;}
 .mission07 .brand {color:var(--b);font:600 1rem var(--font-body);letter-spacing:normal}
 .mission07 .mission-toolbar {flex-wrap:wrap;height:auto;min-height:4rem;padding-block:.5rem;}
-.mission07 .files,.mission07 .mobile {top:var(--header-height);}
+.mission07 .files {top:var(--header-height);}
 .mission07 :is(button,input,select,section,div,article) {scroll-margin-top:calc(var(--header-height) + 4rem);}
 .mission07 #game,.mission07 article {min-width:0;overflow-wrap:anywhere}
 .mission07 :is(button,select,input) {font-family:inherit}
 .mission07 dialog {margin:auto}
 .mission07 .heading h1 {font-family:var(--font-display)}
 .mission07 .entry input {min-width:0;}
-@media(max-width:540px){.mission07 .mission-toolbar .brand{width:100%;font-size:.92rem}.mission07 .mobile{flex-wrap:wrap}}
+@media(max-width:540px){.mission07 .mission-toolbar .brand{width:100%;font-size:.92rem}}
 
 /* The board keeps its arcade palette. The navigation follows the site theme. */
 .mission07 {
@@ -2027,8 +2036,6 @@
     color-scheme: dark;
 }
 .mission07 nav { margin-right:var(--mission-gutter); }
-.mission07 .mobile { padding-right:var(--mission-gutter); background:var(--color-background); }
-.mission07 .mobile button { flex: 1 1 6rem; }
 .mission07 .workspace :focus { scroll-margin-block:calc(var(--header-height) + 5rem) 9rem; }
 .mission07 .mission-body,.mission07 .mission-toolbar { max-width: min(91rem, 94%); }
 .mission07 .workspace button { overflow-wrap:anywhere; }

@@ -70,6 +70,7 @@
     /* Même hauteur que le header du site B : 2.5rem de contenu + 2×0.75rem
        de padding = 4rem (64px à font-size 100%). */
     --header-height: 4rem;
+    --burger-width: 60px;
     --footer-height: 80px;
     --gutter: clamp(1rem, 7vw, 7rem);
     --content-max: 75rem;

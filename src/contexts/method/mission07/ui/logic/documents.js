@@ -21,7 +21,14 @@ export function createDocuments(session) {
 
     function visit(docs) {
         switchPane(docs);
-        $("work").scrollIntoView()
+        const workspace = $("work");
+        const controls = $("paneSwitch");
+        if (!controls.offsetHeight) return workspace.scrollIntoView();
+
+        // En remontant, le header réapparaît au-dessus des commandes.
+        const distance = Math.round(workspace.getBoundingClientRect().top) - controls.offsetHeight;
+        const headerHeight = parseFloat(getComputedStyle(controls).scrollMarginTop);
+        window.scrollBy(0, distance < headerHeight ? distance - headerHeight : distance);
     }
 
     function dossier(i) {

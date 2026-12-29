@@ -43,7 +43,7 @@ onBeforeUnmount(() => {
                 <div class="info">{{ page.info }} <button id="rules">{{ page.rules }}</button></div>
             </div>
             <MissionStatus :status="status" />
-            <div data-keep-whole class="mobile">
+            <div id="paneSwitch" data-keep-whole class="mobile">
                 <button id="seeDocs">{{ page.dossier }}</button>
                 <button id="seePlay">{{ page.play }}</button>
             </div>
