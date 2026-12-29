@@ -1,4 +1,9 @@
-[![Marklhor · Patrick Nardi · Ingénierie industrielle et développement d’applications](docs/readme/marklhor.png)](https://marklhor.github.io/)
+<a href="https://marklhor.github.io/">
+  <picture>
+    <source media="(max-width: 767px)" srcset="docs/readme/marklhor-mobile.png">
+    <img src="docs/readme/marklhor.png" alt="Marklhor · Patrick Nardi · Ingénierie industrielle et développement d’applications">
+  </picture>
+</a>
 
 <p align="center">
   <strong><a href="https://marklhor.github.io/">Visiter le portfolio</a></strong> ·
@@ -11,7 +16,12 @@
 
 Une machine à **180 000 €** attend votre feu vert. Le fournisseur vous présente dix essais réussis. L’opératrice, elle, veut comprendre pourquoi une pièce a été acceptée. Avant de signer, qu’allez-vous vérifier ?
 
-[![Mission 07 · Conforme… vraiment ? Le Gardien des écarts vous attend. Neuf documents, huit étapes, une décision.](docs/readme/mission-07.png)](https://marklhor.github.io/#/ma-methode/mission-07)
+<a href="https://marklhor.github.io/#/ma-methode/mission-07">
+  <picture>
+    <source media="(max-width: 767px)" srcset="docs/readme/mission-07-mobile.png">
+    <img src="docs/readme/mission-07.png" alt="Mission 07 · Conforme… vraiment ? Le Gardien des écarts vous attend. Neuf documents, huit étapes, une décision.">
+  </picture>
+</a>
 
 **[Jouer à « Conforme… vraiment ? »](https://marklhor.github.io/#/ma-methode/mission-07)** · 45 à 60 min · Simulation fictive
 
