@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "methode": "vite --host 127.0.0.1 --port 5238 --strictPort --open /#/ma-methode",
     "prebuild": "vitest run src/contexts/home/__tests__/iconDimensions.spec.js",
     "build": "vite build",
     "preview": "vite preview",

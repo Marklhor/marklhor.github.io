@@ -1,3 +1,5 @@
+import { methodAvailable } from "../../../core/domain";
+
 export const siteAbout = {
     title: "À propos",
     introduction: "Qu’est-ce que cet outil va simplifier pour la personne qui s’en sert ? Du dessin industriel au développement d’applications, cette question guide mon travail.",
@@ -16,7 +18,7 @@ export const siteAbout = {
         },
         {
             id: "qualite",
-            action: { label: "Explorer ma méthode", to: "/ma-methode" },
+            action: methodAvailable ? { label: "Explorer ma méthode", to: "/ma-methode" } : null,
             title: "Concevoir pour durer",
             image: "code",
             text: "Mon expérience dans l’industrie m’a appris à penser à la maintenance dès la conception. J’applique cette même logique au développement informatique. La qualité du code, sa lisibilité et son architecture comptent autant pour moi que le résultat visible. Je conçois mes applications pour qu’elles puissent évoluer et être comprises, maintenues et améliorées par d’autres développeurs.",

@@ -23,6 +23,7 @@ assert.deepEqual(publication.items, news.items.map(({ id, type, title, revision 
 const shownVersions = [];
 for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
     if (entry.isDirectory()) continue;
+    assert.doesNotMatch(entry.name, /^(MethodPage|MissionPage)-/, "Atelier réservé au développement local");
     const file = join(entry.parentPath, entry.name);
     const name = relative(root, file).split(sep).join("/");
     if (!entry.isFile()) throw Error("Entrée inattendue : " + name);

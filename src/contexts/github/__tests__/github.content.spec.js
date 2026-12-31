@@ -3,8 +3,16 @@ import {
     catalogue, filterRepositories, githubAccounts, githubDomains, makeRepository, repositories,
 } from "../domain/github.content.js";
 import { routes } from "../index.js";
+import { isHiddenRepository } from "../domain/repositoryVisibility.js";
 
 describe("catalogue public GitHub", () => {
+    it("écarte Makivia même lors d’une nouvelle synchronisation", () => {
+        for (const { id } of githubAccounts) {
+            expect(isHiddenRepository(id, "MaKiViA")).toBe(true);
+            expect(isHiddenRepository(id, "Cours")).toBe(false);
+        }
+        expect(catalogue.some(repo => /makivia/i.test(repo.id))).toBe(false);
+    });
     it("déclare sa route et les espaces et domaines des dépôts", () => {
         expect(routes[0]).toMatchObject({ path: "/github", name: "github" });
         expect(typeof routes[0].component).toBe("function");

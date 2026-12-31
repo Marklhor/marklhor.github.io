@@ -1,4 +1,5 @@
 import snapshots from "./github.repositories.json";
+import { isHiddenRepository } from "./repositoryVisibility.js";
 import { cdaReports, nticoReport } from "../../../core/domain";
 
 export const githubAccounts = [
@@ -148,9 +149,8 @@ export function makeRepository(snapshot) {
 }
 
 // Les fiches masquées restent exclues après une synchronisation du catalogue.
-const hiddenRepositories = new Set(["marklhor/simplon-powerbi-projet01"]);
 const visibleSnapshots = snapshots.filter(({ owner, name }) =>
-    name.toLowerCase() !== phiMotion.name.toLowerCase() && !hiddenRepositories.has((owner + "/" + name).toLowerCase())
+    name.toLowerCase() !== phiMotion.name.toLowerCase() && !isHiddenRepository(owner, name)
 );
 
 export const repositories = visibleSnapshots.map(makeRepository).sort((a, b) => {

@@ -1,5 +1,6 @@
 import { writeFile, rename, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { isHiddenRepository } from "../src/contexts/github/domain/repositoryVisibility.js";
 
 // Exécution explicite uniquement. Le site et la compilation fonctionnent hors ligne.
 const spaces = [
@@ -23,9 +24,9 @@ async function readSpace({ owner, endpoint }) {
             if (item.private || item.visibility !== "public") continue;
             // Seul le dépôt de référence Marklhor/PhiMotion a une fiche.
             if (owner !== "Marklhor" && /^PhiMotion$/i.test(item.name)) continue;
-            // Le rapport de stage reste hors du catalogue, même après synchronisation.
             if (/^RapportStage2024_/i.test(item.name)) continue;
             if (owner === "TimmyWeatherhead" && /^jeu-biomecanique$/i.test(item.name)) continue;
+            if (isHiddenRepository(owner, item.name)) continue;
             if (!/^[A-Za-z0-9._-]+$/.test(item.name) || typeof item.default_branch !== "string"
                 || !item.default_branch || item.owner?.login?.toLowerCase() !== owner.toLowerCase()) {
                 throw new Error("Métadonnées de dépôt invalides pour " + owner);

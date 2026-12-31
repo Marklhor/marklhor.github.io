@@ -103,14 +103,8 @@ async function exercise(page, width) {
     online = current;
     await write(prior);
     await page.goto(older.url + "/patricknardi/#/ma-methode");
-    await page.waitForSelector("#cases", { state: "attached" });
-    assert.equal(await sheet.evaluate(el => el.paused), true);
-    assert.equal(await panel.count(), 0);
-    assert.deepEqual(await read(seen), prior);
-    await page.goto(older.url + "/patricknardi/#/ma-methode/mission-07");
-    await page.waitForSelector("#game");
-    assert.equal(await sheet.evaluate(el => el.paused), true);
-    await page.goto(older.url + "/patricknardi/#/a-propos");
+    await page.waitForURL(older.url + "/patricknardi/#/");
+    assert.equal(await sheet.evaluate(el => el.paused), false);
     await open();
     assert.deepEqual(await panel.locator("a").evaluateAll(links => links.map(a => a.getAttribute("href"))),
         news.items.map(item => "/#" + item.path));

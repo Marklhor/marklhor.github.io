@@ -1,4 +1,5 @@
 import manifest from "../../../package.json" with { type: "json" };
+import { methodAvailable } from "./methodAvailability.js";
 /* ==========================================================================
    CORE (shared kernel) — DOMAINE transverse du site.
    Tout le contenu « site-wide » vit ici (jamais en dur dans les composants) :
@@ -16,6 +17,8 @@ export const nticoReport = {
     href: "/rapports/stage-ntico-2024-v3-1.pdf",
     label: "Consulter le rapport anonymisé (PDF)",
 };
+
+const methodLinks = methodAvailable ? [{ label: "Ma méthode de travail", to: "/ma-methode" }] : [];
 
 export const site = {
     /* Identité publique commune au HTML statique et aux titres des routes. */
@@ -44,7 +47,7 @@ export const site = {
         items: [
             { label: "Accueil", to: "/" },
             { label: "Mon parcours", to: "/mon-parcours" },
-            { label: "Ma méthode de travail", to: "/ma-methode" },
+            ...methodLinks,
             { label: "Mon CV", to: "/cv" },
             { label: "À propos", to: "/a-propos" },
             { label: "LinkedIn", href: "https://www.linkedin.com/in/patricknardidev/" },
@@ -75,7 +78,7 @@ export const site = {
                     { label: "Accueil", to: "/" },
                     { label: "À propos", to: "/a-propos" },
                     { label: "Mon parcours", to: "/mon-parcours" },
-                    { label: "Ma méthode de travail", to: "/ma-methode" },
+                    ...methodLinks,
                     { label: "Mon CV", to: "/cv" },
                     { label: "Recommandations", to: { path: "/mon-parcours", query: { section: "recommandations" } } },
                 ],

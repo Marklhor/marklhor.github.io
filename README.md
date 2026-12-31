@@ -16,14 +16,12 @@
 
 Une machine à **180 000 €** attend votre feu vert. Le fournisseur vous présente dix essais réussis. L’opératrice, elle, veut comprendre pourquoi une pièce a été acceptée. Avant de signer, qu’allez-vous vérifier ?
 
-<a href="https://marklhor.github.io/#/ma-methode/mission-07">
-  <picture>
+<picture>
     <source media="(max-width: 1023px)" srcset="docs/readme/mission-07-mobile.png">
     <img src="docs/readme/mission-07.png" alt="Mission 07 · Conforme… vraiment ? Le Gardien des écarts vous attend. Neuf documents, huit étapes, une décision.">
   </picture>
-</a>
 
-**[Jouer à « Conforme… vraiment ? »](https://marklhor.github.io/#/ma-methode/mission-07)** · 45 à 60 min · Simulation fictive
+**Mission 07 · Conforme… vraiment ?** · Temporairement disponible en local uniquement.
 
 Dans cette mission, vous prenez ma place au moment de la réception d’un équipement. Interrogez l’équipe, confrontez les mesures au cahier des charges et défendez votre décision devant le comité. Le Gardien des écarts a quatre boucliers. À vous de trouver ce qui les fait tomber.
 
@@ -33,8 +31,6 @@ Chez ARCESI, je pilote l’acquisition de moyens industriels et je développe de
 
 Une valeur affichée à l’écran, par exemple, a parfois traversé un capteur, un programme et une base de données. Quand le résultat paraît étrange, je suis la même mesure d’un bout à l’autre. C’est souvent en refaisant l’essai avec l’utilisateur qu’on comprend où chercher.
 
-- **[Essayer les six ateliers](https://marklhor.github.io/#/ma-methode)** · Préparer, réaliser, vérifier, ajuster. Dans chaque atelier, vous pouvez tester une hypothèse, voir ses effets et reprendre votre décision.
-- **[Manipuler le cube des compétences](https://marklhor.github.io/#/ma-methode?demo=cube)** · Explorez les six faces, feuilletez votre carnet et ouvrez la mission secrète. La démo laisse votre progression intacte.
 - **[Suivre mon parcours](https://marklhor.github.io/#/mon-parcours)** · Des essais de sellerie du Kangoo à une application Vue.js et Java chez Ntico, en passant par l’automatisation des dossiers de production.
 
 ## PhiMotion · À vous de jouer
@@ -74,7 +70,7 @@ npm ci
 npm run dev
 ```
 
-Ouvrez l’adresse indiquée par Vite. Pour accéder directement à la mission, ajoutez `#/ma-methode/mission-07` à la fin de l’adresse.
+Pour tester les ateliers en local, lancez `npm run methode` à la place de `npm run dev`. La commande ouvre `http://127.0.0.1:5238/#/ma-methode`. La mission reste accessible à l’adresse `http://127.0.0.1:5238/#/ma-methode/mission-07`.
 
 ### Tester et compiler
 
